@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  createArgs,
+  EXACT_VERSION,
   INTERNAL_PREFIX,
   installedNames,
   lockfileProblems,
@@ -225,5 +227,33 @@ describe("the weekly checks", () => {
       type: "module",
       dependencies: { coreleaf: "0.6.0" },
     });
+  });
+});
+
+describe("a site created from npm", () => {
+  it("takes an exact version only, never a range or a tag", () => {
+    for (const ok of ["0.6.0", "1.2.3-alpha.1"]) expect(EXACT_VERSION.test(ok)).toBe(true);
+    for (const bad of ["latest", "^0.6.0", "0.6", "0.6.0 || 1", "0.6.0; rm -rf /", ""])
+      expect(EXACT_VERSION.test(bad)).toBe(false);
+  });
+
+  it("names that version and the starter, with npm's separator for npm", () => {
+    expect(createArgs("pnpm", "0.6.0", "blog")).toEqual([
+      "create",
+      "coreleaf@0.6.0",
+      "blog",
+      "--yes",
+      "--starter",
+      "blog",
+    ]);
+    expect(createArgs("npm", "0.6.0", "blank")).toEqual([
+      "create",
+      "coreleaf@0.6.0",
+      "--",
+      "blank",
+      "--yes",
+      "--starter",
+      "blank",
+    ]);
   });
 });

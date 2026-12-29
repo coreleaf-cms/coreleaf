@@ -36,6 +36,11 @@
 // creates the first admin, and the home page renders. `SITE_PNPM` names the
 // pnpm the sites use (the one on the PATH by default), to test another major.
 //
+// `--published <version>` creates, from npm itself, a site of each starter with
+// pnpm and with npm, as anyone creates one: each installs that exact version,
+// starts, creates its first admin and renders its home page, the blog one with
+// its sample content. By hand after a release, from the "From npm" workflow.
+//
 // `--audit` audits the lockfiles of the last published `create-coreleaf`:
 // the ones the sites made since have. Nothing published, nothing to audit.
 // It records the number of packages and their size on disk, and the pnpm and
@@ -358,8 +363,8 @@ function run(
   });
 }
 
-/** The environment of an install against the registry: no age set, a fresh npm cache. */
-function installEnv(registry: Registry, npmCache: string): NodeJS.ProcessEnv {
+/** The environment of an install against a registry: no age set, a fresh npm cache. */
+function installEnv(registry: Pick<Registry, "url">, npmCache: string): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const [key, value] of Object.entries(process.env))
     if (!/^(npm|pnpm)_config_/i.test(key)) env[key] = value;
@@ -742,6 +747,78 @@ async function testUnlocked(
   );
 }
 
+/** A version as `--published` takes it: exact, never a range or a tag. */
+export const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
+
+/** The command that creates a site of `starter` from `create-coreleaf@version`. */
+export function createArgs(
+  packageManager: PackageManager,
+  version: string,
+  starter: string,
+): string[] {
+  const own = [starter, "--yes", "--starter", starter];
+  return packageManager === "pnpm"
+    ? ["create", `coreleaf@${version}`, ...own]
+    : ["create", `coreleaf@${version}`, "--", ...own];
+}
+
+/** `--published`: a site of each starter, from npm, with each package manager. */
+async function testPublished(
+  version: string,
+  managers: readonly PackageManager[],
+): Promise<{ problems: string[]; summary: string[] }> {
+  const npmCache = mkdtempSync(join(tmpdir(), "cms-npm-cache-"));
+  const env = installEnv({ url: NPM_REGISTRY }, npmCache);
+  const problems: string[] = [];
+  const summary: string[] = [];
+  try {
+    for (const packageManager of managers)
+      for (const starter of STARTERS) {
+        const label = `a ${starter} site created from npm with ${packageManager}`;
+        const parent = mkdtempSync(join(tmpdir(), `cms-published-${packageManager}-`));
+        const site = join(parent, starter);
+        const created = await run(
+          packageManager,
+          createArgs(packageManager, version, starter),
+          parent,
+          { ...env, INIT_CWD: parent },
+        );
+        if (created.status !== 0) {
+          problems.push(`${label}: create coreleaf failed:\n${created.output}`);
+          continue;
+        }
+        const installed = join(site, "node_modules/coreleaf/package.json");
+        const got = existsSync(installed)
+          ? (JSON.parse(readFileSync(installed, "utf8")) as { version: string }).version
+          : "nothing";
+        if (got !== version) {
+          problems.push(`${label}: it installed coreleaf ${got}, not ${version}`);
+          continue;
+        }
+        const before = problems.length;
+        problems.push(
+          ...(await serve(
+            site,
+            label,
+            true,
+            starter === "blog" ? "Welcome to your new site" : undefined,
+          )),
+        );
+        if (problems.length === before)
+          summary.push(
+            `A ${starter} site created from npm with ${packageManager} installed coreleaf ${version}; it started, installed and rendered its home page.`,
+          );
+        rmSync(parent, { recursive: true, force: true });
+      }
+    summary.push(
+      `Tested with pnpm ${await versionOf("pnpm")} and npm ${await versionOf("npm")}, Node ${process.versions.node}.`,
+    );
+  } finally {
+    rmSync(npmCache, { recursive: true, force: true });
+  }
+  return { problems, summary };
+}
+
 /** The site's package.json for a lockfile: its root entry's dependencies. */
 export function sitePackageJson(npmLock: string): string {
   const lock = JSON.parse(npmLock) as {
@@ -818,7 +895,17 @@ const versionOf = async (command: string) =>
 
 async function main(argv: readonly string[]): Promise<number> {
   const usage =
-    "Usage: node scripts/packages.ts <out folder> [--site | --unlocked [--managers pnpm,npm]] | --audit";
+    "Usage: node scripts/packages.ts <out folder> [--site | --unlocked [--managers pnpm,npm]] | --audit | --published <version>";
+  const published = argv.indexOf("--published");
+  if (published !== -1) {
+    const version = argv[published + 1] ?? "";
+    if (!EXACT_VERSION.test(version)) {
+      console.error(usage);
+      return 2;
+    }
+    const tested = await testPublished(version, ["pnpm", "npm"]);
+    return report([`## Sites from npm, ${version}`, "", ...tested.summary], tested.problems);
+  }
   if (argv.includes("--audit")) {
     const audit = await auditPublished();
     return report(["## Audit", "", ...audit.summary], audit.problems);

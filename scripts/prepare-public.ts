@@ -29,7 +29,7 @@ export const PUBLIC: readonly RegExp[] = [
   /^\.changeset\/.+/,
   /^\.github\/dependabot\.yml$/,
   /^\.github\/ISSUE_TEMPLATE\/[a-z]+\.yml$/,
-  /^\.github\/workflows\/(ci|deploy|node-versions|weekly)\.yml$/,
+  /^\.github\/workflows\/(ci|deploy|from-npm|node-versions|weekly)\.yml$/,
   /^\.(gitignore|nvmrc|pnpmfile\.mjs)$/,
   /^(apps|packages|plugins|themes|starters|fixtures|deploy|brand|sites)\/.+/,
   /^scripts\/[^/]+\.ts$/,

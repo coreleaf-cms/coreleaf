@@ -1,0 +1,37 @@
+name: From npm
+
+# A release as anyone meets it (ADR 0062): on a clean runner, a site of each
+# starter created from npm itself with pnpm and with npm, at the exact version
+# asked for. Each installs that version, starts, creates its first admin and
+# renders its home page, the blog one with its sample content. By hand, after
+# a release. The repository gives only the script: the sites are created
+# outside it, from the registry. Nothing is published.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The exact version on npm, such as 0.6.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sites:
+    name: Sites from npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Sites from npm
+        env:
+          VERSION: ${{ inputs.version }}
+        run: node scripts/packages.ts --published "$VERSION"
