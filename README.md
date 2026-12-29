@@ -1,9 +1,14 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
-    <img alt="CoreLeaf" src="brand/logo-light.svg" height="64">
+    <img alt="CoreLeaf" src="brand/logo-light.svg" height="100">
   </picture>
 </h1>
+
+<p align="center">
+  <a href="https://github.com/coreleaf-cms/coreleaf/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/coreleaf-cms/coreleaf/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/coreleaf-cms/coreleaf/actions/workflows/docs.yml"><img alt="Docs" src="https://github.com/coreleaf-cms/coreleaf/actions/workflows/docs.yml/badge.svg?branch=main"></a>
+</p>
 
 An open source, self-hosted CMS written in TypeScript. It reinvents WordPress: it keeps what makes WordPress versatile (themes and plugins installable from the admin, hooks everywhere, a template hierarchy) and fixes what hurts:
 
