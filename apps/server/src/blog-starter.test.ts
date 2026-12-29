@@ -61,7 +61,9 @@ async function page(server: Server, path: string): Promise<{ status: number; htm
   return { status: res.status, html: await res.text() };
 }
 
-describe("the blog starter", () => {
+// Each test installs a site and processes the pack's six images: seconds on
+// a loaded CI runner, past the default 5 s.
+describe("the blog starter", { timeout: 30_000 }, () => {
   it("loads its English pack into its own theme, with the logo, menu, topics and footer", async () => {
     const server = await installed("en");
     expect(server.themes.active()?.name).toBe("field-notes");
