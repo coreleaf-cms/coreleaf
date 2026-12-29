@@ -12,6 +12,7 @@ describe("prepare-public", () => {
     expect(isPublic("packages/core/src/index.ts")).toBe(true);
     expect(isPublic("docs/adr/0001-monorepo.md")).toBe(true);
     expect(isPublic("README.md")).toBe(true);
+    expect(isPublic("AGENTS.md")).toBe(true);
     expect(isPublic("docs/progress.md")).toBe(false);
     expect(isPublic("docs/roadmap.md")).toBe(false);
     expect(isPublic("docs/phases/alpha.md")).toBe(false);

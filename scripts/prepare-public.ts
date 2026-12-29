@@ -36,7 +36,7 @@ export const PUBLIC: readonly RegExp[] = [
   /^docs\/adr\/[^/]+\.md$/,
   /^docs\/architecture\.md$/,
   /^(biome\.jsonc|docker-compose\.s3\.yml|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|turbo\.json)$/,
-  /^(README|CONTRIBUTING|SECURITY|TRADEMARK)\.md$/,
+  /^(AGENTS|README|CONTRIBUTING|SECURITY|TRADEMARK)\.md$/,
   /^(LICENSE|NOTICE)$/,
 ];
 

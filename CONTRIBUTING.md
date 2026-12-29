@@ -2,6 +2,8 @@
 
 CoreLeaf is an alpha: its design still moves. Before a large change, open an issue to talk about it first.
 
+[AGENTS.md](AGENTS.md) adds how to work on the repository, where things are and its conventions, for people and coding agents alike.
+
 ## Working on the monorepo
 
 You need Node (the version in `.nvmrc`) and pnpm (the version in `packageManager`; `corepack enable` sets it up).
