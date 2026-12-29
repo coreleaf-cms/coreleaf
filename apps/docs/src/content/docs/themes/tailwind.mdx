@@ -15,7 +15,7 @@ The tool is a development dependency of your theme's folder. This `package.json`
 
 <Excerpt file="fixtures/theme-tailwind/package.json" keys={["scripts", "devDependencies"]} />
 
-`build` writes the stylesheet once, minified; `dev` writes it again on every change, which pairs with [developing the theme locally](/themes/local-development/): the CMS sees the new stylesheet at the next request.
+`build` writes the stylesheet once, minified; `dev` writes it again on every change, which pairs with [developing the theme locally](/coreleaf/themes/local-development/): the CMS sees the new stylesheet at the next request.
 
 ## The source stylesheet
 
@@ -56,7 +56,7 @@ Build before you pack, then leave the tool's files out of the zip:
 - in: `theme.json`, the templates, `locales/` and the compiled `assets/styles.css`;
 - out: `src/`, `node_modules` and the tool's `package.json`, which the site does not use.
 
-Check the folder as an upload before you zip it, as in [Packing and uploading your theme](/themes/packing/).
+Check the folder as an upload before you zip it, as in [Packing and uploading your theme](/coreleaf/themes/packing/).
 
 ## What does not work
 

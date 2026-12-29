@@ -35,7 +35,7 @@ No `package.json` is needed: `theme.json` gives the theme's `name` and `version`
 - `menuLocations` are the places where the theme shows a menu; an administrator assigns a menu to each in **Menus**.
 - `assets` lists every file the browser loads. A template links one by its path there, with its `./`: `{{ "./img/logo.svg" | asset_url }}`. A path that is not listed gives nothing.
 
-The [JSON Schema of `theme.json`](/reference/manifests/) lets your editor check the file as you write it: the `$schema` key points to the copy the `coreleaf` package installs.
+The [JSON Schema of `theme.json`](/coreleaf/reference/manifests/) lets your editor check the file as you write it: the `$schema` key points to the copy the `coreleaf` package installs.
 
 ## The layout
 
@@ -92,7 +92,7 @@ A template gets the data of its page. When it needs more, it declares the query 
 
 <Excerpt file="starters/blank/themes/starter/templates/page.liquid" />
 
-`latest` is a list of entries, as the listing's items are. The block's queries are `entries`, `entry`, `singleton`, `menu` and `terms`; [Theme data](/reference/theme-data/) lists their options and limits.
+`latest` is a list of entries, as the listing's items are. The block's queries are `entries`, `entry`, `singleton`, `menu` and `terms`; [Theme data](/coreleaf/reference/theme-data/) lists their options and limits.
 
 Content every page shows, such as a footer with a newsletter form or a map, goes in a singleton, which the layout reads with a `singleton` query. The blocks in its rich text work as they do in an entry: a plugin's form or map loads its data on every page, and the page is still cached.
 
@@ -124,7 +124,7 @@ Render it in the post's template, around the plain link, and add `permalink` to 
 - It imports nothing but files of the theme listed in `assets`; never a package.
 - The props are checked on the server against `theme.json`. A wrong value leaves the plain HTML in place and is counted in **System**; it never breaks the page.
 
-A theme setting is the next step: [Settings and the site's identity](/themes/settings/).
+A theme setting is the next step: [Settings and the site's identity](/coreleaf/themes/settings/).
 
 ## Checking it
 
@@ -132,4 +132,4 @@ A theme setting is the next step: [Settings and the site's identity](/themes/set
 pnpm check themes/starter
 ```
 
-The check compiles every template, reads the data blocks and the islands' imports, and warns about a variable that does not exist in the [theme data](/reference/theme-data/), a translation a locale lacks, and a file `asset_url` names that `assets` does not list by that path. Then [develop it locally](/themes/local-development/) and [pack it](/themes/packing/).
+The check compiles every template, reads the data blocks and the islands' imports, and warns about a variable that does not exist in the [theme data](/coreleaf/reference/theme-data/), a translation a locale lacks, and a file `asset_url` names that `assets` does not list by that path. Then [develop it locally](/coreleaf/themes/local-development/) and [pack it](/coreleaf/themes/packing/).

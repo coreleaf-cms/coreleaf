@@ -11,8 +11,8 @@ Written by `pnpm --filter @coreleaf/docs reference` from [`packages/schema/src/m
 
 A plugin's `plugin.json` and a theme's `theme.json` are read and checked before any of their code runs. Their JSON Schemas, generated from the same Zod schemas the CMS checks them with, let an editor complete and check them as you type:
 
-- [`plugin.schema.json`](/schemas/plugin.schema.json)
-- [`theme.schema.json`](/schemas/theme.schema.json)
+- [`plugin.schema.json`](/coreleaf/schemas/plugin.schema.json)
+- [`theme.schema.json`](/coreleaf/schemas/theme.schema.json)
 
 Both ship inside the `coreleaf` package, in `schemas/`, at the version the site runs: point the file's `$schema` at that copy, which works offline. From a theme in a site's `themes/my-theme/`:
 

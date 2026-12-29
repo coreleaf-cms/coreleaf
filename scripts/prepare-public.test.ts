@@ -20,6 +20,7 @@ describe("prepare-public", () => {
     expect(isPublic("CLAUDE.md")).toBe(false);
     expect(isPublic(".github/workflows/windows-probe.yml")).toBe(false);
     expect(isPublic(".github/workflows/from-npm.yml")).toBe(true);
+    expect(isPublic(".github/workflows/docs.yml")).toBe(true);
     expect(isPublic("sites/dev/.env")).toBe(false);
     expect(isPublic(".public-terms")).toBe(false);
   });

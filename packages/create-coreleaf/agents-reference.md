@@ -53,7 +53,7 @@ under the environment's own variables, and every relative path starts from it.
 
 ## The data a template sees
 
-Every variable a Liquid template sees at its top level; their fields, the filters and the tags are in the [theme data reference](https://github.com/coreleaf-cms/coreleaf/blob/main/apps/docs/src/content/docs/reference/theme-data.md).
+Every variable a Liquid template sees at its top level; their fields, the filters and the tags are in the [theme data reference](https://coreleaf-cms.github.io/coreleaf/reference/theme-data/).
 
 | Variable | Type | What it holds |
 | --- | --- | --- |

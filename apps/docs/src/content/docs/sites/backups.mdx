@@ -8,7 +8,7 @@ sidebar:
 import { Aside } from "@astrojs/starlight/components";
 import Excerpt from "../../../components/Excerpt.astro";
 
-A backup is one `.tar.gz` file with everything a SQLite site needs to come back on another machine (ADR 0060). It is made while the site runs, without stopping it, and a standard `tar` opens it: you never need the CMS to look inside your own backup. This guide follows the machine of [Running in production](/sites/production/).
+A backup is one `.tar.gz` file with everything a SQLite site needs to come back on another machine (ADR 0060). It is made while the site runs, without stopping it, and a standard `tar` opens it: you never need the CMS to look inside your own backup. This guide follows the machine of [Running in production](/coreleaf/sites/production/).
 
 ## What a backup holds
 
@@ -55,7 +55,7 @@ R2 has no object versioning. To keep a backup from being deleted by mistake, or 
 
 A restore puts a backup onto an **empty site with the server stopped**: no users, no entries written by someone, no media and no uploaded packages. It checks the archive and every checksum before writing anything, extracts in the data folder's file system, and puts the database in place last: a restore that fails midway never leaves a site that looks complete.
 
-1. Install the server as [Running in production](/sites/production/) says, up to `config check`, without starting it, or stop it with `sudo systemctl stop cms`.
+1. Install the server as [Running in production](/coreleaf/sites/production/) says, up to `config check`, without starting it, or stop it with `sudo systemctl stop cms`.
 2. Put the backup's encryption key in the site's `/srv/cms/.env` as `CMS_ENCRYPTION_KEY` (or the key file in the data folder).
 3. Copy the backup to the server, and restore it:
 

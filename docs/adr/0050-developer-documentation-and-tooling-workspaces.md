@@ -12,7 +12,7 @@ Built in the monorepo, the docs' toolchain (Astro and Starlight) brings dependen
 
 ## Decision
 
-- **`apps/docs`**, a private workspace built with Astro and Starlight (`astro` 7.5.2, `@astrojs/starlight` 0.43.3), English first, Spanish later with Starlight's i18n. Sections: users, the theme handbook, the plugin handbook, reference, architecture; the architecture links to `architecture.md` and the ADRs in the repository instead of copying them. It is never served by the CMS, and is not deployed for now (`pnpm docs` runs it locally).
+- **`apps/docs`**, a private workspace built with Astro and Starlight (`astro` 7.5.2, `@astrojs/starlight` 0.43.3), English first, Spanish later with Starlight's i18n. Sections: users, the theme handbook, the plugin handbook, reference, architecture; the architecture links to `architecture.md` and the ADRs in the repository instead of copying them. It is never served by the CMS; `pnpm docs` runs it locally (published on GitHub Pages since 2026-12-29, see the amendment).
 - **Its build fails on a broken internal link** (`apps/docs/scripts/check-links.ts`, no dependency): every `href="/…"` of the built pages must name a built file. It is kept out of the root's `pnpm build` and Changesets; CI builds it in a step of its own.
 - **Tooling workspaces**, declared by name in `TOOLING_WORKSPACES` of `scripts/check-boundaries.ts`: today only `apps/docs`. The single-copy rules (`preact`, `prosemirror-model`, `es-module-lexer`, `yauzl`, `leaflet`) count the versions that the other workspaces reach in the lockfile, through workspace links and transitive dependencies; what only a tooling workspace reaches is left out. Adding a workspace to that list is a decision of its own.
 - **Nothing that ships depends on a tooling workspace**, directly or through another workspace: `check-boundaries` refuses it.
@@ -30,6 +30,16 @@ Built in the monorepo, the docs' toolchain (Astro and Starlight) brings dependen
 
 - A guide shows code with `<Excerpt>` (`apps/docs/src/components/Excerpt.astro`): a file of the repository read when the docs are built, all of it, a `// #region <name>` of it, or some top-level keys of a JSON file. A missing file, region or key fails the build, so a guide never shows code that is not built and tested.
 - The first guide, "Your first plugin", is built on `fixtures/plugin-guestbook`, whose source carries the regions it shows. The docs' build and tests take the fixture as an input in Turbo.
+
+## Amendment (2026-12-29): published on GitHub Pages
+
+The repository is open, so the docs are published for third parties, as decided: on GitHub Pages, at `https://coreleaf-cms.github.io/coreleaf/`.
+
+- **A base path, `/coreleaf`,** set in `astro.config.ts` from `DOCS_SITE` and `DOCS_BASE` (`apps/docs/src/lib/links.ts`). Astro puts it in front of its own pages and assets, not in front of the links written in the content. Rewriting those at build time would take a Markdown plugin, and Astro 7's Markdown processor needs a package of its own for one. So each link in the content carries the base (`/coreleaf/sites/start-here/`), and the generated reference writes it from `DOCS_BASE`.
+- **The link check knows the base:** a site path without it leaves the docs and fails the build, as a path to nothing built does. It now checks `src` as well as `href`, and has its tests (`links.test.ts`).
+- **`.github/workflows/docs.yml`** builds the docs on every push to `main` (the guides read files from across the repository) and by hand, never on a pull request, and publishes them with `actions/deploy-pages`. Only its deploy job may write to Pages.
+- **Links to the docs point to the published pages:** the README, a new site's `AGENTS.md` and the reference parts it carries. The "Edit page" link still points to the source in the repository.
+- **A domain of its own** later changes `DOCS_SITE` and `DOCS_BASE`, and the links in the content with them; the link check finds any that did not.
 
 ## Consequences
 

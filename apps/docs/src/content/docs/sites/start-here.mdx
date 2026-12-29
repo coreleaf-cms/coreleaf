@@ -9,7 +9,7 @@ sidebar:
 CoreLeaf is an alpha: do not use it in production. Later versions may break compatibility, in the data, the configuration and the APIs, without a migration path. A plugin runs with full access to the server: install only plugins you trust.
 :::
 
-You need Node 24.3 or later (24 or 26) and pnpm or npm, on Linux or macOS; on Windows, WSL2. [Where CoreLeaf runs](/sites/where-it-runs/) has the details.
+You need Node 24.3 or later (24 or 26) and pnpm or npm, on Linux or macOS; on Windows, WSL2. [Where CoreLeaf runs](/coreleaf/sites/where-it-runs/) has the details.
 
 ```sh
 pnpm create coreleaf my-site
@@ -17,13 +17,13 @@ cd my-site
 pnpm dev
 ```
 
-With npm: `npm create coreleaf@latest my-site`, then `npm run dev`. `create-coreleaf` asks the site's name and its starter: `blank`, a minimal theme to start from, or `blog`, a theme with sample content ([Starters and sample content](/sites/starters/)). It writes the site's folder, a `.env` with its secrets, and installs it.
+With npm: `npm create coreleaf@latest my-site`, then `npm run dev`. `create-coreleaf` asks the site's name and its starter: `blank`, a minimal theme to start from, or `blog`, a theme with sample content ([Starters and sample content](/coreleaf/sites/starters/)). It writes the site's folder, a `.env` with its secrets, and installs it.
 
 `pnpm dev` runs `cms dev`: the server at http://localhost:3000, restarted when `cms.config.ts` changes, and the theme reloaded when one of its files changes. Open http://localhost:3000/admin/: the installer asks the site's name, its language and the first administrator, and, with the `blog` starter, offers to load the sample content.
 
 ## Next
 
-- [Your first theme](/themes/first-theme/): the theme in `themes/starter`, file by file: its manifest, the layout, the template hierarchy, a data block, translations and an island.
-- [Your first plugin](/plugins/first-plugin/): a guestbook, with a block, its settings, a public form and an island, packed as a zip and uploaded from the admin.
-- [The site's folder](/sites/site-folder/): what each file of the site is for.
-- [Running in production](/sites/production/): a site on a server, behind a proxy, with its backups.
+- [Your first theme](/coreleaf/themes/first-theme/): the theme in `themes/starter`, file by file: its manifest, the layout, the template hierarchy, a data block, translations and an island.
+- [Your first plugin](/coreleaf/plugins/first-plugin/): a guestbook, with a block, its settings, a public form and an island, packed as a zip and uploaded from the admin.
+- [The site's folder](/coreleaf/sites/site-folder/): what each file of the site is for.
+- [Running in production](/coreleaf/sites/production/): a site on a server, behind a proxy, with its backups.

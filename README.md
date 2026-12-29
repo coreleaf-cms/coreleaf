@@ -30,7 +30,7 @@ pnpm dev
 
 Then open http://localhost:3000/admin/ to create the administrator. With npm: `npm create coreleaf@latest my-site`, then `npm run dev`.
 
-The site's folder holds its configuration (`cms.config.ts`), its theme (`themes/`), its `.env` and its data. The `blog` starter brings a theme and sample content; `blank`, a minimal theme to start from. The documentation is in [`apps/docs`](apps/docs/src/content/docs/index.mdx), to read in the repository or locally with `pnpm docs`. Begin with [Start here](apps/docs/src/content/docs/sites/start-here.mdx), [Your first theme](apps/docs/src/content/docs/themes/first-theme.mdx), [Your first plugin](apps/docs/src/content/docs/plugins/first-plugin.mdx) and [Where CoreLeaf runs](apps/docs/src/content/docs/sites/where-it-runs.mdx).
+The site's folder holds its configuration (`cms.config.ts`), its theme (`themes/`), its `.env` and its data. The `blog` starter brings a theme and sample content; `blank`, a minimal theme to start from. Read [the documentation](https://coreleaf-cms.github.io/coreleaf/); its source is in [`apps/docs`](apps/docs). Begin with [Start here](https://coreleaf-cms.github.io/coreleaf/sites/start-here/), [Your first theme](https://coreleaf-cms.github.io/coreleaf/themes/first-theme/), [Your first plugin](https://coreleaf-cms.github.io/coreleaf/plugins/first-plugin/) and [Where CoreLeaf runs](https://coreleaf-cms.github.io/coreleaf/sites/where-it-runs/).
 
 ## Know before you try it
 

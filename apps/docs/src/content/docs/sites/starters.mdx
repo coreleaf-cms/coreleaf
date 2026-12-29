@@ -17,7 +17,7 @@ With `--yes`, it asks nothing and takes `blank`.
 
 ## The two starters
 
-- **`blank`**: a small theme of its own and no content. Its front page says which file to edit, `themes/starter/templates/home.liquid`, and that the first content is made in the admin. It is the theme of [Your first theme](/themes/first-theme/), file for file.
+- **`blank`**: a small theme of its own and no content. Its front page says which file to edit, `themes/starter/templates/home.liquid`, and that the first content is made in the admin. It is the theme of [Your first theme](/coreleaf/themes/first-theme/), file for file.
 - **`blog`**: the theme Field Notes, and sample content in English and Spanish: five short posts that teach the admin (editing a post, the theme's colors, menus, images), an About page, two topics, a menu, a logo and six pictures. The pictures are paintings in the public domain, from the open access collection of The Metropolitan Museum of Art; `CREDITS.md` names each one.
 
 Either way, the theme is in `themes/` and `cms.config.ts` names it in `defaultTheme`, so the site starts with it and **Appearance** can still switch to another ([ADR 0064](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0064-a-sites-default-theme.md)):
@@ -39,7 +39,7 @@ Remove what you no longer need from the admin like any other content. Deleting `
 
 ## Writing a content pack
 
-A pack is a JSON file in the format of the [content pack reference](/reference/content-pack/) (its JSON Schema is in `node_modules/coreleaf/schemas/content-pack.schema.json`, which the `$schema` key points to). It names everything by what a person would type, never by an id:
+A pack is a JSON file in the format of the [content pack reference](/coreleaf/reference/content-pack/) (its JSON Schema is in `node_modules/coreleaf/schemas/content-pack.schema.json`, which the `$schema` key points to). It names everything by what a person would type, never by an id:
 
 - a media file by its path from `content/`, as `{ "file": "media/harbor.jpg" }`, with its alternative text;
 - an entry by its collection and slug, a term by its taxonomy and slug;

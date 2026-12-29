@@ -2,7 +2,7 @@
   "name": "@coreleaf/docs",
   "version": "0.0.0",
   "private": true,
-  "description": "Developer documentation, built with Astro Starlight: a local reference for now, never served by the CMS.",
+  "description": "Developer documentation, built with Astro Starlight and published on GitHub Pages; never served by the CMS.",
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

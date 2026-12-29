@@ -13,7 +13,7 @@ This guide puts a site on a small Debian VM with Cloudflare in front: a Google C
 Three places, kept apart (ADR 0061):
 
 - **`/opt/cms`**, the CMS: one folder per version in `releases/`, and `current`, a link to the one in use. Read-only for the service; an update adds a version and moves the link.
-- **`/srv/cms`**, [the site's folder](/sites/site-folder/): `cms.config.ts` and `.env`, what is yours.
+- **`/srv/cms`**, [the site's folder](/coreleaf/sites/site-folder/): `cms.config.ts` and `.env`, what is yours.
 - **`/var/lib/cms`**, the data: the database, local media, uploaded plugins and themes, the copies made before updates.
 
 Every command and file on this page is read from [`deploy/`](https://github.com/coreleaf-cms/coreleaf/tree/main/deploy) when the docs are built; the archive carries the same files in its own `deploy/`. CI installs the archive in a clean Debian with the steps a container can run: `deploy/steps.sh` holds them, one function per step. The [checklist](#checklist) at the end runs the rest on the real machine.
@@ -88,7 +88,7 @@ Once the service runs, open Settings › Email and send a test message: it goes 
 
 ## Backups
 
-`backups` in `cms.config.ts` makes a backup every day and uploads it to a private bucket of its own, with credentials of its own in `.env`. What a backup holds, how to make one by hand and how to restore it onto another machine are in [Backups and restore](/sites/backups/). Keep a copy of `CMS_ENCRYPTION_KEY` outside this machine: backups never hold it.
+`backups` in `cms.config.ts` makes a backup every day and uploads it to a private bucket of its own, with credentials of its own in `.env`. What a backup holds, how to make one by hand and how to restore it onto another machine are in [Backups and restore](/coreleaf/sites/backups/). Keep a copy of `CMS_ENCRYPTION_KEY` outside this machine: backups never hold it.
 
 ## The service
 

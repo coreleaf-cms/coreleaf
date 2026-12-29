@@ -238,7 +238,8 @@ CoreLeaf.
 `;
 }
 
-const DOCS = "https://github.com/coreleaf-cms/coreleaf/blob/main/apps/docs/src/content/docs";
+/** The published docs (ADR 0050). */
+const DOCS = "https://coreleaf-cms.github.io/coreleaf";
 
 /**
  * AGENTS.md's reference parts, the commands and the Liquid data, generated
@@ -271,11 +272,11 @@ This folder is a CoreLeaf site. CoreLeaf is a dependency (\`coreleaf\` in
 ## Themes and plugins
 
 - A theme is a folder of Liquid templates with a \`theme.json\`, listed in
-  \`cms.config.ts\`: [Your first theme](${DOCS}/themes/first-theme.mdx).
+  \`cms.config.ts\`: [Your first theme](${DOCS}/themes/first-theme/).
   Colors, spacing and fonts are the theme's tokens, which the admin can change:
   use \`var(--color-*)\`, \`var(--space-*)\` and \`var(--font-*)\` in its CSS.
 - A plugin adds collections, blocks, hooks and admin pages, with the
-  permissions it declares: [Your first plugin](${DOCS}/plugins/first-plugin.mdx).
+  permissions it declares: [Your first plugin](${DOCS}/plugins/first-plugin/).
 - Run \`${runScript(options.packageManager, "check")}\` on a theme or a plugin after each change, and fix what it says.
 
 ${agentsReference()}`;

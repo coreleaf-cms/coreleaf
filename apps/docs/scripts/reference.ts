@@ -30,6 +30,7 @@ import {
 } from "@coreleaf/schema/manifests";
 import { API_ROUTES } from "@coreleaf/sdk";
 import { z } from "zod";
+import { DOCS_BASE, DOCS_SITE } from "../src/lib/links.ts";
 
 const DOCS = join(import.meta.dirname, "..");
 const ROOT = join(DOCS, "../..");
@@ -269,8 +270,8 @@ function manifestsPage(): string {
     ["packages/schema/src/manifest.ts"],
     `A plugin's \`plugin.json\` and a theme's \`theme.json\` are read and checked before any of their code runs. Their JSON Schemas, generated from the same Zod schemas the CMS checks them with, let an editor complete and check them as you type:
 
-- [\`plugin.schema.json\`](/schemas/plugin.schema.json)
-- [\`theme.schema.json\`](/schemas/theme.schema.json)
+- [\`plugin.schema.json\`](${DOCS_BASE}/schemas/plugin.schema.json)
+- [\`theme.schema.json\`](${DOCS_BASE}/schemas/theme.schema.json)
 
 Both ship inside the \`coreleaf\` package, in \`schemas/\`, at the version the site runs: point the file's \`$schema\` at that copy, which works offline. From a theme in a site's \`themes/my-theme/\`:
 
@@ -523,7 +524,7 @@ function contentPackPage(): string {
     ["packages/schema/src/content-pack.ts"],
     `A content pack is a starter's sample content: a \`content.<locale>.json\` per language and the media files beside it, loaded once into an empty site through the core's services. Its JSON Schema, generated from the same Zod schema the CMS checks it with:
 
-- [\`content-pack.schema.json\`](/schemas/content-pack.schema.json)
+- [\`content-pack.schema.json\`](${DOCS_BASE}/schemas/content-pack.schema.json)
 
 It ships inside the \`coreleaf\` package, in \`schemas/\`. From a site's \`content/\` folder:
 
@@ -560,7 +561,8 @@ const schemaFile = (schema: z.ZodType) =>
     2,
   )}\n`;
 
-const DOCS_PAGES = `${REPOSITORY}/apps/docs/src/content/docs`;
+/** The published docs, where a new site's `AGENTS.md` points. */
+const DOCS_PAGES = `${DOCS_SITE}${DOCS_BASE}`;
 
 /**
  * The reference parts of a new site's \`AGENTS.md\` (the alpha's task 4):
@@ -589,7 +591,7 @@ ${usage}
 
 ## The data a template sees
 
-Every variable a Liquid template sees at its top level; their fields, the filters and the tags are in the [theme data reference](${DOCS_PAGES}/reference/theme-data.md).
+Every variable a Liquid template sees at its top level; their fields, the filters and the tags are in the [theme data reference](${DOCS_PAGES}/reference/theme-data/).
 
 | Variable | Type | What it holds |
 | --- | --- | --- |

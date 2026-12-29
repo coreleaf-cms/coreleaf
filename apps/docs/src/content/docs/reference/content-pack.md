@@ -11,7 +11,7 @@ Written by `pnpm --filter @coreleaf/docs reference` from [`packages/schema/src/c
 
 A content pack is a starter's sample content: a `content.<locale>.json` per language and the media files beside it, loaded once into an empty site through the core's services. Its JSON Schema, generated from the same Zod schema the CMS checks it with:
 
-- [`content-pack.schema.json`](/schemas/content-pack.schema.json)
+- [`content-pack.schema.json`](/coreleaf/schemas/content-pack.schema.json)
 
 It ships inside the `coreleaf` package, in `schemas/`. From a site's `content/` folder:
 

@@ -36,11 +36,11 @@ Start with who the plugin is and what it needs:
 
 - `name` and `version` must be the package's.
 - `engines.cms` is the range of CoreLeaf versions it runs on.
-- `icon` is how the Plugins screen shows it: a name from the [list of icons](/reference/manifests/), lucide's. A name the CMS does not have shows a plug, and `cms check` warns.
+- `icon` is how the Plugins screen shows it: a name from the [list of icons](/coreleaf/reference/manifests/), lucide's. A name the CMS does not have shows a plug, and `cms check` warns.
 - `namespace` prefixes what it adds to shared places: its block is `guestbook/book`, its island `guestbook-counter`.
-- `permissions` lists what it may do, from a [closed vocabulary](/reference/permissions/): its own tables, its own settings, and a public form. Anything it does not declare is denied.
+- `permissions` lists what it may do, from a [closed vocabulary](/coreleaf/reference/permissions/): its own tables, its own settings, and a public form. Anything it does not declare is denied.
 
-The [JSON Schema of `plugin.json`](/reference/manifests/) lets your editor check the file as you write it.
+The [JSON Schema of `plugin.json`](/coreleaf/reference/manifests/) lets your editor check the file as you write it.
 
 ## Its own table
 
@@ -142,6 +142,6 @@ Upload it: the admin offers the update and says what it changes. A new permissio
 
 ## Where next
 
-- [Permissions](/reference/permissions/), [hooks](/reference/hooks/) and [API routes](/reference/api/): what a plugin can reach.
-- [The manifests' JSON Schemas](/reference/manifests/).
+- [Permissions](/coreleaf/reference/permissions/), [hooks](/coreleaf/reference/hooks/) and [API routes](/coreleaf/reference/api/): what a plugin can reach.
+- [The manifests' JSON Schemas](/coreleaf/reference/manifests/).
 - [ADR 0034](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0034-plugin-permissions-and-scoped-context.md) (permissions) and [ADR 0044](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0044-installing-updating-and-rolling-back-plugins-and-themes.md) (uploads): why it works this way.
