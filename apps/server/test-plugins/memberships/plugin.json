@@ -1,0 +1,38 @@
+{
+  "name": "@cms-test/memberships",
+  "version": "1.0.0",
+  "engines": { "cms": ">=0.1.0" },
+  "entry": "./index.js",
+  "label": { "label": "Memberships", "translations": { "es": "Membresías" } },
+  "description": {
+    "label": "A test plugin, not a product: content restricted by level (ADR 0042)."
+  },
+  "namespace": "memberships",
+  "permissions": { "cache:visitor": true, "tables": true, "api:routes": true },
+  "tables": {
+    "levels": {
+      "columns": {
+        "user_id": { "type": "text", "notNull": true },
+        "level": { "type": "text", "notNull": true }
+      },
+      "primaryKey": ["user_id"]
+    },
+    "restricted": {
+      "columns": {
+        "slug": { "type": "text", "notNull": true },
+        "body": { "type": "text", "notNull": true }
+      },
+      "primaryKey": ["slug"]
+    }
+  },
+  "visitor": { "level": { "values": ["free", "pro"], "anonymous": "free" } },
+  "blocks": {
+    "restricted": {
+      "label": { "label": "Restricted content", "translations": { "es": "Contenido restringido" } },
+      "attrs": [
+        { "name": "content", "label": "Content", "type": "text", "required": true },
+        { "name": "level", "label": "Level", "type": "text", "required": true }
+      ]
+    }
+  }
+}

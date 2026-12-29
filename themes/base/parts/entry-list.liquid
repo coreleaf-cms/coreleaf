@@ -1,0 +1,17 @@
+{%- comment -%}
+  A listing's entries, or a message when it has none. A summary shows only
+  when its editor wrote it, never one taken from the text.
+{%- endcomment -%}
+{%- if items.size == 0 -%}
+<p class="empty">{{ "empty" | t }}</p>
+{%- else -%}
+<ul class="entry-list">
+  {%- for entry in items -%}
+  <li><article>
+    <h2>{% if entry.url %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</h2>
+    {%- if entry.collection == "posts" %}{% render "entry-meta", entry: entry %}{% endif -%}
+    {%- if entry.summary_source == "field" and entry.summary %}<p>{{ entry.summary }}</p>{% endif -%}
+  </article></li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}

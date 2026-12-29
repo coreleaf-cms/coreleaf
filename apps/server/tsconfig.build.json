@@ -1,0 +1,14 @@
+{
+  "extends": ["./tsconfig.json", "@coreleaf/tsconfig/build.json"],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test-data.ts",
+    "src/test-data/**",
+    "src/test-helpers.ts",
+    "src/e2e-site.ts",
+    "src/e2e-public-site.ts",
+    "src/e2e-base-theme-site.ts",
+    "src/dev.ts",
+    "src/public/fixture-theme.ts"
+  ]
+}

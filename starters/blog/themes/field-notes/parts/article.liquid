@@ -1,0 +1,13 @@
+{%- comment -%}
+  A page: its title, its featured image and its body, at the reading width or,
+  with `full`, as wide as the site.
+{%- endcomment -%}
+<article class="page{% if full %} page-full{% endif %}">
+  <header class="post-head rise"><h1>{{ entry.title }}</h1></header>
+  {%- if entry.image %}
+  <figure class="post-cover plate rise">{{ entry.image | image_tag: sizes: "(min-width: 64rem) 60rem, 100vw", loading: "eager" }}</figure>
+  {%- endif %}
+  {%- if entry.body %}
+  <div class="prose">{{ entry.body }}</div>
+  {%- endif %}
+</article>

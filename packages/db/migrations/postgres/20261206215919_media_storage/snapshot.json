@@ -1,0 +1,63 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "08042d0e-62e6-4571-9dd9-24c22ceb7eac",
+  "prevIds": ["c967370e-0352-4d08-b326-6476fe79049e"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_media", "storage"],
+      "writes": [
+        "s|col|public.cms_media.storage",
+        "n|col|public.cms_media.storage",
+        "e|col|public.cms_media.storage"
+      ],
+      "reads": ["n|tbl|public.cms_media", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_media", "filename_search"],
+      "writes": [
+        "s|col|public.cms_media.filename_search",
+        "n|col|public.cms_media.filename_search",
+        "e|col|public.cms_media.filename_search"
+      ],
+      "reads": ["n|tbl|public.cms_media", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_media",
+        "name": "storage",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'local'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_media",
+        "name": "filename_search",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

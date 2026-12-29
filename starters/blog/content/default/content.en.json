@@ -1,0 +1,815 @@
+{
+  "$schema": "../node_modules/coreleaf/schemas/content-pack.schema.json",
+  "version": 1,
+  "locale": "en",
+  "media": [
+    {
+      "file": "media/logo.png"
+    },
+    {
+      "file": "media/tivoli-hills.jpg",
+      "alt": "Green hills under a pale sky, with trees and a field in the foreground"
+    },
+    {
+      "file": "media/evening-clouds.jpg",
+      "alt": "Tall white and grey clouds in a blue evening sky"
+    },
+    {
+      "file": "media/distant-storm.jpg",
+      "alt": "A bank of storm clouds lit pink from below, under a blue sky"
+    },
+    {
+      "file": "media/rance-headland.jpg",
+      "alt": "A wooded headland running into calm green water"
+    },
+    {
+      "file": "media/sunset-plain.jpg",
+      "alt": "A flat plain under a sky fading from grey to orange at sunset"
+    },
+    {
+      "file": "media/stream-and-plants.jpg",
+      "alt": "A still stream reflecting the trees, with tall plants on its bank"
+    }
+  ],
+  "terms": [
+    {
+      "taxonomy": "categories",
+      "slug": "getting-started",
+      "name": "Getting started",
+      "description": "The first things to try on a new site: editing, publishing and adding images."
+    },
+    {
+      "taxonomy": "categories",
+      "slug": "design",
+      "name": "Design",
+      "description": "How the site looks: the theme's colors and its menus."
+    }
+  ],
+  "entries": [
+    {
+      "collection": "posts",
+      "slug": "welcome",
+      "status": "published",
+      "publishedAt": "2026-12-28T09:00:00Z",
+      "fields": {
+        "title": "Welcome to your new site",
+        "excerpt": "Everything here is sample content: five short posts that show how CoreLeaf works, and then step aside for yours.",
+        "featuredImage": {
+          "file": "media/evening-clouds.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This site was made from the blog starter. The posts, the About page, the menu and the pictures are here to show how the pieces fit together, and to be replaced."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The admin lives at "
+                },
+                {
+                  "type": "text",
+                  "text": "/admin",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "/admin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". Sign in with the account you created when you installed the site: you will find the posts under "
+                },
+                {
+                  "type": "text",
+                  "text": "Content",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", the pictures under "
+                },
+                {
+                  "type": "text",
+                  "text": "Media",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " and the look of the site under "
+                },
+                {
+                  "type": "text",
+                  "text": "Appearance",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Each of the next posts teaches one thing: "
+                },
+                {
+                  "type": "text",
+                  "text": "editing a post",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/edit-this-post"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "changing the theme's colors",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/change-the-colors"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "creating a menu",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/create-a-menu"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "text",
+                  "text": "adding images",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/images-everyone-can-read"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". Read them in any order, then delete them."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["getting-started"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "edit-this-post",
+      "status": "published",
+      "publishedAt": "2026-12-27T09:00:00Z",
+      "fields": {
+        "title": "Edit this post",
+        "excerpt": "Blocks, drafts, publishing, and the revisions that keep every earlier version.",
+        "featuredImage": {
+          "file": "media/tivoli-hills.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign in at "
+                },
+                {
+                  "type": "text",
+                  "text": "/admin",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "/admin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", go to "
+                },
+                {
+                  "type": "text",
+                  "text": "Content › Posts",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " and open this one. The title is at the top; below it, the body is made of blocks: paragraphs, headings, lists, images and quotes."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "To add a block, type "
+                },
+                {
+                  "type": "text",
+                  "text": "/",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " at the start of an empty line and pick one from the list."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Nothing is public until you say so"
+                }
+              ]
+            },
+            {
+              "type": "orderedList",
+              "attrs": {},
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Save draft",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " keeps your changes without showing them."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Publish",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " puts them on the site."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Revisions",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " lists every save: compare two, and bring an earlier one back."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Try it now: change this paragraph, publish, and reload this page."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "When you no longer need a sample post, choose "
+                },
+                {
+                  "type": "text",
+                  "text": "Move to trash",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " in its editor. From the trash, "
+                },
+                {
+                  "type": "text",
+                  "text": "Delete permanently",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " removes it for good."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["getting-started"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "change-the-colors",
+      "status": "published",
+      "publishedAt": "2026-12-26T09:00:00Z",
+      "fields": {
+        "title": "Change the theme's colors",
+        "excerpt": "A handful of tokens decide the colors, spacing and fonts of every page.",
+        "featuredImage": {
+          "file": "media/sunset-plain.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The theme does not hard-code its colors. It reads them, with its spacing and fonts, from a small set of values called tokens: change one, and every page follows."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Open "
+                },
+                {
+                  "type": "text",
+                  "text": "Appearance › Tokens",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". Under "
+                },
+                {
+                  "type": "text",
+                  "text": "Colors",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "Primary",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " is the color of links and buttons: pick another, or type a value such as "
+                },
+                {
+                  "type": "text",
+                  "text": "#353583",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". "
+                },
+                {
+                  "type": "text",
+                  "text": "Background",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "text",
+                  "text": "Text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " set the page itself."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Keep enough contrast between text and background, so everyone can read it. If a change does not convince you, "
+                },
+                {
+                  "type": "text",
+                  "text": "Reset to default",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " brings the theme's value back."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["design"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "create-a-menu",
+      "status": "published",
+      "publishedAt": "2026-12-25T09:00:00Z",
+      "fields": {
+        "title": "Create a menu",
+        "excerpt": "Links to pages, posts, topics or anywhere else, and the places they appear.",
+        "featuredImage": {
+          "file": "media/rance-headland.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The links at the top of this page are a menu. Menus are made in "
+                },
+                {
+                  "type": "text",
+                  "text": "Appearance › Menus",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", apart from your content, so a page can change without breaking them."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose "
+                },
+                {
+                  "type": "text",
+                  "text": "Add an item",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " and what to link to: an entry, such as a page or a post; a term, such as a topic; a collection's archive; or a custom link to any address. Leave the label empty and the item takes the title of what it links to. Put an item under the one above it to make a submenu, one level deep."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A menu shows on the site once it has a place. Under "
+                },
+                {
+                  "type": "text",
+                  "text": "Menu locations",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", choose which menu fills each place the theme offers, such as the header."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["design"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "images-everyone-can-read",
+      "status": "published",
+      "publishedAt": "2026-12-24T09:00:00Z",
+      "fields": {
+        "title": "Add images everyone can read",
+        "excerpt": "Uploads, lighter copies for phones, and the alternative text that describes them.",
+        "featuredImage": {
+          "file": "media/stream-and-plants.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Upload pictures in "
+                },
+                {
+                  "type": "text",
+                  "text": "Media",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", or insert them straight into a post with the image block. For each one, CoreLeaf makes lighter copies in the WebP format, so a phone downloads only the size it needs."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Give every image an "
+                },
+                {
+                  "type": "text",
+                  "text": "alternative text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ": a sentence that says what it shows, for people who use a screen reader and for search engines. Leave it empty only for an image that is pure decoration."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The pictures of this blog are oil sketches painted outdoors between 1785 and 1840, from the open access collection of The Metropolitan Museum of Art. They are in the public domain: keep them, change them or replace them."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["getting-started"]
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "about",
+      "status": "published",
+      "fields": {
+        "title": "About",
+        "featuredImage": {
+          "file": "media/distant-storm.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This is a page, not a post: it has no date and stays out of the list of posts. Use pages for what changes little, like who you are or how to reach you."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Write here who the site is for and what readers will find. Pages live under "
+                },
+                {
+                  "type": "text",
+                  "text": "Content › Pages",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", and this one is already in the menu."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "menus": [
+    {
+      "location": "header",
+      "name": "Main menu",
+      "items": [
+        {
+          "label": "Posts",
+          "url": "/"
+        },
+        {
+          "entry": {
+            "collection": "pages",
+            "slug": "about"
+          }
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "site.tagline": "Notes from a new CoreLeaf site",
+    "site.logo": {
+      "file": "media/logo.png"
+    },
+    "site.icon": {
+      "file": "media/logo.png"
+    },
+    "theme.settings.field-notes.footer_note": "Pictures: The Metropolitan Museum of Art, public domain · Made with CoreLeaf"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "name": "@coreleaf/plugin-sections",
+  "version": "0.6.0",
+  "engines": { "cms": ">=0.3.0" },
+  "entry": "./dist/index.js",
+  "label": { "label": "Sections", "translations": { "es": "Secciones" } },
+  "description": {
+    "label": "Hero, features and call-to-action blocks for pages.",
+    "translations": {
+      "es": "Bloques de portada, características y llamada a la acción para páginas."
+    }
+  },
+  "icon": "layout-template",
+  "namespace": "sections",
+  "blocks": {
+    "hero": {
+      "label": { "label": "Hero", "translations": { "es": "Portada" } },
+      "description": {
+        "label": "A heading, a short text, an image and a link, at the top of a page.",
+        "translations": {
+          "es": "Un título, un texto breve, una imagen y un enlace, al principio de una página."
+        }
+      },
+      "attrs": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "maxLength": 1000,
+          "admin": { "multiline": true }
+        },
+        { "name": "image", "label": "Image", "type": "media", "accept": ["image/*"] },
+        { "name": "linkLabel", "label": "Link text", "type": "text", "maxLength": 80 },
+        { "name": "linkUrl", "label": "Link address", "type": "url" }
+      ],
+      "attrLabels": {
+        "heading": { "es": "Título" },
+        "text": { "es": "Texto" },
+        "image": { "es": "Imagen" },
+        "linkLabel": { "es": "Texto del enlace" },
+        "linkUrl": { "es": "Dirección del enlace" }
+      }
+    },
+    "features": {
+      "label": { "label": "Features", "translations": { "es": "Características" } },
+      "description": {
+        "label": "A heading and a list of items, each with a title and a text.",
+        "translations": {
+          "es": "Un título y una lista de elementos, cada uno con su título y su texto."
+        }
+      },
+      "attrs": [
+        { "name": "heading", "label": "Heading", "type": "text", "maxLength": 200 },
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "group",
+          "multiple": true,
+          "required": true,
+          "min": 1,
+          "max": 12,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "text",
+              "required": true,
+              "maxLength": 120
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "type": "text",
+              "maxLength": 500,
+              "admin": { "multiline": true }
+            }
+          ]
+        }
+      ],
+      "attrLabels": {
+        "heading": { "es": "Título" },
+        "items": { "es": "Elementos" },
+        "items.title": { "es": "Título" },
+        "items.text": { "es": "Texto" }
+      }
+    },
+    "cta": {
+      "label": { "label": "Call to action", "translations": { "es": "Llamada a la acción" } },
+      "description": {
+        "label": "A heading, a text and one button that stands out.",
+        "translations": { "es": "Un título, un texto y un botón que destaca." }
+      },
+      "attrs": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text",
+          "required": true,
+          "maxLength": 200
+        },
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "maxLength": 500,
+          "admin": { "multiline": true }
+        },
+        {
+          "name": "buttonLabel",
+          "label": "Button text",
+          "type": "text",
+          "required": true,
+          "maxLength": 60
+        },
+        { "name": "buttonUrl", "label": "Button address", "type": "url", "required": true },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "options": [
+            { "value": "primary", "label": "Filled" },
+            { "value": "secondary", "label": "Outlined" }
+          ]
+        }
+      ],
+      "attrLabels": {
+        "heading": { "es": "Título" },
+        "text": { "es": "Texto" },
+        "buttonLabel": { "es": "Texto del botón" },
+        "buttonUrl": { "es": "Dirección del botón" },
+        "style": { "es": "Estilo" }
+      }
+    }
+  },
+  "assets": [{ "path": "./styles.css", "uses": { "blocks": ["hero", "features", "cta"] } }]
+}

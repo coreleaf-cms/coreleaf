@@ -1,0 +1,9 @@
+{%- comment -%} A group's item: its subfields, empty ones left out. {%- endcomment -%}
+{%- assign shown = rows | where: "empty", false -%}
+{%- if shown.size > 0 -%}
+<dl class="fields">
+  {%- for row in shown -%}
+  <dt>{{ row.label }}</dt><dd>{% render "field-value", row: row %}</dd>
+  {%- endfor -%}
+</dl>
+{%- endif -%}

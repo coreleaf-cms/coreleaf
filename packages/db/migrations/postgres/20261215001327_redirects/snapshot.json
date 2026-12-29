@@ -1,0 +1,307 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "24c3afcd-98b5-4376-a0a8-d5f69df1d360",
+  "prevIds": ["f88c5296-1d5b-4fbe-869f-ffc13ec6b71e"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_redirects"],
+      "writes": [
+        "s|tbl|public.cms_redirects",
+        "n|tbl|public.cms_redirects",
+        "e|tbl|public.cms_redirects",
+        "n|rel|public.cms_redirects",
+        "n|type|public.cms_redirects",
+        "n|rel|public.cms_redirects_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_redirects", "cms_redirects_source_unique"],
+      "writes": [
+        "s|idx|public.cms_redirects_source_unique",
+        "n|idx|public.cms_redirects_source_unique",
+        "e|idx|public.cms_redirects_source_unique",
+        "n|rel|public.cms_redirects_source_unique"
+      ],
+      "reads": [
+        "n|tbl|public.cms_redirects",
+        "n|sch|public",
+        "n|col|public.cms_redirects.source",
+        "n|col|public.cms_redirects.match"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_redirects", "cms_redirects_plugin_idx"],
+      "writes": [
+        "s|idx|public.cms_redirects_plugin_idx",
+        "n|idx|public.cms_redirects_plugin_idx",
+        "e|idx|public.cms_redirects_plugin_idx",
+        "n|rel|public.cms_redirects_plugin_idx"
+      ],
+      "reads": ["n|tbl|public.cms_redirects", "n|sch|public", "n|col|public.cms_redirects.plugin"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_redirects"],
+      "writes": [
+        "s|fk|public.cms_redirects.cms_redirects_plugin_cms_plugins_name_fkey",
+        "n|fk|public.cms_redirects.cms_redirects_plugin_cms_plugins_name_fkey",
+        "e|fk|public.cms_redirects.cms_redirects_plugin_cms_plugins_name_fkey",
+        "n|con|public.cms_redirects.cms_redirects_plugin_cms_plugins_name_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_redirects",
+        "n|sch|public",
+        "n|tbl|public.cms_plugins",
+        "n|sch|public",
+        "n|col|public.cms_redirects.plugin",
+        "n|col|public.cms_plugins.name",
+        "e|uniqueness|public.cms_plugins.name"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_redirects",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "plugin",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "match",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "destination",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "status",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_source_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "source",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "match",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_plugin_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "plugin",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_plugin_cms_plugins_name_fkey",
+        "nameExplicit": false,
+        "columns": ["plugin"],
+        "schemaTo": "public",
+        "tableTo": "cms_plugins",
+        "columnsTo": ["name"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_match_check",
+        "value": "\"match\" in ('exact', 'prefix')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_redirects",
+        "name": "cms_redirects_status_check",
+        "value": "\"status\" in (301, 302)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

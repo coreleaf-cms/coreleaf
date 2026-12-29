@@ -1,0 +1,35 @@
+{
+  "name": "@coreleaf/plugin-seo",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: the description, Open Graph and image search engines and link previews read.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./plugin.json": "./plugin.json"
+  },
+  "files": [
+    "dist",
+    "plugin.json",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -w -p tsconfig.build.json --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "@coreleaf/plugin-kit": "workspace:*"
+  }
+}

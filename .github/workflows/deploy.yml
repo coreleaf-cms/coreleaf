@@ -1,0 +1,252 @@
+name: Release archive and deploy guide
+
+# The release archive (ADR 0061), built and kept as a private artifact, then
+# installed with the guide "Running in production" in a clean Debian without
+# pnpm: the steps a container can run (deploy/steps.sh, from the archive), the
+# production configs checked, the systemd unit verified, cloudflared's and
+# Caddy's configs read by them, a backup restored, the CMS run read-only with a
+# plugin uploaded and an image's variants made, an update with a migration
+# pending and its rollback. The server's memory and the base theme's render are
+# measured on Linux. Only when what it checks changes, or by hand (Actions →
+# Release archive and deploy guide → Run workflow), which is how to get an
+# archive.
+on:
+  pull_request:
+    paths: &paths
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+      - "scripts/release*.ts"
+      - "scripts/measure-memory.ts"
+      - "scripts/measure-render.ts"
+      - "apps/server/package.json"
+      - "apps/server/bin/**"
+      - "apps/server/tsconfig.build.json"
+      - "apps/server/src/main.ts"
+      - "apps/server/src/cli.ts"
+      - "apps/server/src/node-version*.ts"
+      - "apps/server/src/config.ts"
+      - "apps/server/src/config-check.ts"
+      - "apps/server/src/site-config.ts"
+      - "apps/server/src/site/**"
+      - "apps/server/src/shared-imports.ts"
+      - "apps/server/src/storage.ts"
+      - "apps/server/src/proxy/**"
+      - "apps/server/src/backup/**"
+      - "apps/admin/package.json"
+      - "apps/docs/src/content/docs/sites/**"
+      - "themes/base/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: The release archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: The archive, checked against what it may hold
+        run: |
+          node scripts/release.ts "$RUNNER_TEMP/release" | tee "$RUNNER_TEMP/release.log"
+          { echo "### Release archive"; echo; tail -n 1 "$RUNNER_TEMP/release.log"; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Private while the repository is: kept with the run, never published.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coreleaf-linux-x64
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: For the tests only, a later version with a migration pending, and a plugin to upload
+        run: |
+          node scripts/release-next.ts "$RUNNER_TEMP/release"
+          node scripts/pack-plugin.ts fixtures/plugin-guestbook 1.0.0 "$RUNNER_TEMP/release/guestbook.zip"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-test
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: The server's memory on Linux
+        run: MALLOC_ARENA_MAX=2 node scripts/measure-memory.ts --heap 384
+
+      - name: The base theme's render on Linux, without the page cache
+        run: MALLOC_ARENA_MAX=2 node scripts/measure-render.ts
+
+  debian:
+    name: The archive installed on a clean Debian
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: debian:13
+    steps:
+      - name: What a new VM has
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git procps systemd
+
+      # The repository is checked out only for the check's script: the CMS
+      # comes from the archive alone.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-test
+          path: /root/release
+
+      - name: Node and the user, with the archive's own steps
+        working-directory: /root/release
+        run: |
+          VERSION=$(ls coreleaf-*-linux-x64.tar.gz | grep -v -- '-next-' | sed 's/^coreleaf-\(.*\)-linux-x64\.tar\.gz$/\1/')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          tar -xzf "coreleaf-$VERSION-linux-x64.tar.gz" --strip-components=2 "coreleaf-$VERSION/deploy/steps.sh"
+          sh steps.sh node user
+
+      - name: The archive installed, its checksum verified
+        working-directory: /root/release
+        run: sh steps.sh release
+
+      - name: Nothing of the repository nor of its tools
+        run: |
+          ! command -v pnpm
+          for path in src pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json node_modules/.bin; do
+            test ! -e "/opt/cms/current/$path"
+          done
+          test -z "$(find /opt/cms/current/ -name '*.test.js' -print -quit)"
+
+      - name: The environment, as the owner fills it in
+        run: |
+          sh /opt/cms/current/deploy/steps.sh env
+          sed -i 's|^CMS_S3_ACCESS_KEY_ID=.*|CMS_S3_ACCESS_KEY_ID=ci|; s|^CMS_S3_SECRET_ACCESS_KEY=.*|CMS_S3_SECRET_ACCESS_KEY=ci|; s|^CMS_SMTP_USER=.*|CMS_SMTP_USER=ci|; s|^CMS_SMTP_PASS=.*|CMS_SMTP_PASS=ci|; s|^CMS_BACKUP_ACCESS_KEY_ID=.*|CMS_BACKUP_ACCESS_KEY_ID=ci|; s|^CMS_BACKUP_SECRET_ACCESS_KEY=.*|CMS_BACKUP_SECRET_ACCESS_KEY=ci|' /srv/cms/.env
+          grep -q '^CMS_AUTH_SECRET=.\{32,\}' /srv/cms/.env
+          grep -q '^CMS_ENCRYPTION_KEY=.\{40,\}' /srv/cms/.env
+          test "$(stat -c '%a %U %G' /srv/cms/.env)" = "640 root cms"
+
+      - name: The production config, without node_modules, and the unit
+        run: |
+          sh /opt/cms/current/deploy/steps.sh config unit
+          test ! -e /srv/cms/node_modules
+
+      - name: The other configs of the guide
+        working-directory: /srv/cms
+        run: |
+          cp cms.config.ts /root/cms.config.production.ts
+          cp /opt/cms/current/deploy/cms.config.proxy.ts cms.config.ts
+          HOST=127.0.0.1 /opt/cms/current/bin/cms config check
+          cp /opt/cms/current/deploy/cms.config.docker.ts cms.config.ts
+          HOST=172.30.0.1 /opt/cms/current/bin/cms config check
+          # And the tunnel refuses to listen everywhere.
+          cp /root/cms.config.production.ts cms.config.ts
+          ! HOST=0.0.0.0 /opt/cms/current/bin/cms config check
+
+      - name: cloudflared reads the tunnel's config
+        run: |
+          sh /opt/cms/current/deploy/steps.sh cloudflared
+          install -d /etc/cloudflared
+          install -m 0644 /opt/cms/current/deploy/cloudflared/config.yml /etc/cloudflared/config.yml
+          sh /opt/cms/current/deploy/steps.sh tunnel-check
+
+      - name: Caddy reads its config
+        run: sh /opt/cms/current/deploy/steps.sh caddy caddy-config
+
+      - name: A backup, then its restore onto the site it came from, still empty
+        run: |
+          # The data folder as systemd's StateDirectory= makes it when the service
+          # starts, which a container does not do: owned by cms, mode 700.
+          install -d -m 0700 -o cms -g cms /var/lib/cms
+          sh /opt/cms/current/deploy/steps.sh backup
+          backup=$(ls /var/lib/cms/backups/manual-*.tar.gz)
+          test "$(stat -c '%a %U' "$backup")" = "600 cms"
+          BACKUP="$backup" sh /opt/cms/current/deploy/steps.sh restore
+          test "$(stat -c '%U' /var/lib/cms/cms.db)" = "cms"
+
+      # Read-only, as systemd's ProtectSystem=strict leaves it; the site's
+      # media on disk and no mail, so it runs without the network's services.
+      - name: The CMS read-only, a site in use, an update with a migration pending, and back
+        env:
+          EMAIL: admin@example.com
+          PASSWORD: a-release-check-password
+        run: |
+          chmod -R a-w /opt/cms/releases
+          cat > /srv/cms/cms.config.ts <<'CONFIG'
+          import { defineConfig } from "coreleaf";
+
+          export default defineConfig({ server: { trustedProxies: "tunnel" } });
+          CONFIG
+          sed -i 's|^CMS_BASE_URL=.*|CMS_BASE_URL=http://127.0.0.1:3000|' /srv/cms/.env
+          printf 'CMS_ADMIN_EMAIL=%s\nCMS_ADMIN_PASSWORD=%s\n' "$EMAIL" "$PASSWORD" >> /srv/cms/.env
+
+          # As the unit runs it: the cms user, the site's folder, the release in use.
+          start() {
+            touch /root/started
+            (cd /srv/cms && runuser -u cms -- env CMS_SITE_DIR=/srv/cms NODE_ENV=production MALLOC_ARENA_MAX=2 \
+              node --max-old-space-size=384 /opt/cms/current/dist/main.js >> /root/cms.log 2>&1 &)
+            for i in $(seq 1 60); do
+              curl -fsS http://127.0.0.1:3000/api/health > /dev/null 2>&1 && return 0
+              sleep 1
+            done
+            cat /root/cms.log
+            return 1
+          }
+          # And checks that it wrote nothing in the CMS's folder while it ran.
+          stop() {
+            pkill -f '/opt/cms/current/dist/main.js'
+            while pgrep -f '/opt/cms/current/dist/main.js' > /dev/null; do sleep 1; done
+            test -z "$(find /opt/cms -newer /root/started -print -quit)"
+            echo "ok: nothing written in /opt/cms while it ran"
+          }
+          table() {
+            node -e "const { DatabaseSync } = require('node:sqlite'); const db = new DatabaseSync('/var/lib/cms/cms.db', { readOnly: true }); console.log(db.prepare(\"select count(*) as n from sqlite_master where name = 'cms_release_check'\").get().n)"
+          }
+          start
+          node scripts/release-check.ts http://127.0.0.1:3000 /root/release/guestbook.zip @coreleaf/fixture-guestbook "$EMAIL" "$PASSWORD"
+          find /var/lib/cms/uploads -name '*-w*.webp' | grep -q .
+          echo "ok: the image's variants are on disk"
+          stop
+
+          # The update, as the guide makes it: the next version has one more migration.
+          cd /root/release
+          PREVIOUS="$VERSION"
+          VERSION="$VERSION-next" sh /opt/cms/current/deploy/steps.sh update
+          chmod -R a-w /opt/cms/releases
+          test "$(readlink /opt/cms/current)" = "releases/$PREVIOUS-next"
+          start
+          grep -q "Copied the database to /var/lib/cms/backups/pre-migration-" /root/cms.log
+          test "$(table)" = 1
+          COPY=$(ls /var/lib/cms/backups | grep '^pre-migration-')
+          echo "ok: updated, the database copied first ($COPY) and migrated"
+          stop
+
+          # And back: the previous version, with the copy from before migrating.
+          PREVIOUS="$PREVIOUS" COPY="$COPY" sh /opt/cms/current/deploy/steps.sh rollback
+          test "$(readlink /opt/cms/current)" = "releases/$PREVIOUS"
+          start
+          test "$(table)" = 0
+          node -e "fetch('http://127.0.0.1:3000/admin/').then((r) => process.exit(r.ok ? 0 : 1))"
+          echo "ok: back on $PREVIOUS, its database as before the update"
+          stop

@@ -1,0 +1,10 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  // Reads the package's files with Node; the render's own code has no Node types.
+  "exclude": ["src/boundaries.test.ts"]
+}

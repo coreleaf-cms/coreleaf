@@ -1,0 +1,7 @@
+{%- comment -%} The posts' index, on the front page or on the posts page: the posts page's title, or Blog. {%- endcomment -%}
+{%- if listing.label -%}
+  {%- assign heading = listing.label -%}
+{%- else -%}
+  {%- assign heading = "blog" | t -%}
+{%- endif -%}
+{%- render "listing", listing: listing, path: request.path, heading: heading -%}

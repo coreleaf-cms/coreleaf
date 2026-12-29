@@ -1,0 +1,61 @@
+{%- comment -%}
+  The posts on the front page: the newest one large, then a numbered index of
+  the rest, every topic, and a band with the About page; the following pages
+  as cards, then every topic. The band looks for the sample About page by its
+  slug, in English or Spanish: change the slugs below for your own page, or
+  remove the band.
+{%- endcomment -%}
+{%- data -%}{ "about": { "entry": "pages", "slug": "about" }, "acerca": { "entry": "pages", "slug": "acerca-de" }, "topics": { "terms": "categories" } }{%- enddata -%}
+{%- assign items = listing.items -%}
+{%- if items.size == 0 -%}
+<p class="empty">{{ "empty" | t }}</p>
+{%- elsif listing.page > 1 -%}
+<header class="listing-head"><div><h1>{% if listing.label %}{{ listing.label }}{% else %}{{ "blog" | t }}{% endif %}</h1></div></header>
+{%- render "cards", items: items, topics: true -%}
+{%- render "topics", topics: topics -%}
+{%- else -%}
+{%- assign lead = items.first -%}
+<section class="lead">
+  {%- if lead.image %}
+  <div class="plate rise">{{ lead.image | image_tag: sizes: "(min-width: 72rem) 37rem, (min-width: 45rem) 52vw, 100vw", loading: "eager" }}</div>
+  {%- endif %}
+  <div class="lead-text rise">
+    {%- render "topic", entry: lead %}
+    <h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+    {%- if lead.summary_source == "field" and lead.summary %}<p class="excerpt">{{ lead.summary }}</p>{% endif %}
+    {%- render "entry-meta", entry: lead %}
+    <a class="read" href="{{ lead.url }}">{{ "read_post" | t }}<span class="visually-hidden">: {{ lead.title }}</span></a>
+  </div>
+</section>
+{%- if items.size > 1 %}
+<section aria-labelledby="more-notes">
+  <div class="section-title"><h2 id="more-notes">{{ "more_notes" | t }}</h2></div>
+  <ol class="index">
+    {%- for entry in items offset: 1 %}
+    {%- assign number = forloop.index | plus: 1 %}
+    <li>
+      <span class="num" aria-hidden="true">{% if number < 10 %}0{% endif %}{{ number }}</span>
+      <div>
+        {%- render "topic", entry: entry %}
+        <h3><a href="{{ entry.url }}">{{ entry.title }}</a></h3>
+        {%- if entry.summary_source == "field" and entry.summary %}<p>{{ entry.summary }}</p>{% endif %}
+      </div>
+      {%- if entry.image %}<div class="plate">{{ entry.image | image_tag: sizes: "11rem", loading: "lazy" }}</div>{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+{%- render "topics", topics: topics -%}
+{%- assign about_page = about | default: acerca -%}
+{%- if about_page %}
+<section class="about-band" aria-labelledby="about-band">
+  <h2 id="about-band">{{ about_page.title }}</h2>
+  <div>
+    {%- if about_page.summary %}<p>{{ about_page.summary }}</p>{% endif %}
+    <a class="read" href="{{ about_page.url }}">{{ "read_more" | t }}<span class="visually-hidden">: {{ about_page.title }}</span></a>
+  </div>
+</section>
+{%- endif %}
+{%- endif %}
+{%- render "pagination", listing: listing -%}

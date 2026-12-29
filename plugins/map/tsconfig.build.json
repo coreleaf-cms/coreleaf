@@ -1,0 +1,5 @@
+{
+  "extends": ["./tsconfig.json", "@coreleaf/tsconfig/build.json"],
+  // The browser's island is built by Vite, with Leaflet in it (vite.config.ts).
+  "exclude": ["src/**/*.test.ts", "src/client/**"]
+}

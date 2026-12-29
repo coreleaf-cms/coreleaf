@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The manifests are the contract each zip carries: a change rebuilds.
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "manifests/**"]
+    },
+    // The manifest test reads the built editions.
+    "test": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "manifests/**"]
+    }
+  }
+}

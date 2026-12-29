@@ -1,0 +1,14 @@
+{%- comment -%}
+  A listing: its heading, its filters, its entries and its pages. The heading
+  is given as text: `heading`, and on a term's page its `eyebrow` and `description`.
+{%- endcomment -%}
+<section class="listing">
+  <header class="listing-header">
+    {%- if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif -%}
+    <h1>{{ heading }}</h1>
+    {%- if description %}<p class="term-description">{{ description }}</p>{% endif -%}
+  </header>
+  {%- render "filters", filters: listing.filters, path: path, reset: listing.reset_url -%}
+  {%- render "entry-list", items: listing.items -%}
+  {%- render "pagination", listing: listing -%}
+</section>

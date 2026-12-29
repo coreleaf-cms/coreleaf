@@ -1,0 +1,33 @@
+{
+  "name": "@coreleaf/theme-base",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. The CMS's base theme, in Liquid: every level of the template hierarchy, menus, and accessible styles on its tokens.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./theme.json": "./theme.json"
+  },
+  "files": [
+    "theme.json",
+    "styles.css",
+    "layout.liquid",
+    "templates",
+    "parts",
+    "locales",
+    "islands",
+    "NOTICE"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/core": "workspace:*",
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/node": "26.6.11"
+  }
+}

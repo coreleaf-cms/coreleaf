@@ -1,0 +1,30 @@
+{
+  "name": "cms",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "^24.3.0 || ^26.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=coreleaf --filter=@coreleaf/admin --filter=@coreleaf/plugin-sections --filter=@coreleaf/plugin-map",
+    "build": "turbo run build --filter=!@coreleaf/docs",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test && vitest run --dir scripts",
+    "test:s3-live": "node scripts/test-s3-live.ts",
+    "lint": "biome check . && node scripts/check-boundaries.ts && node scripts/check-admin-colors.ts && pnpm --filter @coreleaf/docs reference:check",
+    "format": "biome check --write .",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/manifest-versions.ts",
+    "docs": "pnpm --filter @coreleaf/docs dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@changesets/cli": "3.1.0",
+    "@types/node": "26.6.11",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

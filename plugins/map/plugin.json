@@ -1,0 +1,77 @@
+{
+  "name": "@coreleaf/plugin-map",
+  "version": "0.6.0",
+  "engines": { "cms": ">=0.4.0" },
+  "entry": "./dist/index.js",
+  "label": { "label": "Map", "translations": { "es": "Mapa" } },
+  "description": {
+    "label": "A map block for a place, interactive once you choose a tile provider.",
+    "translations": {
+      "es": "Un bloque de mapa para un lugar, interactivo al elegir un proveedor de mosaicos."
+    }
+  },
+  "icon": "map-pin",
+  "namespace": "map",
+  "permissions": {
+    "settings": true,
+    "render:csp": { "img-src": ["tileUrl"] }
+  },
+  "settings": [
+    {
+      "name": "tileUrl",
+      "label": "Tile address",
+      "description": "The provider's address for map tiles, with {z}, {x} and {y}, such as https://tile.example.org/{z}/{x}/{y}.png. Empty, maps show only the address and a link. Loading tiles shows each visitor's IP address to the provider, and its attribution must show on the map: check its terms.",
+      "type": "text",
+      "default": "",
+      "maxLength": 2048
+    },
+    {
+      "name": "attribution",
+      "label": "Attribution",
+      "description": "The text the provider asks to show on its maps, such as © OpenStreetMap contributors. Without it, maps stay static.",
+      "type": "text",
+      "default": "",
+      "maxLength": 300
+    }
+  ],
+  "settingLabels": {
+    "tileUrl": { "es": "Dirección de los mosaicos" },
+    "attribution": { "es": "Atribución" }
+  },
+  "settingDescriptions": {
+    "tileUrl": {
+      "es": "La dirección del proveedor para los mosaicos del mapa, con {z}, {x} e {y}, como https://tile.example.org/{z}/{x}/{y}.png. Vacía, los mapas muestran solo la dirección y un enlace. Cargar los mosaicos muestra al proveedor la dirección IP de cada visitante, y su atribución debe verse en el mapa: revisa sus condiciones."
+    },
+    "attribution": {
+      "es": "El texto que el proveedor pide mostrar en sus mapas, como © colaboradores de OpenStreetMap. Sin él, los mapas quedan estáticos."
+    }
+  },
+  "blocks": {
+    "map": {
+      "label": { "label": "Map", "translations": { "es": "Mapa" } },
+      "description": {
+        "label": "A place, with its address and a link to a map.",
+        "translations": { "es": "Un lugar, con su dirección y un enlace a un mapa." }
+      },
+      "attrs": [
+        { "name": "place", "label": "Place", "type": "location", "required": true },
+        {
+          "name": "zoom",
+          "label": "Zoom",
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 19,
+          "default": 15
+        }
+      ],
+      "attrLabels": { "place": { "es": "Lugar" }, "zoom": { "es": "Zoom" } },
+      "csp": { "img-src": ["tileUrl"] }
+    }
+  },
+  "assets": [
+    { "path": "./styles.css", "uses": { "blocks": ["map"] } },
+    { "path": "./dist/client/leaflet.css", "uses": { "islands": ["map-map"] } },
+    { "path": "./dist/client/map.js", "uses": { "islands": ["map-map"] } }
+  ]
+}

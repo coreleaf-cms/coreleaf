@@ -1,0 +1,30 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "52b6d976-9b3d-48ed-81f0-ab133fdbee2d",
+  "prevIds": ["24c3afcd-98b5-4376-a0a8-d5f69df1d360"],
+  "footprints": [
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "cms_users"],
+      "writes": ["s|ck|public.cms_users.cms_users_role_check"],
+      "reads": [
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_users.role",
+        "e|col|public.cms_users.role"
+      ],
+      "sqlHash": "7c6392149a971ff0"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"cms_users\",\"cms_users_role_check\"]",
+      "set": {
+        "value": "\"role\" in ('admin', 'editor', 'author', 'contributor', 'member')"
+      }
+    }
+  ]
+}

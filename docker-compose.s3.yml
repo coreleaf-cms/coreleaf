@@ -1,0 +1,16 @@
+# An S3-compatible server for the storage tests (ADR 0023): RustFS, pinned by
+# digest (rustfs 1.0.7, linux/amd64 and arm64). Not for production data.
+#
+#   docker compose -f docker-compose.s3.yml up -d
+#   CMS_TEST_S3_ENDPOINT=http://localhost:19000 CMS_TEST_S3_ACCESS_KEY=cmstest \
+#     CMS_TEST_S3_SECRET_KEY=cmstest-secret CMS_TEST_S3_VIRTUAL_HOST=1 pnpm test
+services:
+  s3:
+    image: docker.io/rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    ports:
+      - "19000:9000"
+    environment:
+      RUSTFS_ACCESS_KEY: cmstest
+      RUSTFS_SECRET_KEY: cmstest-secret
+      # Virtual-host addressing: <bucket>.localhost:19000.
+      RUSTFS_SERVER_DOMAINS: localhost:19000

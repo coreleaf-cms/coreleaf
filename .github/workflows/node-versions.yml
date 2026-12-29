@@ -1,0 +1,35 @@
+name: Node versions
+
+# The suite on every Node in `engines.node` (ADR 0062): the declared minimums,
+# 24.3.0 and 26.0.0, and the latest 26. Weekly, by hand, and before publishing;
+# on every push once the repository is public. CI's own jobs run the .nvmrc.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["24.3.0", "26.0.0", "26"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test

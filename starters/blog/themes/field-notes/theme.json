@@ -1,0 +1,314 @@
+{
+  "$schema": "../../node_modules/coreleaf/schemas/theme.schema.json",
+  "name": "field-notes",
+  "version": "1.0.0",
+  "engines": {
+    "cms": ">=0.6.0"
+  },
+  "defaultLocale": "en",
+  "islands": {
+    "menu-toggle": {
+      "script": "./islands/menu-toggle.js"
+    }
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f7f3ec",
+      "surface": "#eee7dc",
+      "text": "#1d1a16",
+      "muted": "#6b6358",
+      "primary": "#5b6631",
+      "on-primary": "#ffffff",
+      "border": "#d9cfbf",
+      "focus": "#5b6631"
+    },
+    "spacing": {
+      "xs": "0.25rem",
+      "s": "0.5rem",
+      "m": "1rem",
+      "l": "1.5rem",
+      "xl": "3rem",
+      "xxl": "6rem",
+      "measure": "40rem",
+      "wide": "72rem"
+    },
+    "typography": {
+      "body": {
+        "font": "instrument-sans",
+        "weight": 400
+      },
+      "heading": {
+        "font": "fraunces",
+        "weight": 500
+      },
+      "code": {
+        "font": "mono"
+      }
+    }
+  },
+  "tokenLabels": {
+    "colors": {
+      "background": {
+        "label": "Background",
+        "translations": {
+          "es": "Fondo"
+        }
+      },
+      "surface": {
+        "label": "Surface",
+        "translations": {
+          "es": "Superficie"
+        }
+      },
+      "text": {
+        "label": "Text",
+        "translations": {
+          "es": "Texto"
+        }
+      },
+      "muted": {
+        "label": "Muted text",
+        "translations": {
+          "es": "Texto atenuado"
+        }
+      },
+      "primary": {
+        "label": "Primary",
+        "translations": {
+          "es": "Principal"
+        }
+      },
+      "on-primary": {
+        "label": "Text on primary",
+        "translations": {
+          "es": "Texto sobre el principal"
+        }
+      },
+      "border": {
+        "label": "Border",
+        "translations": {
+          "es": "Borde"
+        }
+      },
+      "focus": {
+        "label": "Focus ring",
+        "translations": {
+          "es": "Anillo de foco"
+        }
+      }
+    },
+    "spacing": {
+      "xs": {
+        "label": "Extra small space",
+        "translations": {
+          "es": "Espacio muy pequeño"
+        }
+      },
+      "s": {
+        "label": "Small space",
+        "translations": {
+          "es": "Espacio pequeño"
+        }
+      },
+      "m": {
+        "label": "Medium space",
+        "translations": {
+          "es": "Espacio mediano"
+        }
+      },
+      "l": {
+        "label": "Large space",
+        "translations": {
+          "es": "Espacio grande"
+        }
+      },
+      "xl": {
+        "label": "Extra large space",
+        "translations": {
+          "es": "Espacio muy grande"
+        }
+      },
+      "measure": {
+        "label": "Reading width",
+        "translations": {
+          "es": "Ancho de lectura"
+        }
+      },
+      "wide": {
+        "label": "Wide width",
+        "translations": {
+          "es": "Ancho amplio"
+        }
+      },
+      "xxl": {
+        "label": "Largest space",
+        "translations": {
+          "es": "Espacio máximo"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "label": "Body text",
+        "translations": {
+          "es": "Texto"
+        }
+      },
+      "heading": {
+        "label": "Headings",
+        "translations": {
+          "es": "Títulos"
+        }
+      },
+      "code": {
+        "label": "Code",
+        "translations": {
+          "es": "Código"
+        }
+      }
+    }
+  },
+  "fonts": {
+    "fraunces": {
+      "kind": "self-hosted",
+      "label": "Fraunces",
+      "family": "Fraunces",
+      "faces": [
+        {
+          "path": "./fonts/fraunces.woff2",
+          "weight": 300
+        },
+        {
+          "path": "./fonts/fraunces.woff2",
+          "weight": 400
+        },
+        {
+          "path": "./fonts/fraunces.woff2",
+          "weight": 500
+        },
+        {
+          "path": "./fonts/fraunces.woff2",
+          "weight": 600
+        },
+        {
+          "path": "./fonts/fraunces.woff2",
+          "weight": 700
+        },
+        {
+          "path": "./fonts/fraunces-italic.woff2",
+          "weight": 300,
+          "style": "italic"
+        },
+        {
+          "path": "./fonts/fraunces-italic.woff2",
+          "weight": 400,
+          "style": "italic"
+        },
+        {
+          "path": "./fonts/fraunces-italic.woff2",
+          "weight": 500,
+          "style": "italic"
+        }
+      ],
+      "fallback": ["Georgia", "serif"]
+    },
+    "instrument-sans": {
+      "kind": "self-hosted",
+      "label": "Instrument Sans",
+      "family": "Instrument Sans",
+      "faces": [
+        {
+          "path": "./fonts/instrument-sans.woff2",
+          "weight": 400
+        },
+        {
+          "path": "./fonts/instrument-sans.woff2",
+          "weight": 500
+        },
+        {
+          "path": "./fonts/instrument-sans.woff2",
+          "weight": 600
+        },
+        {
+          "path": "./fonts/instrument-sans.woff2",
+          "weight": 700
+        }
+      ],
+      "fallback": ["system-ui", "sans-serif"]
+    },
+    "mono": {
+      "kind": "system",
+      "label": "System monospace",
+      "stack": ["ui-monospace", "SF Mono", "Menlo", "Consolas", "Liberation Mono", "monospace"],
+      "translations": {
+        "es": "Monoespaciada del sistema"
+      }
+    }
+  },
+  "menuLocations": {
+    "header": {
+      "label": "Header",
+      "translations": {
+        "es": "Cabecera"
+      }
+    },
+    "footer": {
+      "label": "Footer",
+      "translations": {
+        "es": "Pie"
+      }
+    }
+  },
+  "namedTemplates": {
+    "pages": {
+      "full-width": {
+        "label": "Full width",
+        "translations": {
+          "es": "Ancho completo"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css"
+    },
+    {
+      "path": "./paper.svg"
+    },
+    {
+      "path": "./islands/menu-toggle.js"
+    },
+    {
+      "path": "./fonts/fraunces.woff2"
+    },
+    {
+      "path": "./fonts/fraunces-italic.woff2"
+    },
+    {
+      "path": "./fonts/instrument-sans.woff2"
+    }
+  ],
+  "settings": [
+    {
+      "name": "footer_note",
+      "label": "Footer note",
+      "type": "text",
+      "admin": {
+        "multiline": true
+      },
+      "default": "Made with CoreLeaf",
+      "description": "Shown at the end of every page, beside the site's name. Line breaks are kept."
+    }
+  ],
+  "settingLabels": {
+    "footer_note": {
+      "es": "Nota del pie"
+    }
+  },
+  "settingDescriptions": {
+    "footer_note": {
+      "es": "Se muestra al final de cada página, junto al nombre del sitio. Se respetan los saltos de línea."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "islands": {
+    "copy-link": {
+      "script": "./islands/copy-link.js",
+      "props": {
+        "url": {
+          "type": "url"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css"
+    },
+    {
+      "path": "./islands/copy-link.js"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // The island's script runs in the browser; the tests run in Node.
+    "lib": ["es2024", "dom"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["test", "islands"]
+}

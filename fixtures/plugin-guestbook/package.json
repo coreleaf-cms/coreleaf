@@ -1,0 +1,22 @@
+{
+  "name": "@coreleaf/fixture-guestbook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A test fixture: a guestbook plugin that is not bundled, built in two editions and uploaded as a zip in the phase 4 exit test.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/plugin-kit": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/node": "26.6.11",
+    "preact": "11.2.0",
+    "preact-render-to-string": "6.8.3",
+    "vite": "8.4.1",
+    "zod": "4.6.7"
+  }
+}

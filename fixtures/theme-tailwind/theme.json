@@ -1,0 +1,25 @@
+{
+  "$schema": "../../apps/docs/public/schemas/theme.schema.json",
+  "name": "theme-tailwind",
+  "version": "1.0.0",
+  "engines": {
+    "cms": ">=0.2.0"
+  },
+  "defaultLocale": "en",
+  "tokens": {
+    "colors": {
+      "background": "#fffdf8",
+      "text": "#1f2933",
+      "accent": "#0b6e4f"
+    },
+    "spacing": {
+      "gap": "1.5rem"
+    },
+    "typography": {}
+  },
+  "assets": [
+    {
+      "path": "./assets/styles.css"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{%- comment -%} A menu's items; menus nest one level. The current page is marked. {%- endcomment -%}
+<ul>
+  {%- for item in items -%}
+  <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- if item.children.size > 0 -%}
+    <ul>
+      {%- for child in item.children -%}
+      <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+  </li>
+  {%- endfor -%}
+</ul>

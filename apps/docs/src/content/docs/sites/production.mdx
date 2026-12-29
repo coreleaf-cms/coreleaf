@@ -1,0 +1,226 @@
+---
+title: "Running in production"
+description: "A site on a small Linux VM behind Cloudflare, installed from the release archive: Node, the site's folder, systemd, Cloudflare Tunnel, media on R2, updates and going back, and a checklist to run on the machine."
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+This guide puts a site on a small Debian VM with Cloudflare in front: a Google Cloud e2-micro (1 GB of RAM, 30 GB of disk) is the case it was written for, and any VPS with systemd works the same way. The CMS comes from its release archive, compiled, with nothing to build on the VM; the server runs as a systemd service, Cloudflare Tunnel brings visitors to it without opening a port, and media go to an R2 bucket.
+
+Three places, kept apart (ADR 0061):
+
+- **`/opt/cms`**, the CMS: one folder per version in `releases/`, and `current`, a link to the one in use. Read-only for the service; an update adds a version and moves the link.
+- **`/srv/cms`**, [the site's folder](/sites/site-folder/): `cms.config.ts` and `.env`, what is yours.
+- **`/var/lib/cms`**, the data: the database, local media, uploaded plugins and themes, the copies made before updates.
+
+Every command and file on this page is read from [`deploy/`](https://github.com/coreleaf-cms/coreleaf/tree/main/deploy) when the docs are built; the archive carries the same files in its own `deploy/`. CI installs the archive in a clean Debian with the steps a container can run: `deploy/steps.sh` holds them, one function per step. The [checklist](#checklist) at the end runs the rest on the real machine.
+
+## What you need
+
+- A Debian 13 VM with SSH, `sudo`, and at least 1 GB of RAM and 10 GB of disk. Run every step below as root (`sudo -i`).
+- A domain on Cloudflare.
+- An R2 bucket and an API token for it (Object Read & Write), if media go to R2. Without it, media are files in the data folder.
+- The release archive, `coreleaf-<version>-linux-x64.tar.gz`, and its `SHA256SUMS`. While the repository is private, they are an artifact of CI: run Actions › "Release archive and deploy guide" › Run workflow, download the run's `coreleaf-linux-x64` artifact, unzip it, and copy both files to the VM (`scp coreleaf-*-linux-x64.tar.gz SHA256SUMS <vm>:`). The archive needs neither pnpm nor the repository.
+
+## The machine
+
+1 GB runs the site; image uploads are what takes memory. A swap file of 2 GB keeps a burst of uploads from stopping the server.
+
+<Excerpt file="deploy/steps.sh" region="swap" lang="sh" />
+
+Node is installed from nodejs.org, its checksum verified, in `/usr/local`: the systemd unit runs `/usr/local/bin/node`. The archive does not carry Node: the server and its CLI check its version when they start, and stop with a message naming the versions they run on.
+
+<Excerpt file="deploy/steps.sh" region="node" lang="sh" />
+
+The server runs as its own user, `cms`, which owns nothing but the data folder. The site's folder is `/srv/cms`, readable by root and that user only.
+
+<Excerpt file="deploy/steps.sh" region="user" lang="sh" />
+
+## The CMS
+
+In the folder where you copied the archive and `SHA256SUMS`, with `VERSION` set to the archive's version (`VERSION=0.6.0`): the checksum is verified, the archive unpacked in `/opt/cms/releases/$VERSION`, owned by root, and `/opt/cms/current` points to it.
+
+<Excerpt file="deploy/steps.sh" region="release" lang="sh" />
+
+`/opt/cms/current/bin/cms` is the CLI. Run it from the site's folder, `/srv/cms`, or with `CMS_SITE_DIR=/srv/cms`.
+
+## The environment
+
+The server and the CLI read the site's environment from `/srv/cms/.env` themselves, under the variables the environment already has. Start from the example, with the two secrets generated:
+
+<Excerpt file="deploy/steps.sh" region="env" lang="sh" />
+
+<Excerpt file="deploy/cms.env.example" lang="ini" />
+
+Then edit it: `CMS_BASE_URL` is the address visitors use, with `https`, so cookies are `Secure` and the server sends HSTS (ADR 0054); the bucket's credentials go in `CMS_S3_ACCESS_KEY_ID` and `CMS_S3_SECRET_ACCESS_KEY`, and the mail server's in `CMS_SMTP_USER` and `CMS_SMTP_PASS`.
+
+<Aside type="caution" title="The encryption key">
+`CMS_ENCRYPTION_KEY` encrypts the secrets entered in the admin (ADR 0025). Keep a copy outside the VM, in a password manager: a site restored without it starts, but every secret has to be typed again. Never commit it, never put it in `cms.config.ts`.
+</Aside>
+
+The data folder, `/var/lib/cms`, holds the database, local media, uploaded plugins and themes, and the copies made before updates. systemd creates it for the service, with mode 700.
+
+## The site's config
+
+`cms.config.ts`, in the site's folder, says how the server runs behind the tunnel, where media go and which server sends mail. It is TypeScript that Node runs without a build step, and it needs no `node_modules`: `coreleaf`, which it imports `defineConfig` from, is the server itself.
+
+<Excerpt file="deploy/cms.config.ts" lang="ts" />
+
+<Excerpt file="deploy/steps.sh" region="config" lang="sh" />
+
+`config check` reads the environment and `cms.config.ts` without starting the server nor opening the database, and says what the server would start with: the address it listens on, its proxies, the media storage, the mail server, the theme. A `defaultTheme` the site has no theme by is a problem. It exits with 1 on a problem, such as a credential that is not set; run it after every edit of either file.
+
+## Mail
+
+The site sends email through one SMTP server, set in `cms.config.ts` (ADR 0059): a form's notifications, and the test message of Settings › Email. Without `mail`, it sends none, and a form's submissions are stored as usual.
+
+<Excerpt file="deploy/cms.config.ts" region="mail" lang="ts" />
+
+- **The server:** any provider that offers SMTP with a login: a transactional email service, or your domain's mailbox. Use port 587 (STARTTLS) or 465 (`secure: true`). TLS is always required and the certificate is always checked: a server that cannot do TLS is refused.
+- **The sender:** `from.address` must be an address of your domain. Publish the SPF and DKIM records your provider gives you in your DNS (with Cloudflare, under DNS), and a DMARC record; without them, mail from your site lands in spam or is refused.
+- **The credentials** go in the environment, never in `cms.config.ts`. Some providers use a token as the user: Settings › Email shows the variables' names, never their values.
+- **The limit:** each plugin sends at most `maxPerHour` messages an hour (100 by default); past it, the next ones are refused and System says so.
+
+Once the service runs, open Settings › Email and send a test message: it goes to your own address.
+
+## Backups
+
+`backups` in `cms.config.ts` makes a backup every day and uploads it to a private bucket of its own, with credentials of its own in `.env`. What a backup holds, how to make one by hand and how to restore it onto another machine are in [Backups and restore](/sites/backups/). Keep a copy of `CMS_ENCRYPTION_KEY` outside this machine: backups never hold it.
+
+## The service
+
+<Excerpt file="deploy/cms.service" lang="ini" />
+
+<Excerpt file="deploy/steps.sh" region="unit" lang="sh" />
+
+<Excerpt file="deploy/steps.sh" region="start" lang="sh" />
+
+The first visit to `/admin` creates the first administrator. Logs go to the journal as JSON lines (`journalctl -u cms -f`); the client's address in them is truncated (ADR 0055).
+
+## Cloudflare Tunnel
+
+`cloudflared` connects out to Cloudflare and brings visitors to `127.0.0.1:3000`: the VM opens no port for the site.
+
+<Excerpt file="deploy/steps.sh" region="cloudflared" lang="sh" />
+
+Log in, create the tunnel, point the site's hostname to it (`CMS_HOSTNAME`), and install its config:
+
+<Excerpt file="deploy/steps.sh" region="tunnel" lang="sh" />
+
+<Excerpt file="deploy/cloudflared/config.yml" lang="yaml" />
+
+Put the id `cloudflared tunnel create` printed in place of `TUNNEL-ID`, and the site's hostname in place of `example.com`; then check it and run `cloudflared` as a service:
+
+<Excerpt file="deploy/steps.sh" region="tunnel-check" lang="sh" />
+
+<Excerpt file="deploy/steps.sh" region="tunnel-start" lang="sh" />
+
+With `trustedProxies: "tunnel"`, the server listens on `127.0.0.1` only and takes the visitor's address from `CF-Connecting-IP` (ADR 0053); a `HOST` that is not loopback stops it from starting.
+
+<Aside title="What the tunnel assumes">
+Trusting the local tunnel is trusting the machine: any process on this VM could connect to the server and set `CF-Connecting-IP`. That is acceptable on a VM that runs the site and nothing else.
+</Aside>
+
+Close every inbound port but SSH (on Google Cloud, the VPC's firewall rules do the same; keep both):
+
+<Excerpt file="deploy/steps.sh" region="firewall" lang="sh" />
+
+### `cloudflared` in a Docker container
+
+When `cloudflared` runs in a container, its connections come from the Docker network, not from loopback, so the `"tunnel"` preset does not fit. Give the network a fixed subnet, make the server listen on its gateway (`HOST=172.30.0.1` in `/srv/cms/.env`) and trust that subnet; the tunnel's public hostname points to `http://172.30.0.1:3000`.
+
+<Excerpt file="deploy/docker/compose.yml" lang="yaml" />
+
+<Excerpt file="deploy/cms.config.docker.ts" region="server" lang="ts" />
+
+## On a VPS with its origin exposed
+
+Without a tunnel, Cloudflare connects to the VM's port 443. The server speaks HTTP only, so Caddy terminates TLS with a [Cloudflare origin certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) (Cloudflare's SSL mode "Full (strict)") and works out the visitor's address from `CF-Connecting-IP`, trusting it only from Cloudflare's ranges. It then sends that address alone in `X-Forwarded-For` to the server, on `127.0.0.1` (`HOST=127.0.0.1` in `/srv/cms/.env`), which trusts Caddy:
+
+<Excerpt file="deploy/steps.sh" region="caddy" lang="sh" />
+
+<Excerpt file="deploy/steps.sh" region="caddy-config" lang="sh" />
+
+<Excerpt file="deploy/Caddyfile" lang="text" />
+
+<Excerpt file="deploy/cms.config.proxy.ts" region="server" lang="ts" />
+
+Only Cloudflare may reach port 443:
+
+<Excerpt file="deploy/steps.sh" region="origin-firewall" lang="sh" />
+
+Cloudflare's ranges change rarely; when they do, run `caddy-config` and `origin-firewall` again.
+
+## Cloudflare's settings
+
+- **SSL/TLS:** "Full (strict)" with Caddy; the tunnel needs none.
+- **Caching:** add a Cache Rule that bypasses the cache for `/admin*` and `/api*`, and do not turn on "Cache Everything": the server already caches pages (ADR 0028), and a page cached at the edge is not purged when content changes. Responses that set cookies must never be cached. If you ever cache HTML at the edge, purge it on every publish.
+- **Security:** "Always Use HTTPS" on.
+
+## Updating
+
+Copy the new version's archive and its `SHA256SUMS` to the VM as for the first install, and set `VERSION` to the new version. The new version is unpacked next to the others, and checked against your site's config before the link moves to it; the command prints the version in use until then, the one to go back to:
+
+<Excerpt file="deploy/steps.sh" region="update" lang="sh" />
+
+Then restart the service onto it:
+
+<Excerpt file="deploy/steps.sh" region="restart" lang="sh" />
+
+When the new version has database changes, the server copies the database to `/var/lib/cms/backups/` before applying them, and stops without changing anything if it cannot (ADR 0056). The journal and Settings → System say where the copy is. Older versions stay in `/opt/cms/releases/`; remove the ones you no longer need.
+
+## Going back
+
+If an update goes wrong, stop the service, point the link at the previous version and, if the update changed the database, put its copy back. `PREVIOUS` is the version that ran before; `COPY` is the copy's file name in `/var/lib/cms/backups/`, left empty when no copy was made:
+
+<Excerpt file="deploy/steps.sh" region="stop" lang="sh" />
+
+<Excerpt file="deploy/steps.sh" region="rollback" lang="sh" />
+
+<Excerpt file="deploy/steps.sh" region="restart" lang="sh" />
+
+<Aside type="caution" title="What going back loses">
+Content written after the update is not in the copy: going back with it loses that content. The database as it was after the update stays in `/var/lib/cms/after-update/`.
+</Aside>
+
+## Memory
+
+On 1 GB, the server fits with room to spare at rest and serving pages; image uploads are what takes memory, and they are processed one at a time (ADR 0023). CI measures it on Linux with `scripts/measure-memory.ts`, which starts a second server on a new site in a temporary folder; from a checkout of the repository, after `pnpm build`, the same is `MALLOC_ARENA_MAX=2 node scripts/measure-memory.ts --heap 384`.
+
+## Render time
+
+A page the page cache does not hold is rendered on the request, and a render blocks the server while it runs: a theme's render stops past 250 ms (ADR 0058). CI measures it on Linux with `scripts/measure-render.ts`, which starts a second server, its page cache off, on a new site with posts, pages and a menu, and prints how long each kind of page takes with the base theme (`node scripts/measure-render.ts` from a checkout, after `pnpm build`).
+
+## Checklist
+
+Run on the VM, in order, after the steps above. Each line is a command and what it should show.
+
+| Check | Command | Expected |
+| --- | --- | --- |
+| Node | `node --version` | `v24.22.3` |
+| The swap | `swapon --show` | `/swapfile`, 2G |
+| The CMS | `cat /opt/cms/current/VERSION` | `version=` the archive's version, `platform=linux-x64` |
+| The environment | `stat -c '%a %U %G' /srv/cms/.env` | `640 root cms` |
+| The config | `cd /srv/cms && /opt/cms/current/bin/cms config check` | `Listens on: 127.0.0.1, port 3000`, `Trusted proxies: "tunnel"`, no `Problem` |
+| The service | `systemctl is-active cms` | `active` |
+| Health, on the VM | `curl -fsS http://127.0.0.1:3000/api/health` | `{"status":"ok"}` |
+| Not reachable from outside | `ss -ltnp \| grep 3000` | `127.0.0.1:3000` only |
+| The tunnel | `systemctl is-active cloudflared` | `active` |
+| Health, through Cloudflare | `curl -sSI https://<site>/api/health` | `200`, `strict-transport-security: max-age=31536000` |
+| The first administrator | open `https://<site>/admin` | the installer, then the dashboard |
+| The visitor's address | sign in, then `journalctl -u cms -n 20` | lines with `"ip"`: your address truncated, not `127.0.0.1` |
+| A forged address from outside is ignored | `curl -s -o /dev/null -H 'CF-Connecting-IP: 1.2.3.4' https://<site>/`, then `journalctl -u cms -n 5` | your own address, truncated: Cloudflare replaces the header |
+| What the tunnel trusts | `curl -s -o /dev/null -H 'CF-Connecting-IP: 1.2.3.4' http://127.0.0.1:3000/`, then the journal | `1.2.3.0`: a process on the VM is trusted, which is why the VM runs nothing else |
+| Media on R2 | upload an image in Media | it shows, and the object is in the bucket |
+| Mail | Settings › Email › "Send a test email" | "Sent to" your address, and the message in your inbox, not in spam |
+| A form's email | a form with your address under "Notify by email", sent from the site | its submission in Forms, and its email in your inbox |
+| The admin is not cached | `curl -sSI https://<site>/admin/` | `cf-cache-status` absent, `DYNAMIC` or `BYPASS` |
+| The firewall | `ufw status` | `Status: active`, only `OpenSSH` |
+| A restart | `sudo reboot`, then the health check through Cloudflare | `200` |
+| An update | the `update` and `restart` steps with a new version's archive | the journal names the copy in `/var/lib/cms/backups/`, Settings → System shows it |
+| A backup by hand | the `backup` step | `Backed up the site to /var/lib/cms/backups/manual-….tar.gz`, mode 600 |
+| The scheduled backup | Settings › Backups › "Back up now", then reload | "Last good backup" with its size, and the file in the backups' bucket |
+| A restore on another machine | a second VM without mail credentials and with a read-only media token: the `restore` step with the backup and the key, then start it | the same pages, media, plugins and settings; then again with `--without-key` and no key: the site starts and System lists the secrets to write again |

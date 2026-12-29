@@ -1,0 +1,43 @@
+---
+title: "Sending email"
+description: "How a plugin sends email through the core with the mail:send permission: who it can write to, what the message may hold, the queue, the hourly limit and what happens when the site has no mail server."
+sidebar:
+  order: 4
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+A plugin never talks to a mail server itself. It hands a message to the core with `context.mail.send`, and the core sends it from the site's address through the server set in `cms.config.ts` (ADR 0059). The bundled Forms plugin uses it to email each submission; the samples on this page are read from its code when the docs are built.
+
+## The permission
+
+`mail:send` lets a plugin send email from the site's address to any address, and the admin sees exactly that when approving it. Declare it in `plugin.json`:
+
+<Excerpt file="plugins/forms/plugin.json" keys={["permissions"]} />
+
+Without the permission, `context.mail.send` throws.
+
+## The message
+
+A message has a closed shape: one to 10 recipients, a one-line subject, plain text, and an optional reply-to. The core builds the email from those keys and nothing else: no HTML, no attachments, no headers of your own, and the sender is always the site's. A subject or an address with a line break is refused, not cleaned.
+
+Choose the recipients from what your plugin's admin wrote, never from a request: a form that mails whoever a visitor names is a relay for spam. A visitor's address belongs in `replyTo`, once you have checked it is one. Forms builds its message from the form's definition, and only the reply-to comes from the visitor:
+
+<Excerpt file="plugins/forms/src/notify.ts" lang="ts" />
+
+## Sending
+
+`send` checks the message and queues it; the core's job delivers it, retrying when the server fails. It does not wait for the delivery. Pass `keepUntil` when the message holds personal data your plugin deletes earlier: a message is never kept past 7 days, and never past `keepUntil`.
+
+<Excerpt file="plugins/forms/src/index.ts" region="notify" lang="ts" />
+
+<Aside type="caution" title="Never fail the visitor's request because of email">
+`send` throws when the site has no mail server or when your plugin sent its messages for the hour (`mail.maxPerHour`, 100 by default). Catch it: store what the visitor sent and answer as usual. The core already says so in System.
+</Aside>
+
+## Where next
+
+- [Permissions](/reference/permissions/): the whole vocabulary.
+- [Running in production](/sites/production/#mail): setting the mail server, SPF and DKIM.
+- [ADR 0059](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0059-the-core-mail-service.md): why it works this way.

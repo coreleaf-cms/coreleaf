@@ -1,0 +1,135 @@
+---
+title: "Your first theme"
+description: "Build a small theme in Liquid: its manifest, the layout, the template hierarchy, a data block, translations and an island."
+sidebar:
+  order: 1
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+This guide reads a small theme: a front page with the latest posts, a post page, pages with the latest posts beside them, and a 404. It is the theme of every site created with the `blank` starter, in the site's `themes/starter` folder, so the files below are the ones you have; in the repository it is [`starters/blank/themes/starter`](https://github.com/coreleaf-cms/coreleaf/tree/main/starters/blank/themes/starter). CI packs it and checks it as an upload, and a test renders it. Every sample on this page is read from those files when the docs are built.
+
+The theme is yours: CoreLeaf never updates it. The base theme stays in **Appearance** for whoever prefers one that is updated with the CMS.
+
+## What a theme is
+
+```text
+themes/starter/
+├── theme.json          what the theme is and what it offers
+├── layout.liquid       around every template
+├── templates/          one file per level of the hierarchy
+├── parts/              pieces the templates render
+├── locales/            its texts, one file per language
+└── styles.css
+```
+
+No `package.json` is needed: `theme.json` gives the theme's `name` and `version`. The site's `cms.config.ts` lists the folder in `themes` and names it in `defaultTheme`, so the site starts with it.
+
+## The manifest
+
+<Excerpt file="starters/blank/themes/starter/theme.json" />
+
+- `engines.cms` is the range of CoreLeaf versions it works with.
+- `tokens` are its colors and lengths. The core serves them as CSS variables (`--color-accent`, `--space-gap`) before the theme's stylesheet, and an administrator changes them in **Appearance → Tokens**. `tokenLabels` names them there.
+- `menuLocations` are the places where the theme shows a menu; an administrator assigns a menu to each in **Menus**.
+- `assets` lists every file the browser loads. A template links one by its path there, with its `./`: `{{ "./img/logo.svg" | asset_url }}`. A path that is not listed gives nothing.
+
+The [JSON Schema of `theme.json`](/reference/manifests/) lets your editor check the file as you write it: the `$schema` key points to the copy the `coreleaf` package installs.
+
+## The layout
+
+`layout.liquid` is drawn around every template; `{{ content }}` is where the template goes. The core writes the `<html>`, `<head>` (title, styles, scripts) and `<body>` around it.
+
+<Excerpt file="starters/blank/themes/starter/layout.liquid" />
+
+`menus.header` is the menu assigned to the `header` location, with the current item marked.
+
+## The template hierarchy
+
+For each page, the core lists template names from the most specific to `index`, and uses the first one the theme has:
+
+| Page | Templates tried |
+|---|---|
+| An entry of a collection with pages (Pages) | its named template, `page`, `index` |
+| An entry of another collection (Posts) | its named template, `single-posts`, `single`, `index` |
+| The front page showing the latest posts | `front-page`, `home`, `archive`, `index` |
+| An archive of a collection | `archive-<collection>`, `archive`, `index` |
+| A term of a taxonomy | `taxonomy-<taxonomy>`, `taxonomy`, `archive`, `index` |
+| A page that does not exist | `404`, `index` |
+
+`templates/index.liquid` is required, and it is the only one: it shows an entry when there is one, or a listing.
+
+<Excerpt file="starters/blank/themes/starter/templates/index.liquid" />
+
+The theme overrides it where it wants something else. The front page, which says what to edit until the first post is published:
+
+<Excerpt file="starters/blank/themes/starter/templates/home.liquid" />
+
+And a post:
+
+<Excerpt file="starters/blank/themes/starter/templates/single.liquid" />
+
+- `page.body` is the entry's rich text, already rendered: the one value printed without escaping, because the core made it.
+- `image_tag` writes a whole `<img>`, with its `srcset`, its `sizes`, its alternative text and its size.
+- `date` shows a date in the site's language and time zone.
+
+<Aside>
+A named template is one an editor chooses per entry, such as a "Full width" page: a file `templates/pages/full-width.liquid`, declared under `namedTemplates` in `theme.json`.
+</Aside>
+
+## Parts
+
+`{% render "entry-card", entry: entry %}` draws `parts/entry-card.liquid` with only the variables passed to it:
+
+<Excerpt file="starters/blank/themes/starter/parts/entry-card.liquid" />
+
+`include` is not available, because it shares every variable with the part; `render` keeps a part's inputs explicit. That holds for the theme data too: a part sees no `site`, `page` or `settings` unless the template passes what it needs, as in `{% render "breadcrumbs", home: site.url, current: page.title %}`. Filters such as `t`, `date` and `asset_url` work in a part as in a template.
+
+## A data block
+
+A template gets the data of its page. When it needs more, it declares the query in a `{% data %}` block at its start, in strict JSON. The core reads it without rendering, checks it when the theme is installed, and runs it for each page:
+
+<Excerpt file="starters/blank/themes/starter/templates/page.liquid" />
+
+`latest` is a list of entries, as the listing's items are. The block's queries are `entries`, `entry`, `singleton`, `menu` and `terms`; [Theme data](/reference/theme-data/) lists their options and limits.
+
+Content every page shows, such as a footer with a newsletter form or a map, goes in a singleton, which the layout reads with a `singleton` query. The blocks in its rich text work as they do in an entry: a plugin's form or map loads its data on every page, and the page is still cached.
+
+## Translations
+
+Every text of the theme goes through `t`, with its translations in `locales/<language>.json`:
+
+<Excerpt file="starters/blank/themes/starter/locales/en.json" />
+
+`{date}` is filled from `t: date: …`. A key missing in a language falls back to the theme's `defaultLocale`; `cms check` lists the keys that are missing.
+
+## Add an island
+
+The post page renders nothing but the post. This step adds a link to it, and an island that turns the link into a button that copies it where the browser can: without JavaScript, the link still works. A step's files are in [`fixtures/theme-steps/island`](https://github.com/coreleaf-cms/coreleaf/tree/main/fixtures/theme-steps/island); a test applies them to the starter's theme, checks it and renders it.
+
+Declare the island in `theme.json`, with the props a template passes it, and list its script in `assets`:
+
+<Excerpt file="fixtures/theme-steps/island/theme.json" />
+
+Write the script in `islands/copy-link.js`:
+
+<Excerpt file="fixtures/theme-steps/island/islands/copy-link.js" />
+
+Render it in the post's template, around the plain link, and add `permalink` to `locales/en.json` and `locales/es.json`:
+
+<Excerpt file="fixtures/theme-steps/island/templates/single.liquid" />
+
+- The script is an ES module that exports a default function; the core calls it with the island's element and its props.
+- It imports nothing but files of the theme listed in `assets`; never a package.
+- The props are checked on the server against `theme.json`. A wrong value leaves the plain HTML in place and is counted in **System**; it never breaks the page.
+
+A theme setting is the next step: [Settings and the site's identity](/themes/settings/).
+
+## Checking it
+
+```sh
+pnpm check themes/starter
+```
+
+The check compiles every template, reads the data blocks and the islands' imports, and warns about a variable that does not exist in the [theme data](/reference/theme-data/), a translation a locale lacks, and a file `asset_url` names that `assets` does not list by that path. Then [develop it locally](/themes/local-development/) and [pack it](/themes/packing/).

@@ -1,0 +1,20 @@
+{%- comment -%}
+  A post or a page: its title, a post's date and author, its featured image,
+  its body and a post's terms. `full` drops the reading width.
+{%- endcomment -%}
+<article class="entry{% if full %} entry-full{% endif %}">
+  <header class="entry-header">
+    <h1>{{ entry.title }}</h1>
+    {%- if meta %}{% render "entry-meta", entry: entry %}{% endif %}
+  </header>
+  {%- if full -%}
+    {%- assign sizes = "(min-width: 68rem) 64rem, 100vw" -%}
+  {%- else -%}
+    {%- assign sizes = "(min-width: 48rem) 42rem, 100vw" -%}
+  {%- endif %}
+  {{ entry.image | image_tag: sizes: sizes, loading: "eager", class: "featured-image" }}
+  {%- if entry.body %}
+  <div class="prose">{{ entry.body }}</div>
+  {%- endif %}
+  {%- if meta %}{% render "entry-terms", entry: entry %}{% endif %}
+</article>

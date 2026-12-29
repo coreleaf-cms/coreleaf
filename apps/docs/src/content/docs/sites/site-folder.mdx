@@ -1,0 +1,40 @@
+---
+title: "The site's folder"
+description: "What a site's folder holds, how CMS_SITE_DIR names it, and why cms.config.ts needs no node_modules."
+sidebar:
+  order: 0
+---
+
+import Excerpt from "../../../components/Excerpt.astro";
+
+A site is a folder of its own, apart from the CMS. It holds only what is the site's:
+
+- `cms.config.ts`, the site's code definitions;
+- `.env`, its environment, never committed, and `.env.example`, its variables without values, for git. A clone of the site copies it to `.env` and fills it in; `cms dev` without `.env` says which variables are missing and how to make them;
+- `AGENTS.md`, for an AI agent working on the site: the folder, how to make a theme or a plugin, and, generated with this reference, every command and the data a template sees;
+- `config/`, the configuration exported from the admin;
+- `data/`, by default: the database, the uploads, the encryption key file, the uploaded plugins and themes, and the copies taken before migrating;
+- its own themes and plugins, if it has any. A site created from a starter has its theme in `themes/`, listed in `cms.config.ts` and named in `defaultTheme`, so the site starts with it ([ADR 0064](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0064-a-sites-default-theme.md)). That theme is the site's: CoreLeaf never updates it, and **Appearance** still offers the base theme, which is updated with CoreLeaf;
+- `content/`, in a site created from a starter: its sample content, one `content.<locale>.json` per language and the media they name. The installer offers to load it once, into the still empty site, in the site's language or else in English; the box starts checked only when `cms dev` started the server ([Starters and sample content](/sites/starters/)).
+
+The CMS never writes in its own folder: an update replaces the CMS and leaves the site as it was.
+
+## Naming the folder
+
+`CMS_SITE_DIR` names the site's folder, for the server and for the CLI alike; without it, the current directory is the site's folder. From there:
+
+- the server and the CLI read `<site>/.env`. A variable the environment already has wins, as with Node's `--env-file`;
+- every relative path starts from the site's folder: those of `CMS_DATA_DIR`, `CMS_CONFIG_FILE`, `CMS_CONFIG_DIR`, `CMS_UPLOADS_DIR` and a `sqlite:` database URL, and those written in `cms.config.ts`, such as a theme's folder;
+- an absolute path stays where it points: `CMS_DATA_DIR=/var/lib/cms` keeps the data out of the site's folder.
+
+## `cms.config.ts` without `node_modules`
+
+The site's folder needs no `package.json` and no `node_modules`. `cms.config.ts` imports `defineConfig` from `coreleaf`, the server itself, and the server serves that import, as it serves `@coreleaf/plugin-kit` to a plugin uploaded from the admin. A site created with `create-coreleaf` also has `coreleaf` in its `node_modules`, at the same version:
+
+<Excerpt file="sites/dev/cms.config.ts" />
+
+The same holds for the site's own themes and plugins: they import `@coreleaf/plugin-kit`, `preact` and `zod` from the server, and any other package is refused, so a plugin with other dependencies bundles them in its build. A plugin installed as a package in a `node_modules` of the site's folder, and listed by name in `cms.config.ts`, still resolves its own dependencies there.
+
+## In the repository
+
+`pnpm dev` and `pnpm --filter coreleaf cli` use `sites/dev` as the site's folder: copy its `.env.example` to `.env` before the first run. Other local sites go in `sites/<name>/`, which git ignores, and `CMS_SITE_DIR=sites/<name> pnpm dev` serves one.

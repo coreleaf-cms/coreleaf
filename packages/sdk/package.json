@@ -1,0 +1,47 @@
+{
+  "name": "@coreleaf/sdk",
+  "version": "0.6.0",
+  "private": true,
+  "description": "The HTTP API's contract (routes, request and response schemas, errors) and a typed fetch client, shared by the server, the admin and headless clients (ADR 0021).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mail": {
+      "development": "./src/routes/mail.ts",
+      "types": "./dist/routes/mail.d.ts",
+      "default": "./dist/routes/mail.js"
+    },
+    "./overview": {
+      "development": "./src/routes/overview.ts",
+      "types": "./dist/routes/overview.d.ts",
+      "default": "./dist/routes/overview.js"
+    },
+    "./status": {
+      "development": "./src/routes/status.ts",
+      "types": "./dist/routes/status.d.ts",
+      "default": "./dist/routes/status.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "@coreleaf/schema": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

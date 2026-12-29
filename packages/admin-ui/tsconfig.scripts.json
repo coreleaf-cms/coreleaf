@@ -1,0 +1,10 @@
+{
+  // The package's Node scripts (the surface check) and their tests: not shipped.
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["es2024"],
+    "types": ["node"]
+  },
+  "include": ["scripts"]
+}

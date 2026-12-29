@@ -1,0 +1,12 @@
+{
+  "main_menu": "Main",
+  "welcome_file": "This is your site's home page. To change it, edit",
+  "welcome_admin": "Your first post is written in the admin.",
+  "open_admin": "Open the admin",
+  "empty": "Nothing here yet.",
+  "older": "Older posts",
+  "published_on": "Published on {date}",
+  "latest_posts": "Latest posts",
+  "not_found": "Page not found",
+  "home": "Back to the home page"
+}

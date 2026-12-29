@@ -1,0 +1,32 @@
+{%- comment -%}
+  A post: its topic, title, summary as a standfirst, date and reading time;
+  its cover; its body, with a drop cap; its terms; then the previous post
+  and the next one, by date.
+{%- endcomment -%}
+{%- assign words = post.body | strip_html | split: " " | size -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+<article class="post">
+  <header class="post-head rise">
+    {%- render "topic", entry: post, link: true %}
+    <h1>{{ post.title }}</h1>
+    {%- if post.summary_source == "field" and post.summary %}<p class="standfirst">{{ post.summary }}</p>{% endif %}
+    {%- render "entry-meta", entry: post, minutes: minutes %}
+  </header>
+  {%- if post.image %}
+  <figure class="post-cover plate rise">{{ post.image | image_tag: sizes: "(min-width: 64rem) 60rem, 100vw", loading: "eager" }}</figure>
+  {%- endif %}
+  {%- if post.body %}
+  <div class="prose">{{ post.body }}</div>
+  {%- endif %}
+  {%- render "chips", entry: post %}
+</article>
+{%- if post.previous or post.next %}
+<nav class="pager" aria-label="{{ "more_posts" | t }}"><ul class="pager-list">
+  {%- if post.previous %}
+  <li><a class="pager-link" href="{{ post.previous.url }}" rel="prev"><small>{{ "previous" | t }}</small><span>{{ post.previous.title }}</span></a></li>
+  {%- endif %}
+  {%- if post.next %}
+  <li class="pager-next"><a class="pager-link" href="{{ post.next.url }}" rel="next"><small>{{ "next" | t }}</small><span>{{ post.next.title }}</span></a></li>
+  {%- endif %}
+</ul></nav>
+{%- endif -%}

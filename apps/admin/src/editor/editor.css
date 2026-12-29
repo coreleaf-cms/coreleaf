@@ -1,0 +1,176 @@
+/* The editor's writing area (ADR 0022). ProseMirror's own rules (Tiptap's
+   injected CSS is off, ADR 0018), then the look of the content: text that
+   reads as text, not a textarea. Colors, fonts and radii are the --cms-*
+   tokens; the visual pass decides their values. */
+
+.cms-editor .cms-editor-content {
+  padding: 1.5rem 1.5rem 2rem;
+}
+
+.cms-editor .ProseMirror {
+  --cms-editor-line: 1.7;
+  max-width: 70ch;
+  /* About twelve lines; it grows with the content, never scrolls inside. */
+  min-height: calc(12 * var(--cms-editor-line) * 1em);
+  margin-inline: auto;
+  outline: none;
+  color: var(--cms-color-foreground);
+  font-family: var(--cms-font-sans);
+  font-size: 1rem;
+  line-height: var(--cms-editor-line);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+}
+
+/* Blocks */
+.cms-editor .ProseMirror > * + * {
+  margin-top: 0.9em;
+}
+.cms-editor .ProseMirror :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.cms-editor .ProseMirror > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 1.6em;
+}
+.cms-editor .ProseMirror > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+.cms-editor .ProseMirror h1 {
+  font-size: 2.1em;
+}
+.cms-editor .ProseMirror h2 {
+  font-size: 1.65em;
+}
+.cms-editor .ProseMirror h3 {
+  font-size: 1.3em;
+}
+.cms-editor .ProseMirror h4 {
+  font-size: 1.1em;
+}
+.cms-editor .ProseMirror :is(h5, h6) {
+  font-size: 1em;
+}
+
+.cms-editor .ProseMirror :is(ul, ol) {
+  padding-inline-start: 1.6em;
+}
+.cms-editor .ProseMirror ul {
+  list-style: disc;
+}
+.cms-editor .ProseMirror ul ul {
+  list-style: circle;
+}
+.cms-editor .ProseMirror ul ul ul {
+  list-style: square;
+}
+.cms-editor .ProseMirror ol {
+  list-style: decimal;
+}
+.cms-editor .ProseMirror li::marker {
+  color: var(--cms-color-muted-foreground);
+}
+.cms-editor .ProseMirror li + li,
+.cms-editor .ProseMirror li > * + * {
+  margin-top: 0.3em;
+}
+
+.cms-editor .ProseMirror blockquote {
+  border-inline-start: 3px solid var(--cms-color-border);
+  padding-inline-start: 1em;
+  color: var(--cms-color-muted-foreground);
+}
+.cms-editor .ProseMirror blockquote > * + * {
+  margin-top: 0.6em;
+}
+
+.cms-editor .ProseMirror pre {
+  overflow-x: auto;
+  border-radius: var(--cms-radius-md);
+  background: var(--cms-color-muted);
+  padding: 0.85em 1em;
+  font-family: var(--cms-font-mono);
+  font-size: 0.875em;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.cms-editor .ProseMirror hr {
+  margin-block: 1.75em;
+  border: none;
+  border-top: 1px solid var(--cms-color-border);
+}
+.cms-editor .ProseMirror hr.ProseMirror-selectednode {
+  outline: 2px solid var(--cms-color-ring);
+  outline-offset: 4px;
+}
+
+/* Marks */
+.cms-editor .ProseMirror strong {
+  font-weight: 650;
+}
+.cms-editor .ProseMirror em {
+  font-style: italic;
+}
+.cms-editor .ProseMirror a {
+  color: var(--cms-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The hint of an empty document (placeholder plugin of @coreleaf/editor), and
+   of an empty caption. From attributes, never from inline styles. */
+.cms-editor .ProseMirror p.is-empty::before,
+.cms-editor .cms-caption.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--cms-color-muted-foreground);
+}
+
+/* Images and videos: blocks with their picture or player, a line below, and
+   their actions while selected. */
+.cms-editor .cms-block {
+  margin-block: 1.5em;
+  border: 1px solid transparent;
+  border-radius: var(--cms-radius-md);
+  padding: 0.5em;
+}
+.cms-editor .cms-block:hover {
+  border-color: var(--cms-color-border);
+}
+.cms-editor .cms-block.is-active,
+.cms-editor .cms-block.ProseMirror-selectednode {
+  border-color: var(--cms-color-ring);
+  outline: 1px solid var(--cms-color-ring);
+}
+.cms-editor .cms-caption {
+  margin-top: 0.35em;
+  font-size: 0.875em;
+  color: var(--cms-color-muted-foreground);
+  text-align: center;
+}
+
+/* ProseMirror's own */
+.cms-editor .ProseMirror-separator {
+  display: inline;
+  width: 0;
+  height: 0;
+}
+.cms-editor .ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: relative;
+}
+.cms-editor .ProseMirror-gapcursor::after {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  border-top: 1px solid var(--cms-color-foreground);
+}
+.cms-editor .ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@coreleaf/plugin-map",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: a map block for a place, interactive once a tile provider is set.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./plugin.json": "./plugin.json"
+  },
+  "files": [
+    "dist",
+    "plugin.json",
+    "styles.css",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "leaflet": "1.9.4",
+    "preact": "11.2.0",
+    "preact-render-to-string": "6.8.3",
+    "vite": "8.4.1",
+    "zod": "4.6.7"
+  },
+  "dependencies": {
+    "@coreleaf/plugin-kit": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^11.2.0",
+    "zod": "^4.6.7"
+  }
+}

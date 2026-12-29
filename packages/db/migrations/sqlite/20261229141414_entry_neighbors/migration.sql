@@ -1,0 +1,1 @@
+CREATE INDEX `cms_entries_neighbors_idx` ON `cms_entries` (`collection`,`status`,`locale`,`published_at`,`id`) WHERE "cms_entries"."deleted_at" is null;

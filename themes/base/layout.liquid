@@ -1,0 +1,43 @@
+{%- comment -%}
+  Around every template: the skip link, the header with the site's logo (its
+  name without one) and its menu, <main> and the footer, with the theme's
+  footer text and the site's social links. On small screens the header menu is a native <details>, which
+  works without JavaScript; the menu-toggle island only improves it.
+{%- endcomment -%}
+<a class="skip-link" href="#content">{{ "skip_to_content" | t }}</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="site-name" href="{{ site.url }}/">
+      {%- if site.logo -%}
+      <img class="site-logo" src="{{ site.logo.src }}" alt="{{ site.name }}"{% if site.logo.width %} width="{{ site.logo.width }}" height="{{ site.logo.height }}"{% endif %}>
+      {%- else -%}
+      {{ site.name }}
+      {%- endif -%}
+    </a>
+    {%- if menus.header.size > 0 %}
+    <nav class="menu menu-header" aria-label="{{ "main_menu" | t }}">{% render "menu", items: menus.header %}</nav>
+    {% island "menu-toggle" -%}
+      <details class="nav-mobile"><summary>{{ "menu_button" | t }}</summary><nav class="menu" aria-label="{{ "main_menu" | t }}">{% render "menu", items: menus.header %}</nav></details>
+    {%- endisland %}
+    {%- endif %}
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">{{ content }}</main>
+<footer class="site-footer">
+  <div class="wrap">
+    {%- if menus.footer.size > 0 %}
+    <nav class="menu menu-footer" aria-label="{{ "footer_menu" | t }}">{% render "menu", items: menus.footer %}</nav>
+    {%- endif %}
+    {%- if settings.footer_text %}
+    <p class="site-footer-text">{{ settings.footer_text }}</p>
+    {%- endif %}
+    {%- if site.social.size > 0 %}
+    <ul class="social-links" aria-label="{{ "social_links" | t }}">
+      {%- for link in site.social %}
+      <li><a href="{{ link.url }}" rel="me noopener">{% if link.network == "other" %}{{ link.label }}{% else %}{% assign key = "social_" | append: link.network %}{{ key | t }}{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p class="site-footer-name">{{ site.name }}</p>
+  </div>
+</footer>

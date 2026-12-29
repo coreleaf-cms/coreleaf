@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // Tailwind reads the templates for class names: a change in one rebuilds.
+    "build": {
+      "inputs": ["src/**", "layout.liquid", "templates/**", "package.json"],
+      "outputs": ["assets/**"]
+    }
+  }
+}

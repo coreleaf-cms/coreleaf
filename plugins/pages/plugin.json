@@ -1,0 +1,45 @@
+{
+  "name": "@coreleaf/plugin-pages",
+  "version": "0.6.0",
+  "engines": { "cms": ">=0.3.0" },
+  "entry": "./dist/index.js",
+  "label": { "label": "Pages", "translations": { "es": "Páginas" } },
+  "description": {
+    "label": "Pages in a tree, one of which can be the site's front page.",
+    "translations": {
+      "es": "Páginas en árbol, una de las cuales puede ser la portada del sitio."
+    }
+  },
+  "icon": "file-text",
+  "permissions": { "content:define": { "slugs": ["pages"] } },
+  "collections": [
+    {
+      "slug": "pages",
+      "labels": { "singular": "Page", "plural": "Pages" },
+      "fields": [
+        { "name": "title", "label": "Title", "type": "text", "required": true, "maxLength": 200 },
+        { "name": "body", "label": "Body", "type": "richText" },
+        {
+          "name": "featuredImage",
+          "label": "Featured image",
+          "type": "media",
+          "accept": ["image/*"],
+          "admin": { "placement": "sidebar" }
+        },
+        {
+          "name": "seo",
+          "label": "SEO",
+          "type": "group",
+          "fields": [
+            { "name": "title", "label": "Title", "type": "text", "maxLength": 70 },
+            { "name": "description", "label": "Description", "type": "text", "maxLength": 160 }
+          ]
+        }
+      ],
+      "routing": { "pattern": "/:path" },
+      "supports": { "revisions": true, "drafts": true, "hierarchical": true, "taxonomies": [] },
+      "frontPage": true,
+      "templates": "page"
+    }
+  ]
+}

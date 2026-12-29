@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The guides show files of the repository, read when the docs are built (ADR 0050).
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/fixtures/plugin-guestbook/**",
+        "!$TURBO_ROOT$/fixtures/plugin-guestbook/dist/**"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/fixtures/plugin-guestbook/**",
+        "!$TURBO_ROOT$/fixtures/plugin-guestbook/dist/**"
+      ]
+    }
+  }
+}

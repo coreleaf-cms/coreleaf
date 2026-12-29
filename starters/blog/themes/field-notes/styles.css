@@ -1,0 +1,920 @@
+/*
+ * Field Notes, the blog starter's theme: a field notebook. Every color,
+ * length and font comes from the theme's tokens (`--color-*`, `--space-*`,
+ * `--font-*`), which the core serves first: change them in Appearance →
+ * Tokens. Fraunces and Instrument Sans ship with the theme (SIL OFL 1.1).
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-background);
+  /* A faint paper grain, drawn in paper.svg. */
+  background-image: url("paper.svg");
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--font-body-weight);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  font-variation-settings:
+    "SOFT" 50,
+    "opsz" 96;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+/* A title that is a link reads as a title. */
+h2 a,
+h3 a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  background: var(--color-surface);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-m);
+  top: -4rem;
+  z-index: 2;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.skip-link:focus {
+  top: var(--space-m);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: var(--space-wide);
+  margin: 0 auto;
+  padding-inline: var(--space-l);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The header: the logo beside the site's name, the tagline, the menu. */
+
+.site-header {
+  border-bottom: 1px solid var(--color-text);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding-block: var(--space-l);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 48;
+}
+
+.brand-tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--color-muted);
+  margin-top: 0.15rem;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+}
+
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-m);
+}
+
+.menu-link {
+  display: inline-block;
+  padding-block: var(--space-xs);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.menu-link[aria-current="page"] {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* On wide screens a submenu opens under its item, on hover or focus. */
+.menu-header {
+  font-size: 0.95rem;
+}
+
+.menu-header li {
+  position: relative;
+}
+
+.menu-header li:has(> .submenu) > .menu-link::after {
+  content: " \25BE";
+  font-size: 0.75em;
+  color: var(--color-muted);
+}
+
+.menu-header .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--space-m));
+  z-index: 2;
+  min-width: 12rem;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 12px 30px -18px rgb(40 30 15 / 0.45);
+}
+
+.menu-header li:hover > .submenu,
+.menu-header li:focus-within > .submenu {
+  display: flex;
+}
+
+/*
+ * Small screens show the menu as a native <details>, folded from the first
+ * paint and usable without JavaScript, which the theme's island improves.
+ * One of the two menus is always `display: none`, so assistive technology
+ * never finds both.
+ */
+.nav-mobile summary {
+  list-style: none;
+  font: 500 0.9rem var(--font-body);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-mobile > nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 2;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-text);
+  padding: var(--space-s) var(--space-m) var(--space-m);
+}
+
+.nav-mobile .menu-list {
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (max-width: 44.9375rem) {
+  .site-header-inner {
+    position: relative;
+  }
+
+  .menu-header {
+    display: none;
+  }
+}
+
+@media (min-width: 45rem) {
+  .site-header-inner > [data-cms-island] {
+    display: none;
+  }
+}
+
+/* Shared pieces */
+
+.kicker {
+  display: inline-block;
+  margin: 0;
+  font: 600 0.75rem / 1.2 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.meta span + span::before {
+  content: "·";
+  margin: 0 0.5em;
+}
+
+.plate {
+  margin: 0;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 18px 40px -24px rgb(40 30 15 / 0.45);
+}
+
+.read {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  margin-top: var(--space-m);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.read::after {
+  content: "\2192";
+  transition: transform 0.2s;
+}
+
+.read:hover::after {
+  transform: translateX(4px);
+}
+
+.empty {
+  margin-block: var(--space-xl);
+  padding: var(--space-l);
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+/* The front page: the newest post, an index of the rest, the About page. */
+
+.lead {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.lead .plate {
+  aspect-ratio: 4 / 3;
+}
+
+.lead h2 {
+  font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  margin: var(--space-m) 0;
+}
+
+.excerpt {
+  font-size: 1.15rem;
+  color: color-mix(in oklab, var(--color-text) 82%, var(--color-background));
+  max-width: 30rem;
+}
+
+.section-title {
+  border-top: 1px solid var(--color-text);
+  padding-top: var(--space-m);
+  margin-bottom: var(--space-s);
+}
+
+.section-title h2 {
+  font-size: 1.5rem;
+  font-style: italic;
+  margin: 0;
+}
+
+.index {
+  list-style: none;
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+}
+
+.index li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.index .num {
+  align-self: start;
+  padding-top: 0.3rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--color-primary);
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 144;
+}
+
+.index h3 {
+  font-size: 1.35rem;
+  margin: 0.35rem 0;
+}
+
+.index p {
+  margin: 0;
+  color: var(--color-muted);
+  max-width: 36rem;
+}
+
+.index .plate {
+  display: none;
+  aspect-ratio: 3 / 2;
+}
+
+.about-band {
+  display: grid;
+  gap: var(--space-m);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-l);
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+.about-band h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.about-band p {
+  margin: 0 0 var(--space-m);
+}
+
+/* A post or a page */
+
+.post-head {
+  max-width: var(--space-measure);
+  margin: 0 auto;
+  padding-top: var(--space-l);
+}
+
+.post-head h1 {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  margin: var(--space-m) 0;
+}
+
+.standfirst {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-text) 80%, var(--color-background));
+  margin: 0 0 var(--space-l);
+}
+
+.post-cover {
+  max-width: 60rem;
+  margin: var(--space-l) calc(-1 * var(--space-l));
+}
+
+.post-cover img {
+  aspect-ratio: 16 / 9;
+}
+
+.prose {
+  max-width: var(--space-measure);
+  margin: 0 auto;
+}
+
+.page-full .prose,
+.page-full .post-head {
+  max-width: none;
+}
+
+.prose > p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 3.6em;
+  line-height: 0.8;
+  color: var(--color-primary);
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: var(--space-xl) 0 var(--space-m);
+}
+
+.prose h2 {
+  font-size: 2rem;
+}
+
+.prose h3,
+.prose h4 {
+  font-size: 1.6rem;
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 1.3em;
+}
+
+.prose li {
+  margin-bottom: var(--space-s);
+}
+
+.prose li::marker {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+.prose blockquote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-s) 0 var(--space-s) var(--space-l);
+  border-left: 3px solid var(--color-primary);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose figure {
+  margin: var(--space-xl) 0;
+}
+
+.prose figcaption {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-top: var(--space-s);
+}
+
+.prose .embed {
+  aspect-ratio: 16 / 9;
+}
+
+.prose .embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  max-width: var(--space-measure);
+  margin: var(--space-xl) auto 0;
+  padding: var(--space-l) 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.topics {
+  margin-block: var(--space-xl);
+}
+
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+}
+
+.pager-list {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 60rem;
+  margin: var(--space-xl) auto;
+  padding: 0;
+  list-style: none;
+}
+
+.pager-link {
+  display: block;
+  padding: var(--space-l);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.pager-link:hover {
+  border-color: var(--color-primary);
+}
+
+.pager-link small {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.pager-link span {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+/* Listings: a topic, an archive */
+
+.listing-head {
+  display: grid;
+  gap: var(--space-m);
+  align-items: end;
+  margin-bottom: var(--space-l);
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--color-text);
+}
+
+.listing-head h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  margin: var(--space-s) 0 var(--space-m);
+}
+
+.listing-description {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+
+.count {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-xl) var(--space-l);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.card .plate {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-m);
+}
+
+.card h2 {
+  font-size: 1.45rem;
+  margin: var(--space-s) 0;
+}
+
+.card p:not(.meta) {
+  margin: var(--space-s) 0 0;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+/* The fields of an entry without a template of its own */
+
+.entry-header h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-xs) var(--space-l);
+}
+
+.fields dt {
+  font-weight: 600;
+}
+
+.fields dd {
+  margin: 0 0 var(--space-s);
+  white-space: pre-line;
+}
+
+/* Pagination */
+
+.pagination {
+  margin-bottom: var(--space-xl);
+}
+
+.pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+  margin: 0 0 var(--space-s);
+  padding: 0;
+  list-style: none;
+}
+
+.pagination a {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.pagination a[aria-current="page"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.pagination-status {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.not-found {
+  padding-block: var(--space-xxl);
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+/* The footer */
+
+.site-footer {
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-xl);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-l);
+}
+
+.site-footer-name,
+.site-footer-note {
+  margin: 0;
+}
+
+.site-footer-name strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.site-footer-note {
+  white-space: pre-line;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Wider screens */
+
+@media (min-width: 45rem) {
+  .brand-mark {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .lead {
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl) var(--space-xxl);
+  }
+
+  .lead .plate {
+    aspect-ratio: 5 / 4;
+  }
+
+  .index li {
+    grid-template-columns: 4.5rem 1fr 11rem;
+  }
+
+  .index .num {
+    align-self: center;
+    padding-top: 0;
+    font-size: 2.6rem;
+  }
+
+  .index h3 {
+    font-size: 1.65rem;
+  }
+
+  .index .plate {
+    display: block;
+  }
+
+  .about-band {
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xxl);
+  }
+
+  .post-head {
+    padding-top: var(--space-xl);
+  }
+
+  .post-cover {
+    margin: var(--space-xl) auto;
+  }
+
+  .pager-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Next sits on the right, alone too: the newest post has no next. */
+  .pager-next {
+    grid-column: 2;
+    text-align: end;
+  }
+
+  .listing-head {
+    grid-template-columns: 1fr auto;
+    padding-block: var(--space-xl);
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fields {
+    grid-template-columns: minmax(8rem, max-content) 1fr;
+  }
+
+  .fields dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 44.9375rem) {
+  html {
+    font-size: 16px;
+  }
+
+  .wrap {
+    padding-inline: var(--space-m);
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+  }
+
+  .brand-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .post-cover {
+    margin-inline: calc(-1 * var(--space-m));
+  }
+
+  .post-cover img {
+    border-radius: 0;
+  }
+}
+
+/* One calm arrival, and nothing more. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .rise:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .rise:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

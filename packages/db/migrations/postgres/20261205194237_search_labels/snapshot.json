@@ -1,0 +1,123 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a67148da-f0d3-443d-9b27-0654b969a3b6",
+  "prevIds": ["f33ffb0e-44d9-4ab9-bae1-bbd7657bf84f"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_collections", "search_source"],
+      "writes": [
+        "s|col|public.cms_collections.search_source",
+        "n|col|public.cms_collections.search_source",
+        "e|col|public.cms_collections.search_source"
+      ],
+      "reads": ["n|tbl|public.cms_collections", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_collections", "search_progress"],
+      "writes": [
+        "s|col|public.cms_collections.search_progress",
+        "n|col|public.cms_collections.search_progress",
+        "e|col|public.cms_collections.search_progress"
+      ],
+      "reads": ["n|tbl|public.cms_collections", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_entries", "search_label"],
+      "writes": [
+        "s|col|public.cms_entries.search_label",
+        "n|col|public.cms_entries.search_label",
+        "e|col|public.cms_entries.search_label"
+      ],
+      "reads": ["n|tbl|public.cms_entries", "n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_search_pending_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_search_pending_idx",
+        "n|idx|public.cms_entries_search_pending_idx",
+        "e|idx|public.cms_entries_search_pending_idx",
+        "n|rel|public.cms_entries_search_pending_idx"
+      ],
+      "reads": ["n|tbl|public.cms_entries", "n|sch|public", "n|col|public.cms_entries.collection"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_collections",
+        "name": "search_source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_collections",
+        "name": "search_progress",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_entries",
+        "name": "search_label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_entries",
+        "name": "cms_entries_search_pending_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "collection",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"search_label\" is null",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

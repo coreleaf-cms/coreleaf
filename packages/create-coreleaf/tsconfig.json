@@ -1,0 +1,7 @@
+{
+  "extends": "@coreleaf/tsconfig/node.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": ["src", "bin/*.d.ts"]
+}

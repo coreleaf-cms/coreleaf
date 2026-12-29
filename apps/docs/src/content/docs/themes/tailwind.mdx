@@ -1,0 +1,68 @@
+---
+title: "Using Tailwind or another CSS tool"
+description: "Build a theme's stylesheet with Tailwind on your machine, and ship only what it writes."
+sidebar:
+  order: 5
+---
+
+import Excerpt from "../../../components/Excerpt.astro";
+
+The CMS serves a theme's stylesheet as it is: it never compiles CSS. A tool such as Tailwind is a build step on your machine, like compiling an island's script: it reads your templates, writes a stylesheet, and that stylesheet is what the zip carries. The theme in `fixtures/theme-tailwind` is built this way, and every sample on this page comes from it.
+
+## Setting up the tool
+
+The tool is a development dependency of your theme's folder. This `package.json` only gives you the commands, but give it the theme's name: `cms check` compares the two names.
+
+<Excerpt file="fixtures/theme-tailwind/package.json" keys={["scripts", "devDependencies"]} />
+
+`build` writes the stylesheet once, minified; `dev` writes it again on every change, which pairs with [developing the theme locally](/themes/local-development/): the CMS sees the new stylesheet at the next request.
+
+## The source stylesheet
+
+Keep the source apart from what the theme serves, here in `src/styles.css`. `@source` names the files Tailwind reads for class names: your templates, not the CMS.
+
+<Excerpt file="fixtures/theme-tailwind/src/styles.css" region="import" />
+
+Tailwind finds a class only when it is written whole in a file. A class built from a variable, such as `bg-{{ color }}-500`, is never found and never generated. What an administrator should change goes through the tokens instead.
+
+## Listing what it writes
+
+`theme.json` lists the compiled file, not the source. The core links every stylesheet in `assets` on every page, after the tokens' stylesheet: the layout needs no `<link>`.
+
+<Excerpt file="fixtures/theme-tailwind/theme.json" keys={["tokens", "assets"]} />
+
+## The tokens
+
+The core serves the theme's tokens as CSS variables (`--color-accent`, `--space-gap`), and an administrator changes them in **Appearance → Tokens**. Map them to Tailwind's theme with `@theme inline`: each utility then reads the variable itself, so a change in the admin shows without compiling again.
+
+<Excerpt file="fixtures/theme-tailwind/src/styles.css" region="tokens" />
+
+The templates use the names it defines:
+
+<Excerpt file="fixtures/theme-tailwind/layout.liquid" />
+
+## An entry's body
+
+An entry's body is HTML the core renders from the editor, without classes, and editors cannot add Tailwind classes to it. Style it from the stylesheet, under a class the template puts around it, or with Tailwind's typography plugin:
+
+<Excerpt file="fixtures/theme-tailwind/src/styles.css" region="prose" />
+
+<Excerpt file="fixtures/theme-tailwind/templates/index.liquid" />
+
+## Packing the theme
+
+Build before you pack, then leave the tool's files out of the zip:
+
+- in: `theme.json`, the templates, `locales/` and the compiled `assets/styles.css`;
+- out: `src/`, `node_modules` and the tool's `package.json`, which the site does not use.
+
+Check the folder as an upload before you zip it, as in [Packing and uploading your theme](/themes/packing/).
+
+## What does not work
+
+- **Tailwind's browser script**, loaded from a CDN with a `<script>`: the site's Content Security Policy refuses scripts that are not a theme's islands, and it would ship a CSS compiler to every visitor.
+- **A class added on the server**: the stylesheet is compiled on your machine, so a class the compiled file lacks has no effect until you build and upload a new version.
+
+## Other tools
+
+Sass, PostCSS or Lightning CSS work the same way: sources in your folder, the output listed in `assets`, only the output in the zip.

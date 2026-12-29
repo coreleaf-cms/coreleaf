@@ -1,0 +1,14 @@
+{%- comment -%} The terms a post is classified with, each a link to its page. {%- endcomment -%}
+{%- assign shown = false -%}
+{%- for pair in entry.terms -%}
+  {%- if pair[1].size > 0 %}{% assign shown = true %}{% endif -%}
+{%- endfor -%}
+{%- if shown -%}
+<ul class="chips" aria-label="{{ "filed_under" | t }}">
+  {%- for pair in entry.terms -%}
+    {%- for term in pair[1] -%}
+    <li>{% if term.url %}<a class="chip" href="{{ term.url }}">{{ term.name }}</a>{% else %}<span class="chip">{{ term.name }}</span>{% endif %}</li>
+    {%- endfor -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

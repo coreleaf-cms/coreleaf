@@ -1,0 +1,42 @@
+{%- comment -%}
+  A listing's filters as a plain form: it sends GET to the listing and needs
+  no JavaScript. The core reads `filter.<field>` parameters.
+{%- endcomment -%}
+{%- if filters.size > 0 -%}
+<form method="get" action="{{ path }}">
+  {%- for filter in filters -%}
+  <fieldset><legend>{{ filter.label }}</legend>
+    {%- case filter.type -%}
+    {%- when "number", "date" -%}
+      {%- if filter.type == "number" -%}
+        {%- assign type = "number" -%}
+      {%- elsif filter.mode == "date" -%}
+        {%- assign type = "date" -%}
+      {%- else -%}
+        {%- assign type = "text" -%}
+      {%- endif -%}
+      <label>{{ "filters.min" | t }}<input name="{{ filter.param }}.min" type="{{ type }}"{% if filter.type == "number" %} step="any"{% elsif filter.mode == "datetime" %} placeholder="YYYY-MM-DDTHH:mm:ssZ"{% endif %} value="{{ filter.min }}"></label>
+      <label>{{ "filters.max" | t }}<input name="{{ filter.param }}.max" type="{{ type }}"{% if filter.type == "number" %} step="any"{% elsif filter.mode == "datetime" %} placeholder="YYYY-MM-DDTHH:mm:ssZ"{% endif %} value="{{ filter.max }}"></label>
+    {%- when "boolean" -%}
+      <label>{{ filter.label }}<select name="{{ filter.param }}">
+        <option value=""{% if filter.value == "" %} selected{% endif %}>{{ "filters.any" | t }}</option>
+        <option value="true"{% if filter.value == "true" %} selected{% endif %}>{{ "filters.yes" | t }}</option>
+        <option value="false"{% if filter.value == "false" %} selected{% endif %}>{{ "filters.no" | t }}</option>
+      </select></label>
+    {%- when "select", "term" -%}
+      {%- if filter.options.size == 0 and filter.type == "term" -%}
+      <label>{{ filter.label }}<input name="{{ filter.param }}" value="{{ filter.value }}"></label>
+      {%- else -%}
+        {%- for option in filter.options -%}
+        <label><input type="checkbox" name="{{ filter.param }}" value="{{ option.value }}"{% if option.checked %} checked{% endif %}>{{ option.label }}</label>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- when "location" -%}
+      <label>{{ "filters.bounds" | t }}<input name="{{ filter.param }}.bbox" value="{{ filter.bbox }}" placeholder="south,west,north,east"></label>
+    {%- endcase -%}
+  </fieldset>
+  {%- endfor -%}
+  <button type="submit">{{ "filters.apply" | t }}</button>
+  <a href="{{ reset }}">{{ "filters.reset" | t }}</a>
+</form>
+{%- endif -%}

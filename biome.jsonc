@@ -1,0 +1,422 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!docs/_source",
+      "!.changeset/*.md",
+      "!apps/admin/e2e/clipboard",
+      "!apps/docs/src/content",
+      "!apps/docs/public/schemas",
+      "!apps/server/schemas",
+      // Generated with the docs' reference, which checks it.
+      "!packages/create-coreleaf/agents-reference.md"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error"
+      },
+      "complexity": {
+        // Off: it asks for `obj.key` over `obj["key"]`, but the tsconfig's
+        // noPropertyAccessFromIndexSignature requires `obj["key"]` when `key`
+        // comes from an index signature (Record<string, unknown>, process.env).
+        // Following the rule would not typecheck there.
+        "useLiteralKeys": "off"
+      },
+      "style": {
+        "useImportType": "error",
+        "useExportType": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": [
+                  "drizzle-orm",
+                  "drizzle-orm/*",
+                  "drizzle-kit",
+                  "drizzle-kit/*",
+                  "postgres",
+                  "node:sqlite"
+                ],
+                "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+              },
+              {
+                "group": [
+                  "react",
+                  "react/*",
+                  "react-dom",
+                  "react-dom/*",
+                  "vite",
+                  "vite/*",
+                  "@vitejs/*",
+                  "tailwindcss",
+                  "tailwindcss/*",
+                  "@tailwindcss/*",
+                  "radix-ui",
+                  "radix-ui/*",
+                  "@radix-ui/*",
+                  "@tiptap/*",
+                  "@tanstack/*",
+                  "lucide-react",
+                  "class-variance-authority",
+                  "clsx",
+                  "tailwind-merge",
+                  "@coreleaf/admin",
+                  "@coreleaf/admin/*",
+                  "@coreleaf/admin-ui",
+                  "@coreleaf/admin-ui/*",
+                  "@coreleaf/editor",
+                  "@coreleaf/editor/*"
+                ],
+                "message": "Admin dependencies stay in apps/admin, @coreleaf/admin-ui and @coreleaf/editor; server packages never import them (phase 2, Q9)."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Rich text and themes never insert raw HTML (phase 3, addition 15).
+      "includes": ["packages/render/**", "themes/**"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "error",
+            "noDangerouslySetInnerHtmlWithChildren": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/db/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react",
+                      "react/*",
+                      "react-dom",
+                      "react-dom/*",
+                      "vite",
+                      "vite/*",
+                      "@vitejs/*",
+                      "tailwindcss",
+                      "tailwindcss/*",
+                      "@tailwindcss/*",
+                      "radix-ui",
+                      "radix-ui/*",
+                      "@radix-ui/*",
+                      "@tiptap/*",
+                      "@tanstack/*",
+                      "lucide-react",
+                      "class-variance-authority",
+                      "clsx",
+                      "tailwind-merge",
+                      "@coreleaf/admin",
+                      "@coreleaf/admin/*",
+                      "@coreleaf/admin-ui",
+                      "@coreleaf/admin-ui/*",
+                      "@coreleaf/editor",
+                      "@coreleaf/editor/*"
+                    ],
+                    "message": "Admin dependencies stay in apps/admin, @coreleaf/admin-ui and @coreleaf/editor; server packages never import them (phase 2, Q9)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/admin/**", "packages/admin-ui/**", "packages/editor/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "drizzle-orm",
+                      "drizzle-orm/*",
+                      "drizzle-kit",
+                      "drizzle-kit/*",
+                      "postgres",
+                      "node:sqlite"
+                    ],
+                    "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/sdk/src/**", "!packages/sdk/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "drizzle-orm",
+                      "drizzle-orm/*",
+                      "drizzle-kit",
+                      "drizzle-kit/*",
+                      "postgres",
+                      "node:sqlite"
+                    ],
+                    "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+                  },
+                  {
+                    "group": [
+                      "react",
+                      "react/*",
+                      "react-dom",
+                      "react-dom/*",
+                      "vite",
+                      "vite/*",
+                      "@vitejs/*",
+                      "tailwindcss",
+                      "tailwindcss/*",
+                      "@tailwindcss/*",
+                      "radix-ui",
+                      "radix-ui/*",
+                      "@radix-ui/*",
+                      "@tiptap/*",
+                      "@tanstack/*",
+                      "lucide-react",
+                      "class-variance-authority",
+                      "clsx",
+                      "tailwind-merge",
+                      "@coreleaf/admin",
+                      "@coreleaf/admin/*",
+                      "@coreleaf/admin-ui",
+                      "@coreleaf/admin-ui/*",
+                      "@coreleaf/editor",
+                      "@coreleaf/editor/*"
+                    ],
+                    "message": "Admin dependencies stay in apps/admin, @coreleaf/admin-ui and @coreleaf/editor; server packages never import them (phase 2, Q9)."
+                  },
+                  {
+                    "group": [
+                      "hono",
+                      "hono/*",
+                      "@hono/*",
+                      "better-auth",
+                      "better-auth/*",
+                      "@coreleaf/db",
+                      "@coreleaf/db/*",
+                      "@coreleaf/core",
+                      "@coreleaf/core/*",
+                      "coreleaf",
+                      "coreleaf/*",
+                      "node:*"
+                    ],
+                    "message": "@coreleaf/sdk runs in browsers and headless clients: it imports only zod and @coreleaf/schema, never the server, Hono or Node (ADR 0021)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/schema/src/**", "!packages/schema/src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "drizzle-orm",
+                      "drizzle-orm/*",
+                      "drizzle-kit",
+                      "drizzle-kit/*",
+                      "postgres",
+                      "node:sqlite"
+                    ],
+                    "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+                  },
+                  {
+                    "group": [
+                      "react",
+                      "react/*",
+                      "react-dom",
+                      "react-dom/*",
+                      "vite",
+                      "vite/*",
+                      "@vitejs/*",
+                      "tailwindcss",
+                      "tailwindcss/*",
+                      "@tailwindcss/*",
+                      "radix-ui",
+                      "radix-ui/*",
+                      "@radix-ui/*",
+                      "@tiptap/*",
+                      "@tanstack/*",
+                      "lucide-react",
+                      "class-variance-authority",
+                      "clsx",
+                      "tailwind-merge",
+                      "@coreleaf/admin",
+                      "@coreleaf/admin/*",
+                      "@coreleaf/admin-ui",
+                      "@coreleaf/admin-ui/*",
+                      "@coreleaf/editor",
+                      "@coreleaf/editor/*"
+                    ],
+                    "message": "Admin dependencies stay in apps/admin, @coreleaf/admin-ui and @coreleaf/editor; server packages never import them (phase 2, Q9)."
+                  },
+                  {
+                    "group": [
+                      "hono",
+                      "hono/*",
+                      "@hono/*",
+                      "better-auth",
+                      "better-auth/*",
+                      "@coreleaf/*",
+                      "!@coreleaf/tsconfig",
+                      "node:*"
+                    ],
+                    "message": "@coreleaf/schema holds domain contracts: it knows nothing about HTTP and depends on no other workspace package (ADR 0021)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // The map plugin's island and the forms plugin's admin code are built with Vite
+      // (phase 4 steps 5c and 5d): their build configs only, never the plugins' code, which
+      // the dependency boundaries check too.
+      "includes": [
+        "plugins/map/vite.config.ts",
+        "plugins/forms/vite.config.ts",
+        "plugins/forms/vite.client.config.ts",
+        "fixtures/plugin-guestbook/build.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/*", "postgres", "node:sqlite"],
+                    "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // The forms plugin's admin code (ADR 0037): only what the admin's import map shares.
+      "includes": ["plugins/forms/src/admin/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/*", "postgres", "node:sqlite"],
+                    "message": "Only @coreleaf/db may import Drizzle and database drivers (ADR 0006). Use the API of @coreleaf/db."
+                  },
+                  {
+                    "group": [
+                      "react-dom/*",
+                      "vite",
+                      "vite/*",
+                      "@vitejs/*",
+                      "tailwindcss",
+                      "tailwindcss/*",
+                      "@tailwindcss/*",
+                      "radix-ui",
+                      "radix-ui/*",
+                      "@radix-ui/*",
+                      "@tiptap/*",
+                      "@tanstack/*",
+                      "lucide-react",
+                      "class-variance-authority",
+                      "clsx",
+                      "tailwind-merge",
+                      "@coreleaf/admin",
+                      "@coreleaf/admin/*",
+                      "@coreleaf/admin-ui/*",
+                      "@coreleaf/editor",
+                      "@coreleaf/editor/*",
+                      "zod",
+                      "@coreleaf/plugin-kit"
+                    ],
+                    "message": "A plugin's admin code imports only what the admin's import map shares: react, react/jsx-runtime, react-dom and @coreleaf/admin-ui (ADR 0037). Types of the plugin's own code with import type."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

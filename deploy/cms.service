@@ -1,0 +1,41 @@
+# The CMS as a systemd service (the guide "Running in production").
+# Installed as /etc/systemd/system/cms.service. The CMS is the release in
+# /opt/cms/current, read-only; the site's folder is /srv/cms, whose .env the
+# server reads itself, readable by root and the cms group only (ADR 0061).
+[Unit]
+Description=CMS
+Documentation=file:///opt/cms/current/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cms
+Group=cms
+WorkingDirectory=/srv/cms
+Environment=CMS_SITE_DIR=/srv/cms
+Environment=NODE_ENV=production
+# sharp's advice for glibc: fewer malloc arenas, less fragmentation.
+Environment=MALLOC_ARENA_MAX=2
+# Headroom for the JavaScript heap on 1 GB, and a limit to a leak; most of the
+# memory an upload takes is libvips', outside the heap.
+ExecStart=/usr/local/bin/node --max-old-space-size=384 /opt/cms/current/dist/main.js
+Restart=on-failure
+RestartSec=5
+# /var/lib/cms: the database, the uploads, the encryption key, the copies.
+StateDirectory=cms
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

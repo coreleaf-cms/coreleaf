@@ -1,0 +1,39 @@
+---
+title: "Packing and uploading your theme"
+description: "What goes in a theme's zip, and how the admin installs, updates and rolls it back."
+sidebar:
+  order: 4
+---
+
+## What goes in the zip
+
+A theme needs no build: its zip holds its files as they are, with `theme.json` at the root. If you build its stylesheet with a tool, the zip holds what the tool wrote and none of the tool's files ([Using Tailwind or another CSS tool](/themes/tailwind/)).
+
+- `theme.json`
+- `layout.liquid`, if it has one
+- `templates/`, `parts/` and `locales/`
+- every file listed in `assets`: its stylesheets, its islands' scripts, its fonts and images
+
+Leave out what the site does not use: tests, sources, `node_modules`, dotfiles. A script that is not an island's asset is refused: a theme runs no code on the server.
+
+`cms pack`, run in a site's folder (`pnpm exec cms`, or `npx cms` with npm), makes the zip from the theme's folder: every file but dotfiles, `node_modules`, the README, a build tool's `package.json` and `turbo.json`, and sources in `src/`. It names the zip after the theme and its version, the same files give the same bytes, and it checks the zip as an upload, removing it if the check fails:
+
+```sh
+pnpm exec cms pack path/to/my-theme
+```
+
+`cms check` reads any zip exactly as an upload is read, and prints the hash of its files, which names the version:
+
+```sh
+pnpm exec cms check my-theme-1.0.0.zip
+```
+
+## Uploading it
+
+In the admin, **Appearance → Upload a theme**. The theme is checked, stored and listed; activate it when you are ready. A site can forbid uploads in `cms.config.ts`, and then a theme comes only with the deployment.
+
+## Updating and rolling back
+
+Give the new version a new `version` in `theme.json` and upload it: the admin offers the update. It is used at once, without a restart, and the page cache is emptied. If the new version does not load, the current one stays in use.
+
+The admin keeps the version in use and the two before it, and offers to roll back to the previous one. A version never changes: a zip with other files needs a new version.

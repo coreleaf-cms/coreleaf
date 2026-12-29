@@ -1,0 +1,49 @@
+{
+  "name": "@coreleaf/plugin-forms",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: forms whose fields you define in the admin, their submissions kept on the site, a CSV export and an optional signed webhook.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./plugin.json": "./plugin.json"
+  },
+  "files": [
+    "dist",
+    "plugin.json",
+    "styles.css",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build && vite build -c vite.client.config.ts",
+    "dev": "tsc -w -p tsconfig.build.json --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/admin-ui": "workspace:*",
+    "@coreleaf/core": "workspace:*",
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/react": "19.3.3",
+    "preact": "11.2.0",
+    "preact-render-to-string": "6.8.3",
+    "react": "19.3.1",
+    "vite": "8.4.1",
+    "zod": "4.6.7"
+  },
+  "dependencies": {
+    "@coreleaf/plugin-kit": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^11.2.0",
+    "zod": "^4.6.7"
+  }
+}

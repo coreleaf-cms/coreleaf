@@ -1,0 +1,37 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Local databases and snapshots
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Temporary sites written by the server tests
+.test-site-*/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Astro's generated types (apps/docs)
+.astro/
+
+# create-coreleaf's lockfiles: made before each release by scripts/packages.ts (ADR 0062).
+/packages/create-coreleaf/lockfiles/
+# create-coreleaf's starters: copied from starters/ when it is packed (ADR 0063).
+/packages/create-coreleaf/starters/
+
+# Local development sites: only sites/dev is part of the repository (ADR 0061).
+/sites/*
+!/sites/dev/
+
+# The terms prepare-public.ts refuses: never tracked.
+/.public-terms

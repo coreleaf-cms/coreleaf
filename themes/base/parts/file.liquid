@@ -1,0 +1,6 @@
+{%- comment -%} A file of the media library: an image, or a link to download a document. {%- endcomment -%}
+{%- if file.mime contains "image/" -%}
+{{ file | image_tag: sizes: "(min-width: 48rem) 42rem, 100vw" }}
+{%- else -%}
+<a href="{{ file.url }}">{% if file.alt != "" %}{{ file.alt }}{% else %}{{ "download" | t }}{% endif %}</a>
+{%- endif -%}

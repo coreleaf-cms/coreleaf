@@ -1,0 +1,22 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "themes/*"
+  - "plugins/*"
+  # Test fixtures: built and checked like any package, never a dependency.
+  - "fixtures/*"
+
+overrides:
+  # Only apps/docs reaches @astrojs/mdx. Starlight 0.43.3 depends on
+  # @astrojs/markdown-satteri ^0.4, while its @astrojs/mdx (^8.0.3) resolves
+  # to 8.2.0, which needs ^0.5: 8.1.6 is the last mdx for 0.4. Remove when
+  # Starlight moves to markdown-satteri 0.5:
+  # https://github.com/withastro/starlight/issues/4487
+  "@astrojs/starlight>@astrojs/mdx": "8.1.6"
+
+allowBuilds:
+  # Reached only by fixtures/theme-tailwind, through @tailwindcss/cli (its
+  # --watch). It ships prebuilt binaries per platform; its install script only
+  # compiles one from source when that binary is missing. Denied: the
+  # prebuilt binary is enough, and no install script runs.
+  "@parcel/watcher": false

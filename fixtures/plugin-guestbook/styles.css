@@ -1,0 +1,24 @@
+/* The guestbook's block: layout only, colors and type from the theme's tokens. */
+.guestbook-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 1rem);
+  max-width: 40rem;
+}
+.guestbook-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.guestbook-left,
+.guestbook-edition {
+  margin: 0;
+  font-size: 0.875em;
+}
+/* Shown when a plain form came back with its fragment: no script needed. */
+.guestbook-signed {
+  display: none;
+}
+.guestbook-signed:target {
+  display: block;
+}

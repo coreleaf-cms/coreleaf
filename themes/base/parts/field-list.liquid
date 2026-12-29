@@ -1,0 +1,24 @@
+{%- comment -%}
+  The fields of an entry whose collection has no template of its own, in
+  their collection's order; empty ones are left out. A group lists its items,
+  each with its own fields.
+{%- endcomment -%}
+{%- assign shown = rows | where: "empty", false -%}
+{%- if shown.size > 0 -%}
+<dl class="fields">
+  {%- for row in shown -%}
+  <dt>{{ row.label }}</dt>
+  <dd>
+    {%- if row.type == "group" -%}
+      {%- if row.multiple -%}
+      <ol>{% for item in row.rows %}<li>{% render "subfield-list", rows: item %}</li>{% endfor %}</ol>
+      {%- else -%}
+      {%- render "subfield-list", rows: row.rows[0] -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- render "field-value", row: row -%}
+    {%- endif -%}
+  </dd>
+  {%- endfor -%}
+</dl>
+{%- endif -%}

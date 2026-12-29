@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Clipboard capture</title>
+    <style>
+      body { font: 16px system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+      #target { border: 2px dashed #888; padding: 2rem; min-height: 4rem; }
+      pre { white-space: pre-wrap; word-break: break-all; background: #f4f4f4; padding: 1rem; max-height: 30rem; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Clipboard capture</h1>
+    <p>
+      Copy from Google Docs, Word or a web page, choose the source, click the box and paste.
+      Nothing is sent anywhere: this page shows the clipboard's <code>text/html</code> and saves it
+      as a file. See README.md.
+    </p>
+    <p>
+      <label>Source
+        <select id="source">
+          <option value="google-docs">Google Docs</option>
+          <option value="word">Word</option>
+          <option value="web-page">Web page</option>
+        </select>
+      </label>
+    </p>
+    <div id="target" contenteditable="true">Paste here</div>
+    <p><button id="download" type="button" disabled>Download again</button> <span id="size"></span></p>
+    <pre id="output"></pre>
+    <script>
+      const target = document.getElementById("target");
+      const source = document.getElementById("source");
+      const output = document.getElementById("output");
+      const size = document.getElementById("size");
+      const button = document.getElementById("download");
+      let captured = "";
+
+      function save() {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([captured], { type: "text/html" }));
+        link.download = `${source.value}.captured.html`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      }
+
+      target.addEventListener("paste", (event) => {
+        event.preventDefault();
+        captured = event.clipboardData.getData("text/html");
+        output.textContent = captured === "" ? "(The clipboard has no text/html.)" : captured;
+        size.textContent = `${captured.length} characters`;
+        button.disabled = captured === "";
+        if (captured !== "") save();
+      });
+      button.addEventListener("click", save);
+    </script>
+  </body>
+</html>

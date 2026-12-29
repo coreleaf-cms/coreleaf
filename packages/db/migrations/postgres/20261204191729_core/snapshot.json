@@ -1,0 +1,2751 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "113b5a82-866e-4d90-aa2d-8c31c996969c",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_accounts"],
+      "writes": [
+        "s|tbl|public.cms_accounts",
+        "n|tbl|public.cms_accounts",
+        "e|tbl|public.cms_accounts",
+        "n|rel|public.cms_accounts",
+        "n|type|public.cms_accounts",
+        "n|rel|public.cms_accounts_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_collections"],
+      "writes": [
+        "s|tbl|public.cms_collections",
+        "n|tbl|public.cms_collections",
+        "e|tbl|public.cms_collections",
+        "n|rel|public.cms_collections",
+        "n|type|public.cms_collections",
+        "n|rel|public.cms_collections_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_entries"],
+      "writes": [
+        "s|tbl|public.cms_entries",
+        "n|tbl|public.cms_entries",
+        "e|tbl|public.cms_entries",
+        "n|rel|public.cms_entries",
+        "n|type|public.cms_entries",
+        "n|rel|public.cms_entries_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_entry_terms"],
+      "writes": [
+        "s|tbl|public.cms_entry_terms",
+        "n|tbl|public.cms_entry_terms",
+        "e|tbl|public.cms_entry_terms",
+        "n|rel|public.cms_entry_terms",
+        "n|type|public.cms_entry_terms",
+        "n|rel|public.cms_entry_terms_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_media"],
+      "writes": [
+        "s|tbl|public.cms_media",
+        "n|tbl|public.cms_media",
+        "e|tbl|public.cms_media",
+        "n|rel|public.cms_media",
+        "n|type|public.cms_media",
+        "n|rel|public.cms_media_pkey",
+        "n|rel|public.cms_media_storage_key_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_revisions"],
+      "writes": [
+        "s|tbl|public.cms_revisions",
+        "n|tbl|public.cms_revisions",
+        "e|tbl|public.cms_revisions",
+        "n|rel|public.cms_revisions",
+        "n|type|public.cms_revisions",
+        "n|rel|public.cms_revisions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_schema_migrations"],
+      "writes": [
+        "s|tbl|public.cms_schema_migrations",
+        "n|tbl|public.cms_schema_migrations",
+        "e|tbl|public.cms_schema_migrations",
+        "n|rel|public.cms_schema_migrations",
+        "n|type|public.cms_schema_migrations",
+        "n|rel|public.cms_schema_migrations_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_sessions"],
+      "writes": [
+        "s|tbl|public.cms_sessions",
+        "n|tbl|public.cms_sessions",
+        "e|tbl|public.cms_sessions",
+        "n|rel|public.cms_sessions",
+        "n|type|public.cms_sessions",
+        "n|rel|public.cms_sessions_pkey",
+        "n|rel|public.cms_sessions_token_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_settings"],
+      "writes": [
+        "s|tbl|public.cms_settings",
+        "n|tbl|public.cms_settings",
+        "e|tbl|public.cms_settings",
+        "n|rel|public.cms_settings",
+        "n|type|public.cms_settings",
+        "n|rel|public.cms_settings_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_singletons"],
+      "writes": [
+        "s|tbl|public.cms_singletons",
+        "n|tbl|public.cms_singletons",
+        "e|tbl|public.cms_singletons",
+        "n|rel|public.cms_singletons",
+        "n|type|public.cms_singletons",
+        "n|rel|public.cms_singletons_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_taxonomies"],
+      "writes": [
+        "s|tbl|public.cms_taxonomies",
+        "n|tbl|public.cms_taxonomies",
+        "e|tbl|public.cms_taxonomies",
+        "n|rel|public.cms_taxonomies",
+        "n|type|public.cms_taxonomies",
+        "n|rel|public.cms_taxonomies_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_terms"],
+      "writes": [
+        "s|tbl|public.cms_terms",
+        "n|tbl|public.cms_terms",
+        "e|tbl|public.cms_terms",
+        "n|rel|public.cms_terms",
+        "n|type|public.cms_terms",
+        "n|rel|public.cms_terms_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_users"],
+      "writes": [
+        "s|tbl|public.cms_users",
+        "n|tbl|public.cms_users",
+        "e|tbl|public.cms_users",
+        "n|rel|public.cms_users",
+        "n|type|public.cms_users",
+        "n|rel|public.cms_users_pkey",
+        "n|rel|public.cms_users_email_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_verifications"],
+      "writes": [
+        "s|tbl|public.cms_verifications",
+        "n|tbl|public.cms_verifications",
+        "e|tbl|public.cms_verifications",
+        "n|rel|public.cms_verifications",
+        "n|type|public.cms_verifications",
+        "n|rel|public.cms_verifications_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_accounts", "cms_accounts_user_idx"],
+      "writes": [
+        "s|idx|public.cms_accounts_user_idx",
+        "n|idx|public.cms_accounts_user_idx",
+        "e|idx|public.cms_accounts_user_idx",
+        "n|rel|public.cms_accounts_user_idx"
+      ],
+      "reads": ["n|tbl|public.cms_accounts", "n|sch|public", "n|col|public.cms_accounts.user_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_slug_uq"],
+      "writes": [
+        "s|idx|public.cms_entries_slug_uq",
+        "n|idx|public.cms_entries_slug_uq",
+        "e|idx|public.cms_entries_slug_uq",
+        "n|rel|public.cms_entries_slug_uq"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_entries.locale",
+        "n|col|public.cms_entries.slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_collection_status_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_collection_status_idx",
+        "n|idx|public.cms_entries_collection_status_idx",
+        "e|idx|public.cms_entries_collection_status_idx",
+        "n|rel|public.cms_entries_collection_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_entries.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_parent_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_parent_idx",
+        "n|idx|public.cms_entries_parent_idx",
+        "e|idx|public.cms_entries_parent_idx",
+        "n|rel|public.cms_entries_parent_idx"
+      ],
+      "reads": ["n|tbl|public.cms_entries", "n|sch|public", "n|col|public.cms_entries.parent"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_author_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_author_idx",
+        "n|idx|public.cms_entries_author_idx",
+        "e|idx|public.cms_entries_author_idx",
+        "n|rel|public.cms_entries_author_idx"
+      ],
+      "reads": ["n|tbl|public.cms_entries", "n|sch|public", "n|col|public.cms_entries.author"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entry_terms", "cms_entry_terms_term_idx"],
+      "writes": [
+        "s|idx|public.cms_entry_terms_term_idx",
+        "n|idx|public.cms_entry_terms_term_idx",
+        "e|idx|public.cms_entry_terms_term_idx",
+        "n|rel|public.cms_entry_terms_term_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entry_terms",
+        "n|sch|public",
+        "n|col|public.cms_entry_terms.term_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_media", "cms_media_created_by_idx"],
+      "writes": [
+        "s|idx|public.cms_media_created_by_idx",
+        "n|idx|public.cms_media_created_by_idx",
+        "e|idx|public.cms_media_created_by_idx",
+        "n|rel|public.cms_media_created_by_idx"
+      ],
+      "reads": ["n|tbl|public.cms_media", "n|sch|public", "n|col|public.cms_media.created_by"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_revisions", "cms_revisions_entry_idx"],
+      "writes": [
+        "s|idx|public.cms_revisions_entry_idx",
+        "n|idx|public.cms_revisions_entry_idx",
+        "e|idx|public.cms_revisions_entry_idx",
+        "n|rel|public.cms_revisions_entry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_revisions",
+        "n|sch|public",
+        "n|col|public.cms_revisions.entry_id",
+        "n|col|public.cms_revisions.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "cms_schema_migrations",
+        "cms_schema_migrations_target_idx"
+      ],
+      "writes": [
+        "s|idx|public.cms_schema_migrations_target_idx",
+        "n|idx|public.cms_schema_migrations_target_idx",
+        "e|idx|public.cms_schema_migrations_target_idx",
+        "n|rel|public.cms_schema_migrations_target_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_schema_migrations",
+        "n|sch|public",
+        "n|col|public.cms_schema_migrations.target_kind",
+        "n|col|public.cms_schema_migrations.target_slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_sessions", "cms_sessions_user_idx"],
+      "writes": [
+        "s|idx|public.cms_sessions_user_idx",
+        "n|idx|public.cms_sessions_user_idx",
+        "e|idx|public.cms_sessions_user_idx",
+        "n|rel|public.cms_sessions_user_idx"
+      ],
+      "reads": ["n|tbl|public.cms_sessions", "n|sch|public", "n|col|public.cms_sessions.user_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_terms", "cms_terms_slug_uq"],
+      "writes": [
+        "s|idx|public.cms_terms_slug_uq",
+        "n|idx|public.cms_terms_slug_uq",
+        "e|idx|public.cms_terms_slug_uq",
+        "n|rel|public.cms_terms_slug_uq"
+      ],
+      "reads": [
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|col|public.cms_terms.taxonomy",
+        "n|col|public.cms_terms.slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_terms", "cms_terms_parent_idx"],
+      "writes": [
+        "s|idx|public.cms_terms_parent_idx",
+        "n|idx|public.cms_terms_parent_idx",
+        "e|idx|public.cms_terms_parent_idx",
+        "n|rel|public.cms_terms_parent_idx"
+      ],
+      "reads": ["n|tbl|public.cms_terms", "n|sch|public", "n|col|public.cms_terms.parent"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "cms_verifications",
+        "cms_verifications_identifier_idx"
+      ],
+      "writes": [
+        "s|idx|public.cms_verifications_identifier_idx",
+        "n|idx|public.cms_verifications_identifier_idx",
+        "e|idx|public.cms_verifications_identifier_idx",
+        "n|rel|public.cms_verifications_identifier_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_verifications",
+        "n|sch|public",
+        "n|col|public.cms_verifications.identifier"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_accounts"],
+      "writes": [
+        "s|fk|public.cms_accounts.cms_accounts_user_id_cms_users_id_fkey",
+        "n|fk|public.cms_accounts.cms_accounts_user_id_cms_users_id_fkey",
+        "e|fk|public.cms_accounts.cms_accounts_user_id_cms_users_id_fkey",
+        "n|con|public.cms_accounts.cms_accounts_user_id_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_accounts",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_accounts.user_id",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_entries"],
+      "writes": [
+        "s|fk|public.cms_entries.cms_entries_collection_cms_collections_slug_fkey",
+        "n|fk|public.cms_entries.cms_entries_collection_cms_collections_slug_fkey",
+        "e|fk|public.cms_entries.cms_entries_collection_cms_collections_slug_fkey",
+        "n|con|public.cms_entries.cms_entries_collection_cms_collections_slug_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|tbl|public.cms_collections",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_collections.slug",
+        "e|uniqueness|public.cms_collections.slug"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_entries"],
+      "writes": [
+        "s|fk|public.cms_entries.cms_entries_author_cms_users_id_fkey",
+        "n|fk|public.cms_entries.cms_entries_author_cms_users_id_fkey",
+        "e|fk|public.cms_entries.cms_entries_author_cms_users_id_fkey",
+        "n|con|public.cms_entries.cms_entries_author_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_entries.author",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_entries"],
+      "writes": [
+        "s|fk|public.cms_entries.cms_entries_parent_cms_entries_id_fkey",
+        "n|fk|public.cms_entries.cms_entries_parent_cms_entries_id_fkey",
+        "e|fk|public.cms_entries.cms_entries_parent_cms_entries_id_fkey",
+        "n|con|public.cms_entries.cms_entries_parent_cms_entries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.parent",
+        "n|col|public.cms_entries.id",
+        "e|uniqueness|public.cms_entries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_entry_terms"],
+      "writes": [
+        "s|fk|public.cms_entry_terms.cms_entry_terms_entry_id_cms_entries_id_fkey",
+        "n|fk|public.cms_entry_terms.cms_entry_terms_entry_id_cms_entries_id_fkey",
+        "e|fk|public.cms_entry_terms.cms_entry_terms_entry_id_cms_entries_id_fkey",
+        "n|con|public.cms_entry_terms.cms_entry_terms_entry_id_cms_entries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entry_terms",
+        "n|sch|public",
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entry_terms.entry_id",
+        "n|col|public.cms_entries.id",
+        "e|uniqueness|public.cms_entries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_entry_terms"],
+      "writes": [
+        "s|fk|public.cms_entry_terms.cms_entry_terms_term_id_cms_terms_id_fkey",
+        "n|fk|public.cms_entry_terms.cms_entry_terms_term_id_cms_terms_id_fkey",
+        "e|fk|public.cms_entry_terms.cms_entry_terms_term_id_cms_terms_id_fkey",
+        "n|con|public.cms_entry_terms.cms_entry_terms_term_id_cms_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entry_terms",
+        "n|sch|public",
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|col|public.cms_entry_terms.term_id",
+        "n|col|public.cms_terms.id",
+        "e|uniqueness|public.cms_terms.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_media"],
+      "writes": [
+        "s|fk|public.cms_media.cms_media_created_by_cms_users_id_fkey",
+        "n|fk|public.cms_media.cms_media_created_by_cms_users_id_fkey",
+        "e|fk|public.cms_media.cms_media_created_by_cms_users_id_fkey",
+        "n|con|public.cms_media.cms_media_created_by_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_media",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_media.created_by",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_revisions"],
+      "writes": [
+        "s|fk|public.cms_revisions.cms_revisions_entry_id_cms_entries_id_fkey",
+        "n|fk|public.cms_revisions.cms_revisions_entry_id_cms_entries_id_fkey",
+        "e|fk|public.cms_revisions.cms_revisions_entry_id_cms_entries_id_fkey",
+        "n|con|public.cms_revisions.cms_revisions_entry_id_cms_entries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_revisions",
+        "n|sch|public",
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_revisions.entry_id",
+        "n|col|public.cms_entries.id",
+        "e|uniqueness|public.cms_entries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_revisions"],
+      "writes": [
+        "s|fk|public.cms_revisions.cms_revisions_author_cms_users_id_fkey",
+        "n|fk|public.cms_revisions.cms_revisions_author_cms_users_id_fkey",
+        "e|fk|public.cms_revisions.cms_revisions_author_cms_users_id_fkey",
+        "n|con|public.cms_revisions.cms_revisions_author_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_revisions",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_revisions.author",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_schema_migrations"],
+      "writes": [
+        "s|fk|public.cms_schema_migrations.cms_schema_migrations_applied_by_cms_users_id_fkey",
+        "n|fk|public.cms_schema_migrations.cms_schema_migrations_applied_by_cms_users_id_fkey",
+        "e|fk|public.cms_schema_migrations.cms_schema_migrations_applied_by_cms_users_id_fkey",
+        "n|con|public.cms_schema_migrations.cms_schema_migrations_applied_by_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_schema_migrations",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_schema_migrations.applied_by",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_sessions"],
+      "writes": [
+        "s|fk|public.cms_sessions.cms_sessions_user_id_cms_users_id_fkey",
+        "n|fk|public.cms_sessions.cms_sessions_user_id_cms_users_id_fkey",
+        "e|fk|public.cms_sessions.cms_sessions_user_id_cms_users_id_fkey",
+        "n|con|public.cms_sessions.cms_sessions_user_id_cms_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_sessions",
+        "n|sch|public",
+        "n|tbl|public.cms_users",
+        "n|sch|public",
+        "n|col|public.cms_sessions.user_id",
+        "n|col|public.cms_users.id",
+        "e|uniqueness|public.cms_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_terms"],
+      "writes": [
+        "s|fk|public.cms_terms.cms_terms_taxonomy_cms_taxonomies_slug_fkey",
+        "n|fk|public.cms_terms.cms_terms_taxonomy_cms_taxonomies_slug_fkey",
+        "e|fk|public.cms_terms.cms_terms_taxonomy_cms_taxonomies_slug_fkey",
+        "n|con|public.cms_terms.cms_terms_taxonomy_cms_taxonomies_slug_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|tbl|public.cms_taxonomies",
+        "n|sch|public",
+        "n|col|public.cms_terms.taxonomy",
+        "n|col|public.cms_taxonomies.slug",
+        "e|uniqueness|public.cms_taxonomies.slug"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_terms"],
+      "writes": [
+        "s|fk|public.cms_terms.cms_terms_parent_cms_terms_id_fkey",
+        "n|fk|public.cms_terms.cms_terms_parent_cms_terms_id_fkey",
+        "e|fk|public.cms_terms.cms_terms_parent_cms_terms_id_fkey",
+        "n|con|public.cms_terms.cms_terms_parent_cms_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|col|public.cms_terms.parent",
+        "n|col|public.cms_terms.id",
+        "e|uniqueness|public.cms_terms.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "cms_accounts",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_collections",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_entries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_entry_terms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_media",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_revisions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_schema_migrations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_sessions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_singletons",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_taxonomies",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_terms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cms_verifications",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "account_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "provider_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "access_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "refresh_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "id_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "access_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "refresh_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "scope",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "password",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "definition",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "source",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "collection",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "author",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "locale",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "parent",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "published_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "entry_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "term_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "storage_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "filename",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "mime",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "size",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "width",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "height",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "alt",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "created_by",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "entry_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "data",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "author",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "target_kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "target_slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "from_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "to_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "plan",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "snapshot",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "applied_by",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "applied_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "ip_address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "user_agent",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_settings",
+      "name": "key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_settings",
+      "name": "value",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_settings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "definition",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "source",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "definition",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "source",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "taxonomy",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "slug",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "parent",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "email_verified",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "image",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "role",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'contributor'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "identifier",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "value",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "cms_accounts_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_slug_uq",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "collection",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "locale",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "slug",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"deleted_at\" is null",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_collection_status_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "collection",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_parent_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "parent",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_author_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "author",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "cms_entry_terms_term_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "term_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "cms_media_created_by_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "created_by",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "cms_revisions_entry_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "entry_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "cms_schema_migrations_target_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "target_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "target_slug",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "cms_sessions_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "cms_terms_slug_uq",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "taxonomy",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "slug",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "cms_terms_parent_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "parent",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "cms_verifications_identifier_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "identifier",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "cms_accounts_user_id_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_collection_cms_collections_slug_fkey",
+      "nameExplicit": false,
+      "columns": ["collection"],
+      "schemaTo": "public",
+      "tableTo": "cms_collections",
+      "columnsTo": ["slug"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_author_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["author"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_parent_cms_entries_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent"],
+      "schemaTo": "public",
+      "tableTo": "cms_entries",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "cms_entry_terms_entry_id_cms_entries_id_fkey",
+      "nameExplicit": false,
+      "columns": ["entry_id"],
+      "schemaTo": "public",
+      "tableTo": "cms_entries",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "cms_entry_terms_term_id_cms_terms_id_fkey",
+      "nameExplicit": false,
+      "columns": ["term_id"],
+      "schemaTo": "public",
+      "tableTo": "cms_terms",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "cms_media_created_by_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["created_by"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "cms_revisions_entry_id_cms_entries_id_fkey",
+      "nameExplicit": false,
+      "columns": ["entry_id"],
+      "schemaTo": "public",
+      "tableTo": "cms_entries",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "cms_revisions_author_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["author"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "cms_schema_migrations_applied_by_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["applied_by"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "cms_sessions_user_id_cms_users_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "cms_users",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "cms_terms_taxonomy_cms_taxonomies_slug_fkey",
+      "nameExplicit": false,
+      "columns": ["taxonomy"],
+      "schemaTo": "public",
+      "tableTo": "cms_taxonomies",
+      "columnsTo": ["slug"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "cms_terms_parent_cms_terms_id_fkey",
+      "nameExplicit": false,
+      "columns": ["parent"],
+      "schemaTo": "public",
+      "tableTo": "cms_terms",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entry_terms",
+      "name": "cms_entry_terms_pkey",
+      "columns": ["entry_id", "term_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_accounts",
+      "name": "cms_accounts_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "cms_collections_pkey",
+      "columns": ["slug"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "cms_media_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "cms_revisions_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "cms_schema_migrations_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "cms_sessions_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_settings",
+      "name": "cms_settings_pkey",
+      "columns": ["key"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "cms_singletons_pkey",
+      "columns": ["slug"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "cms_taxonomies_pkey",
+      "columns": ["slug"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_terms",
+      "name": "cms_terms_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "cms_users_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_verifications",
+      "name": "cms_verifications_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_media",
+      "name": "cms_media_storage_key_key",
+      "nameExplicit": false,
+      "columns": ["storage_key"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "cms_sessions",
+      "name": "cms_sessions_token_key",
+      "nameExplicit": false,
+      "columns": ["token"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "cms_users_email_key",
+      "nameExplicit": false,
+      "columns": ["email"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "cms_collections",
+      "name": "cms_collections_source_check",
+      "value": "\"source\" in ('code', 'runtime')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_entries",
+      "name": "cms_entries_status_check",
+      "value": "\"status\" in ('draft', 'review', 'scheduled', 'published', 'archived')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_revisions",
+      "name": "cms_revisions_status_check",
+      "value": "\"status\" in ('draft', 'review', 'scheduled', 'published', 'archived')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_schema_migrations",
+      "name": "cms_schema_migrations_kind_check",
+      "value": "\"target_kind\" in ('collection', 'singleton')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_singletons",
+      "name": "cms_singletons_source_check",
+      "value": "\"source\" in ('code', 'runtime')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_taxonomies",
+      "name": "cms_taxonomies_source_check",
+      "value": "\"source\" in ('code', 'runtime')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "cms_users",
+      "name": "cms_users_role_check",
+      "value": "\"role\" in ('admin', 'editor', 'author', 'contributor')",
+      "entityType": "checks"
+    }
+  ]
+}

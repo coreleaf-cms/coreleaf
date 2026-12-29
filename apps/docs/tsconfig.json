@@ -1,0 +1,10 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"]
+  },
+  "include": [".astro/types.d.ts", "astro.config.ts", "src", "scripts"]
+}

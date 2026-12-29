@@ -1,0 +1,6 @@
+#!/bin/sh
+# The CMS's command line in a release archive (ADR 0061): run it from the
+# site's folder, or with CMS_SITE_DIR naming it. `cms` with no command lists
+# them.
+here=$(dirname "$(readlink -f "$0")")
+exec node "$here/../dist/cli.js" "$@"

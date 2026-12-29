@@ -1,0 +1,7 @@
+{
+  "name": "@coreleaf/fixture-guestbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A guestbook plugin, uploaded as a zip in the phase 4 exit test."
+}

@@ -1,0 +1,7 @@
+{%- comment -%} The publication date and the author, for posts. {%- endcomment -%}
+{%- if entry.published_at or entry.author -%}
+<p class="entry-meta">
+  {%- if entry.published_at %}{{ "published_on" | t }} <time datetime="{{ entry.published_at }}">{{ entry.published_at | date }}</time>{% endif -%}
+  {%- if entry.author %} {{ "by" | t }} {{ entry.author.name }}{% endif -%}
+</p>
+{%- endif -%}

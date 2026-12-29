@@ -1,0 +1,15 @@
+{%- comment -%}
+  A listing: its kicker, heading, description and count, its filters, its
+  entries as cards (with their topics, given `topics`) and its pages.
+{%- endcomment -%}
+<header class="listing-head rise">
+  <div>
+    {%- if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+    <h1>{{ heading }}</h1>
+    {%- if description %}<p class="listing-description">{{ description }}</p>{% endif %}
+  </div>
+  <p class="count">{% if listing.total == 1 %}{{ "posts_one" | t }}{% else %}{{ "posts_other" | t: count: listing.total }}{% endif %}</p>
+</header>
+{%- render "filters", filters: listing.filters, path: path, reset: listing.reset_url -%}
+{%- render "cards", items: listing.items, topics: topics -%}
+{%- render "pagination", listing: listing -%}

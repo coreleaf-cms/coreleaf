@@ -1,0 +1,173 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "7d9fbdcb-c0dc-4b68-a457-d57e529d7e41",
+  "prevIds": ["e6e1fc7e-2400-47e1-9ea4-1712aa6d53e8"],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_published_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_published_idx",
+        "n|idx|public.cms_entries_published_idx",
+        "e|idx|public.cms_entries_published_idx",
+        "n|rel|public.cms_entries_published_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_entries.status",
+        "n|col|public.cms_entries.published_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_title_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_title_idx",
+        "n|idx|public.cms_entries_title_idx",
+        "e|idx|public.cms_entries_title_idx",
+        "n|rel|public.cms_entries_title_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_entries.status",
+        "n|col|public.cms_entries.search_label"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_entries", "cms_entries_position_idx"],
+      "writes": [
+        "s|idx|public.cms_entries_position_idx",
+        "n|idx|public.cms_entries_position_idx",
+        "e|idx|public.cms_entries_position_idx",
+        "n|rel|public.cms_entries_position_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_entries.collection",
+        "n|col|public.cms_entries.status",
+        "n|col|public.cms_entries.position"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_entries",
+        "name": "cms_entries_published_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "collection",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "published_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_entries",
+        "name": "cms_entries_title_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "collection",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "search_label",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_entries",
+        "name": "cms_entries_position_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "collection",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "position",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

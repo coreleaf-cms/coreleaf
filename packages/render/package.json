@@ -1,0 +1,33 @@
+{
+  "name": "@coreleaf/render",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. SSR rendering, template hierarchy and caching.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "@coreleaf/schema": "workspace:*",
+    "liquidjs": "10.31.0",
+    "preact": "11.2.0",
+    "preact-render-to-string": "6.8.3"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "cms_users" DROP CONSTRAINT "cms_users_role_check", ADD CONSTRAINT "cms_users_role_check" CHECK ("role" in ('admin', 'editor', 'author', 'contributor', 'member'));

@@ -1,0 +1,224 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4ffb8f90-c653-4778-89dc-d8f93b9fb68f",
+  "prevIds": ["52b6d976-9b3d-48ed-81f0-ab133fdbee2d"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_collections", "owner"],
+      "writes": [
+        "s|col|public.cms_collections.owner",
+        "n|col|public.cms_collections.owner",
+        "e|col|public.cms_collections.owner"
+      ],
+      "reads": ["n|tbl|public.cms_collections", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_singletons", "owner"],
+      "writes": [
+        "s|col|public.cms_singletons.owner",
+        "n|col|public.cms_singletons.owner",
+        "e|col|public.cms_singletons.owner"
+      ],
+      "reads": ["n|tbl|public.cms_singletons", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_taxonomies", "owner"],
+      "writes": [
+        "s|col|public.cms_taxonomies.owner",
+        "n|col|public.cms_taxonomies.owner",
+        "e|col|public.cms_taxonomies.owner"
+      ],
+      "reads": ["n|tbl|public.cms_taxonomies", "n|sch|public"]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "cms_collections"],
+      "writes": [
+        "s|ck|public.cms_collections.cms_collections_owner_check",
+        "n|ck|public.cms_collections.cms_collections_owner_check",
+        "e|ck|public.cms_collections.cms_collections_owner_check",
+        "n|con|public.cms_collections.cms_collections_owner_check"
+      ],
+      "reads": [
+        "n|tbl|public.cms_collections",
+        "n|sch|public",
+        "n|col|public.cms_collections.source",
+        "n|col|public.cms_collections.owner"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "cms_singletons"],
+      "writes": [
+        "s|ck|public.cms_singletons.cms_singletons_owner_check",
+        "n|ck|public.cms_singletons.cms_singletons_owner_check",
+        "e|ck|public.cms_singletons.cms_singletons_owner_check",
+        "n|con|public.cms_singletons.cms_singletons_owner_check"
+      ],
+      "reads": [
+        "n|tbl|public.cms_singletons",
+        "n|sch|public",
+        "n|col|public.cms_singletons.source",
+        "n|col|public.cms_singletons.owner"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "cms_taxonomies"],
+      "writes": [
+        "s|ck|public.cms_taxonomies.cms_taxonomies_owner_check",
+        "n|ck|public.cms_taxonomies.cms_taxonomies_owner_check",
+        "e|ck|public.cms_taxonomies.cms_taxonomies_owner_check",
+        "n|con|public.cms_taxonomies.cms_taxonomies_owner_check"
+      ],
+      "reads": [
+        "n|tbl|public.cms_taxonomies",
+        "n|sch|public",
+        "n|col|public.cms_taxonomies.source",
+        "n|col|public.cms_taxonomies.owner"
+      ]
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "cms_collections"],
+      "writes": ["s|ck|public.cms_collections.cms_collections_source_check"],
+      "reads": [
+        "n|tbl|public.cms_collections",
+        "n|sch|public",
+        "n|col|public.cms_collections.source",
+        "e|col|public.cms_collections.source"
+      ],
+      "sqlHash": "e15797d6687e575e"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "cms_singletons"],
+      "writes": ["s|ck|public.cms_singletons.cms_singletons_source_check"],
+      "reads": [
+        "n|tbl|public.cms_singletons",
+        "n|sch|public",
+        "n|col|public.cms_singletons.source",
+        "e|col|public.cms_singletons.source"
+      ],
+      "sqlHash": "e079a3a10afd41aa"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": ["table", "public", "cms_taxonomies"],
+      "writes": ["s|ck|public.cms_taxonomies.cms_taxonomies_source_check"],
+      "reads": [
+        "n|tbl|public.cms_taxonomies",
+        "n|sch|public",
+        "n|col|public.cms_taxonomies.source",
+        "e|col|public.cms_taxonomies.source"
+      ],
+      "sqlHash": "b7f8a9bee0ad7435"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_collections",
+        "name": "owner",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_singletons",
+        "name": "owner",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_taxonomies",
+        "name": "owner",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_collections",
+        "name": "cms_collections_owner_check",
+        "value": "(\"source\" = 'plugin') = (\"owner\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_singletons",
+        "name": "cms_singletons_owner_check",
+        "value": "(\"source\" = 'plugin') = (\"owner\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_taxonomies",
+        "name": "cms_taxonomies_owner_check",
+        "value": "(\"source\" = 'plugin') = (\"owner\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"cms_collections\",\"cms_collections_source_check\"]",
+      "set": {
+        "value": "\"source\" in ('code', 'runtime', 'plugin')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"cms_singletons\",\"cms_singletons_source_check\"]",
+      "set": {
+        "value": "\"source\" in ('code', 'runtime', 'plugin')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"cms_taxonomies\",\"cms_taxonomies_source_check\"]",
+      "set": {
+        "value": "\"source\" in ('code', 'runtime', 'plugin')"
+      }
+    }
+  ]
+}

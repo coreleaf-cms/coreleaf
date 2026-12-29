@@ -1,0 +1,86 @@
+---
+title: "Backups and restore"
+description: "What a backup holds and never holds, making one by hand, scheduled backups to a private bucket, restoring onto another machine with or without the encryption key, and what to keep where."
+sidebar:
+  order: 3
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+A backup is one `.tar.gz` file with everything a SQLite site needs to come back on another machine (ADR 0060). It is made while the site runs, without stopping it, and a standard `tar` opens it: you never need the CMS to look inside your own backup. This guide follows the machine of [Running in production](/sites/production/).
+
+## What a backup holds
+
+- **The database**, copied consistently while the site runs (`VACUUM INTO`, in a thread of its own: the site keeps answering).
+- **The uploaded plugins and themes**, every version in use: a restored site never starts with a plugin it does not have.
+- **The local media**, always. Media in a bucket are not copied unless you ask for them (`--include-bucket-media`, or `includeBucketMedia` in the schedule).
+- **`cms.config.ts` and the exported config**, as references: a restore never puts them in use.
+- **A manifest first and checksums last**, so a backup from a newer CMS is refused at once and a truncated file is found before anything is written.
+
+**It never holds the encryption key.** The secrets entered in the admin (a plugin's API key, a webhook's signing key) are in the database, encrypted; the key that reads them is `CMS_ENCRYPTION_KEY` or the key file in the data folder. Keep a copy of the key somewhere else than the server and its backups: a password manager is a good place.
+
+<Aside type="caution" title="A backup is personal data">
+It holds your users, their password hashes and every form submission. It is written with mode 600; keep it as private as the server itself, and delete the copies you no longer need.
+</Aside>
+
+## Making one by hand
+
+On the server, as the service's user:
+
+<Excerpt file="deploy/steps.sh" region="backup" lang="sh" />
+
+The command says the archive's size, the key's id (never the key), and what it left out. A medium deleted while the backup was made is named, not fatal. A backup refuses to write over a file, and stops before copying when there is not enough free space.
+
+On Postgres, `cms backup` refuses: back the database up with `pg_dump`, and copy the data folder's `plugins/` and `themes/` with it.
+
+## Scheduled backups
+
+For a site whose owner is not going to remember, the server makes the backups itself and uploads them to a bucket:
+
+<Excerpt file="deploy/cms.config.ts" region="backups" lang="ts" />
+
+- **A bucket of their own.** Never the media bucket, even under another prefix: that one is served to the public, and the config refuses it. Create a private bucket, and an API token for that bucket only, with read and write; its two values go in the site's `/srv/cms/.env` as `CMS_BACKUP_ACCESS_KEY_ID` and `CMS_BACKUP_SECRET_ACCESS_KEY`. Run `config check` after.
+- **When:** every `everyHours` (24 by default), a few minutes after a start at the earliest. A failure is tried again after 5 minutes, then 10, 20…, never later than the interval, and System and the dashboard say so until a backup succeeds.
+- **What is kept:** the newest `keep` (7 by default). Older ones are deleted only after the new one is in the bucket whole, and only this site's: each site has an id in its backups' path, and a restored copy makes a new one, so a test restore never deletes production's backups.
+- **One upload of at most 5 GB.** A bigger backup fails with what to do: leave the media bucket out of it, or make it by hand and copy the file yourself.
+
+Settings › Backups shows the last good backup, its size, the next one and the schedule, and has Back up now.
+
+<Aside title="Protect the backups from deletion">
+R2 has no object versioning. To keep a backup from being deleted by mistake, or by someone with the token, add a bucket lock rule to the backups' bucket with a duration shorter than the retention (with `everyHours: 24` and `keep: 7`, a lock of 5 days): the site can still delete what it no longer keeps. For the media bucket, use `includeBucketMedia` or copy that bucket on your own.
+</Aside>
+
+## Restoring
+
+A restore puts a backup onto an **empty site with the server stopped**: no users, no entries written by someone, no media and no uploaded packages. It checks the archive and every checksum before writing anything, extracts in the data folder's file system, and puts the database in place last: a restore that fails midway never leaves a site that looks complete.
+
+1. Install the server as [Running in production](/sites/production/) says, up to `config check`, without starting it, or stop it with `sudo systemctl stop cms`.
+2. Put the backup's encryption key in the site's `/srv/cms/.env` as `CMS_ENCRYPTION_KEY` (or the key file in the data folder).
+3. Copy the backup to the server, and restore it:
+
+<Excerpt file="deploy/steps.sh" region="restore" lang="sh" />
+
+4. Compare `cms.config.restored.ts` with your `cms.config.ts`: the restore lists the environment variables it names, never their values. It is written next to `cms.config.ts`, or in the data folder when it cannot be.
+5. Start the server: if the backup came from an older version, it copies the database and migrates it first.
+
+The restore drops the sessions, so everyone signs in again, drops the queued mail (it says how many), and starts the scheduled backups' state afresh. It refuses a site that is running: the database is held open by the server.
+
+### Without the key
+
+Without the backup's key, the restore stops and says where to put it. If the key is lost, `--without-key` restores everything but the secrets:
+
+- the values encrypted with the old key are left out of the restored database, one by one. They stay in the backup: restoring it again with its key brings them back;
+- if the site has no key configured, a new key file is created (mode 600): keep a copy of it outside the server;
+- System lists each secret to write again. A secret its plugin makes, such as a webhook's signing key, is made again when the site starts: copy the new value into the services that used the old one, then dismiss the notice.
+
+## Trying a restore
+
+A backup that was never restored is a hope. Try one on another machine now and then, with two precautions so the test cannot touch production:
+
+- **No mail credentials** in the test machine's environment: a restored site with a mail server would send its queued and new messages for real. Leave `mail` out of its `cms.config.ts`.
+- **A read-only token for the media bucket**, or a copy of the bucket: with the production token, the test site could delete production's files.
+
+<Aside type="caution" title="Restore only your own backups">
+The checksums find a damaged file, not a forged one, and a backup holds plugins' code, which the restored site runs. Never restore a backup you did not make.
+</Aside>

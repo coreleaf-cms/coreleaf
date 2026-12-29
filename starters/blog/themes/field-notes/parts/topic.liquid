@@ -1,0 +1,9 @@
+{%- comment -%} An entry's first category as a kicker above its title; a link with `link`. {%- endcomment -%}
+{%- assign topic = entry.terms.categories.first -%}
+{%- if topic -%}
+  {%- if link and topic.url -%}
+  <a class="kicker" href="{{ topic.url }}">{{ topic.name }}</a>
+  {%- else -%}
+  <p class="kicker">{{ topic.name }}</p>
+  {%- endif -%}
+{%- endif -%}

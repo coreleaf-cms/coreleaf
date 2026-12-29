@@ -1,0 +1,262 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1393bbba-6100-4e48-ad6e-d4446be11742",
+  "prevIds": ["790683e1-4214-40ef-813f-fb046309c81a"],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": ["index", "public", "cms_routes", "cms_routes_collection_idx"],
+      "writes": [
+        "s|idx|public.cms_routes_collection_idx",
+        "n|idx|public.cms_routes_collection_idx",
+        "e|idx|public.cms_routes_collection_idx",
+        "n|rel|public.cms_routes_collection_idx"
+      ],
+      "reads": ["e|tbl|public.cms_routes", "n|sch|public", "e|col|public.cms_routes.collection"],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_routes", "kind"],
+      "writes": [
+        "s|col|public.cms_routes.kind",
+        "n|col|public.cms_routes.kind",
+        "e|col|public.cms_routes.kind"
+      ],
+      "reads": ["n|tbl|public.cms_routes", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_routes", "term_id"],
+      "writes": [
+        "s|col|public.cms_routes.term_id",
+        "n|col|public.cms_routes.term_id",
+        "e|col|public.cms_routes.term_id"
+      ],
+      "reads": ["n|tbl|public.cms_routes", "n|sch|public"]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "public", "cms_routes", "entry_id"],
+      "writes": ["s|colprop|public.cms_routes.entry_id.notNull"],
+      "reads": ["n|tbl|public.cms_routes", "n|sch|public", "n|col|public.cms_routes.entry_id"],
+      "sqlHash": "18fad8e2e6a8b348"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "public", "cms_routes", "collection"],
+      "writes": ["s|colprop|public.cms_routes.collection.notNull"],
+      "reads": ["n|tbl|public.cms_routes", "n|sch|public", "n|col|public.cms_routes.collection"],
+      "sqlHash": "6f08de334bad8fee"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_routes", "cms_routes_term_uq"],
+      "writes": [
+        "s|idx|public.cms_routes_term_uq",
+        "n|idx|public.cms_routes_term_uq",
+        "e|idx|public.cms_routes_term_uq",
+        "n|rel|public.cms_routes_term_uq"
+      ],
+      "reads": [
+        "n|tbl|public.cms_routes",
+        "n|sch|public",
+        "n|col|public.cms_routes.term_id",
+        "n|col|public.cms_routes.locale"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_routes", "cms_routes_archive_uq"],
+      "writes": [
+        "s|idx|public.cms_routes_archive_uq",
+        "n|idx|public.cms_routes_archive_uq",
+        "e|idx|public.cms_routes_archive_uq",
+        "n|rel|public.cms_routes_archive_uq"
+      ],
+      "reads": [
+        "n|tbl|public.cms_routes",
+        "n|sch|public",
+        "n|col|public.cms_routes.collection",
+        "n|col|public.cms_routes.locale"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_routes"],
+      "writes": [
+        "s|fk|public.cms_routes.cms_routes_term_id_cms_terms_id_fkey",
+        "n|fk|public.cms_routes.cms_routes_term_id_cms_terms_id_fkey",
+        "e|fk|public.cms_routes.cms_routes_term_id_cms_terms_id_fkey",
+        "n|con|public.cms_routes.cms_routes_term_id_cms_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_routes",
+        "n|sch|public",
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|col|public.cms_routes.term_id",
+        "n|col|public.cms_terms.id",
+        "e|uniqueness|public.cms_terms.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": ["table", "public", "cms_routes"],
+      "writes": [
+        "s|ck|public.cms_routes.cms_routes_kind_check",
+        "n|ck|public.cms_routes.cms_routes_kind_check",
+        "e|ck|public.cms_routes.cms_routes_kind_check",
+        "n|con|public.cms_routes.cms_routes_kind_check"
+      ],
+      "reads": [
+        "n|tbl|public.cms_routes",
+        "n|sch|public",
+        "n|col|public.cms_routes.kind",
+        "n|col|public.cms_routes.entry_id",
+        "n|col|public.cms_routes.term_id",
+        "n|col|public.cms_routes.collection"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "term_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "cms_routes_term_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "term_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "locale",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "cms_routes_archive_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "collection",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "locale",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "cms_routes_term_id_cms_terms_id_fkey",
+        "nameExplicit": false,
+        "columns": ["term_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_terms",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_routes",
+        "name": "cms_routes_kind_check",
+        "value": "(\"kind\" = 'entry' and \"entry_id\" is not null and \"term_id\" is null and \"collection\" is null) or (\"kind\" = 'term' and \"term_id\" is not null and \"entry_id\" is null and \"collection\" is null) or (\"kind\" = 'archive' and \"collection\" is not null and \"entry_id\" is null and \"term_id\" is null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"cms_routes_collection_idx\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cms_routes\",\"entry_id\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cms_routes\",\"collection\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

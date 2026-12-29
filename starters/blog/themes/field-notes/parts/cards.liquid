@@ -1,0 +1,19 @@
+{%- comment -%}
+  Entries as cards: three columns, one on a phone. With `topics`, each post's
+  topic above its title. A summary shows only when its editor wrote it.
+{%- endcomment -%}
+{%- if items.size == 0 -%}
+<p class="empty">{{ "empty" | t }}</p>
+{%- else -%}
+<ul class="cards">
+  {%- for entry in items -%}
+  <li class="card rise">
+    {%- if entry.image %}<div class="plate">{{ entry.image | image_tag: sizes: "(min-width: 72rem) 22rem, (min-width: 45rem) 30vw, 100vw", loading: "lazy" }}</div>{% endif -%}
+    {%- if topics %}{% render "topic", entry: entry %}{% endif -%}
+    {%- if entry.collection == "posts" %}{% render "entry-meta", entry: entry %}{% endif -%}
+    <h2>{% if entry.url %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</h2>
+    {%- if entry.summary_source == "field" and entry.summary %}<p>{{ entry.summary }}</p>{% endif -%}
+  </li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}

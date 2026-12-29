@@ -1,0 +1,26 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "dependsOn": [
+        "@coreleaf/plugin-sections#build",
+        "@coreleaf/plugin-pages#build",
+        "@coreleaf/plugin-posts#build",
+        "@coreleaf/plugin-seo#build",
+        "@coreleaf/plugin-map#build",
+        "@coreleaf/plugin-forms#build"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "@coreleaf/plugin-sections#build",
+        "@coreleaf/plugin-pages#build",
+        "@coreleaf/plugin-posts#build",
+        "@coreleaf/plugin-seo#build",
+        "@coreleaf/plugin-map#build",
+        "@coreleaf/plugin-forms#build"
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+---
+title: "Admin pages"
+description: "A plugin's own screens in the admin: where they are declared, the components they take from @coreleaf/admin-ui, and the tokens that follow the admin's light and dark themes."
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+A plugin can add screens to the admin: they show in the sidebar's **Manage** group, each behind a capability, and run with the admin's session. The bundled Forms plugin has two, Forms and Submissions; every sample on this page is read from its code when the docs are built.
+
+## Declaring them
+
+`plugin.json` lists each page: its name in the address (`/admin/plugins/<package>/<name>`), its label in the sidebar, the capability it needs, and its built module. A block's own editor is declared there too.
+
+<Excerpt file="plugins/forms/plugin.json" keys={["admin"]} />
+
+A page's module exports a React component by default; it gets `api`, a client of the plugin's own routes.
+
+## What a page may import
+
+A plugin's admin code imports **React and `@coreleaf/admin-ui` only**: the admin shares one copy of each through its import map, so a page built today keeps working with the admin it runs in. Anything else is bundled into the plugin.
+
+`@coreleaf/admin-ui` gives the admin's own components: buttons, inputs, dialogs, and the patterns of its lists (a table in a card, a badge with an icon and its text, a row's "…" menu, an empty state, a confirmation). Its exports only grow: one that a plugin uses is never removed nor changed. Forms lists its forms with them:
+
+<Excerpt file="plugins/forms/src/admin/forms.tsx" region="table" lang="tsx" />
+
+<Aside>
+A badge never says something by its color alone: it takes an icon and a text. Icons are drawn by the plugin (an inline SVG), since a plugin does not import an icon library of the admin.
+</Aside>
+
+## Styles: the admin's tokens, never fixed colors
+
+A plugin does not use the admin's Tailwind classes, nor ship a stylesheet for its pages. What `@coreleaf/admin-ui` does not draw, it styles through React's `style` property (set through the CSSOM, which the admin's CSP allows) against the admin's CSS variables, the `--cms-*` tokens:
+
+<Excerpt file="plugins/forms/src/admin/ui.tsx" region="styles" lang="tsx" />
+
+The tokens change with the admin's theme (light, dark, or the system's), so a page styled with them follows the theme without being rebuilt. The main ones:
+
+| Token | For |
+| --- | --- |
+| `--cms-color-background`, `--cms-color-surface`, `--cms-color-surface-raised`, `--cms-color-muted` | The page, cards and controls, dialogs and menus, quiet areas |
+| `--cms-color-text`, `--cms-color-text-secondary`, `--cms-color-text-disabled` | Text, secondary text (AA on every surface), disabled text |
+| `--cms-color-border`, `--cms-color-border-strong` | Borders and dividers |
+| `--cms-color-link`, `--cms-color-accent` | Links, and the primary action |
+| `--cms-color-danger-text`, `--cms-color-success-text`, `--cms-color-warning-text`, `--cms-color-info-text` and their `-subtle` backgrounds | States, as text and as a badge's background |
+| `--cms-radius-control`, `--cms-radius-card` | Controls, and cards and dialogs |
+| `--cms-font-mono` | Code and identifiers |
+
+A name the redesign replaced stays as an alias of its new token (`--cms-color-foreground` of `--cms-color-text`, `--cms-color-muted-foreground` of `--cms-color-text-secondary`, `--cms-radius-md` and `--cms-radius-lg`…), so a page built against an older admin keeps its look and follows both themes. The admin's lint warns when a bundled plugin's admin code writes a fixed color.

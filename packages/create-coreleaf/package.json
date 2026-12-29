@@ -1,0 +1,30 @@
+{
+  "name": "create-coreleaf",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Creates a CoreLeaf site's folder: pnpm create coreleaf my-site, or npm create coreleaf my-site.",
+  "license": "Apache-2.0 AND MIT-0",
+  "type": "module",
+  "engines": {
+    "node": "^24.3.0 || ^26.0.0"
+  },
+  "bin": {
+    "create-coreleaf": "bin/create-coreleaf.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "lockfiles",
+    "starters",
+    "agents-reference.md",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*"
+  }
+}

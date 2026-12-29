@@ -1,0 +1,5 @@
+# What the development server writes: never committed.
+data/
+config/
+.env
+*.restored*.ts

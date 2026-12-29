@@ -1,0 +1,14 @@
+<header class="site-header">
+  <a class="site-name" href="{{ site.url }}/">{{ site.name }}</a>
+  {%- if menus.header.size > 0 %}
+  <nav aria-label="{{ "main_menu" | t }}">
+    <ul>
+      {%- for item in menus.header %}
+      <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+</header>
+<main id="content">{{ content }}</main>
+<footer class="site-footer">{{ site.name }}</footer>

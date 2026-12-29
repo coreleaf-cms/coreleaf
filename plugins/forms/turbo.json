@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "plugin.json"]
+    },
+    "test": {
+      // The manifest's test reads the admin build's files.
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "plugin.json"]
+    }
+  }
+}

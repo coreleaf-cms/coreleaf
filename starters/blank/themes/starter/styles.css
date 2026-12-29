@@ -1,0 +1,32 @@
+/* Every color and length comes from the theme's tokens (--color-*, --space-*). */
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: var(--space-gap);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+.site-header nav ul {
+  display: flex;
+  gap: var(--space-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.meta,
+.tagline,
+.site-footer {
+  color: var(--color-muted);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

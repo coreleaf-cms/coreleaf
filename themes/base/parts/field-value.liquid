@@ -1,0 +1,34 @@
+{%- comment -%}
+  One field's value, as a list of fields shows it: numbers and dates in the
+  site's locale, booleans as yes or no, files, links to related entries and
+  terms. A relation or term inside a group is not expanded: its count shows.
+{%- endcomment -%}
+{%- case row.type -%}
+{%- when "text" -%}{{ row.value }}
+{%- when "number" -%}{{ row.value | number: row.decimals }}
+{%- when "boolean" -%}{% if row.value %}{{ "yes" | t }}{% else %}{{ "no" | t }}{% endif %}
+{%- when "date" -%}{% if row.mode == "datetime" %}{{ row.value | date: "long", "short" }}{% else %}{{ row.value | date }}{% endif %}
+{%- when "select" -%}{% if row.multiple %}{{ row.value | map: "label" | join: ", " }}{% else %}{{ row.value.label }}{% endif %}
+{%- when "richText" -%}{{ row.value }}
+{%- when "url" -%}<a href="{{ row.value }}">{{ row.value }}</a>
+{%- when "email" -%}<a href="mailto:{{ row.value }}">{{ row.value }}</a>
+{%- when "location" -%}
+  <span>{% if row.value.address %}{{ row.value.address }}{% else %}{{ row.value.lat | round: 5 }}, {{ row.value.lng | round: 5 }}{% endif %}{% if row.value.map_url %} <a href="{{ row.value.map_url }}">{{ "view_on_map" | t }}</a>{% endif %}</span>
+{%- when "media" -%}
+  {%- if row.multiple and row.value.size > 1 -%}
+  <ul>{% for file in row.value %}<li>{% render "file", file: file %}</li>{% endfor %}</ul>
+  {%- elsif row.multiple -%}
+  {%- render "file", file: row.value[0] -%}
+  {%- else -%}
+  {%- render "file", file: row.value -%}
+  {%- endif -%}
+{%- when "relation", "term" -%}
+  {%- if row.count != nil -%}
+    {%- if row.count == 1 %}{{ "items_one" | t }}{% else %}{{ "items_other" | t: count: row.count }}{% endif -%}
+  {%- elsif row.multiple -%}
+  <ul>{% for item in row.value %}<li>{% if item.url %}<a href="{{ item.url }}">{% if row.type == "term" %}{{ item.name }}{% else %}{{ item.title }}{% endif %}</a>{% elsif row.type == "term" %}{{ item.name }}{% else %}{{ item.title }}{% endif %}</li>{% endfor %}</ul>
+  {%- else -%}
+    {%- assign item = row.value -%}
+    {%- if item.url %}<a href="{{ item.url }}">{% if row.type == "term" %}{{ item.name }}{% else %}{{ item.title }}{% endif %}</a>{% elsif row.type == "term" %}{{ item.name }}{% else %}{{ item.title }}{% endif -%}
+  {%- endif -%}
+{%- endcase -%}

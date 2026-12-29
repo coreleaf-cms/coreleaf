@@ -1,0 +1,1 @@
+ALTER TABLE "cms_schema_migrations" ALTER COLUMN "to_hash" DROP NOT NULL;

@@ -1,0 +1,42 @@
+{
+  "name": "@coreleaf/schema",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Zod contracts for the CMS: content document, collection, and plugin and theme manifests.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./manifests": {
+      "development": "./src/manifest.ts",
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./fixtures": {
+      "development": "./src/__fixtures__/index.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/semver": "7.8.0"
+  },
+  "dependencies": {
+    "prosemirror-model": "1.25.13",
+    "semver": "7.8.6",
+    "zod": "4.6.7"
+  }
+}

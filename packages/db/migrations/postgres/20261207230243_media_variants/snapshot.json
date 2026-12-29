@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "790683e1-4214-40ef-813f-fb046309c81a",
+  "prevIds": ["753a155b-87a9-403c-8905-10c5e6710eac"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_media", "variants"],
+      "writes": [
+        "s|col|public.cms_media.variants",
+        "n|col|public.cms_media.variants",
+        "e|col|public.cms_media.variants"
+      ],
+      "reads": ["n|tbl|public.cms_media", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_media",
+        "name": "variants",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

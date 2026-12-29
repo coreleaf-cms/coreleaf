@@ -1,0 +1,16 @@
+name: Feedback
+description: An idea, a question, or what was hard while trying CoreLeaf.
+labels: [feedback]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Your feedback
+      description: What you tried to build, what helped and what got in the way.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Where
+      description: The starter, the guide or the part of the admin it is about, if any.

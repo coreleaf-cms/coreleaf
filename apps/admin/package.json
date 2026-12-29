@@ -1,0 +1,50 @@
+{
+  "name": "@coreleaf/admin",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Admin single-page app: React, Vite and TanStack, served by the server under /admin (ADR 0018).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/bundle-budget.ts && node scripts/shared-modules-check.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --dir src",
+    "test:e2e": "playwright test",
+    "spike:forms": "node spike/measure.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@coreleaf/admin-ui": "workspace:*",
+    "@coreleaf/editor": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/sdk": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/react-form": "1.33.6",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/suggestion": "3.35.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "get-nonce": "1.0.1",
+    "lucide-react": "1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1",
+    "zod": "4.6.7"
+  }
+}

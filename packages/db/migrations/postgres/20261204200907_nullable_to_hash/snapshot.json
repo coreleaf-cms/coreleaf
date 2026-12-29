@@ -1,0 +1,29 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4a6316ca-b866-485e-a3c5-c23881848789",
+  "prevIds": ["113b5a82-866e-4d90-aa2d-8c31c996969c"],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "public", "cms_schema_migrations", "to_hash"],
+      "writes": ["s|colprop|public.cms_schema_migrations.to_hash.notNull"],
+      "reads": [
+        "n|tbl|public.cms_schema_migrations",
+        "n|sch|public",
+        "n|col|public.cms_schema_migrations.to_hash"
+      ],
+      "sqlHash": "75218eca496bebe7"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cms_schema_migrations\",\"to_hash\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

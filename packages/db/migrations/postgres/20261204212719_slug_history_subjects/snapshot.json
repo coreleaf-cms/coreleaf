@@ -1,0 +1,242 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9c23d72d-312d-49fc-8445-89942fc49893",
+  "prevIds": ["fe554b1a-3300-443f-8fd4-a0fc15a5c32a"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_slug_history"],
+      "writes": [
+        "s|tbl|public.cms_slug_history",
+        "n|tbl|public.cms_slug_history",
+        "e|tbl|public.cms_slug_history",
+        "n|rel|public.cms_slug_history",
+        "n|type|public.cms_slug_history",
+        "n|rel|public.cms_slug_history_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_slug_history", "cms_slug_history_subject_idx"],
+      "writes": [
+        "s|idx|public.cms_slug_history_subject_idx",
+        "n|idx|public.cms_slug_history_subject_idx",
+        "e|idx|public.cms_slug_history_subject_idx",
+        "n|rel|public.cms_slug_history_subject_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_slug_history",
+        "n|sch|public",
+        "n|col|public.cms_slug_history.subject_type",
+        "n|col|public.cms_slug_history.subject_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_slug_history", "cms_slug_history_slug_idx"],
+      "writes": [
+        "s|idx|public.cms_slug_history_slug_idx",
+        "n|idx|public.cms_slug_history_slug_idx",
+        "e|idx|public.cms_slug_history_slug_idx",
+        "n|rel|public.cms_slug_history_slug_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_slug_history",
+        "n|sch|public",
+        "n|col|public.cms_slug_history.subject_type",
+        "n|col|public.cms_slug_history.slug"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_slug_history",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "subject_type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "subject_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "changed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "cms_slug_history_subject_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "subject_type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "subject_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "cms_slug_history_slug_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "subject_type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "slug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "cms_slug_history_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_slug_history",
+        "name": "cms_slug_history_subject_type_check",
+        "value": "\"subject_type\" in ('entry', 'term')",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

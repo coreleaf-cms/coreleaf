@@ -1,0 +1,61 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "97ebd6d0-aa37-4b3b-a0b1-f93cc1a941db",
+  "prevIds": ["73deb017-bf85-4504-939a-b1ae27e6ff18"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_plugins", "namespace"],
+      "writes": [
+        "s|col|public.cms_plugins.namespace",
+        "n|col|public.cms_plugins.namespace",
+        "e|col|public.cms_plugins.namespace"
+      ],
+      "reads": ["n|tbl|public.cms_plugins", "n|sch|public"]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": ["table", "public", "cms_plugins"],
+      "writes": [
+        "s|uq|public.cms_plugins.cms_plugins_namespace_key",
+        "n|uq|public.cms_plugins.cms_plugins_namespace_key",
+        "e|uq|public.cms_plugins.cms_plugins_namespace_key",
+        "n|con|public.cms_plugins.cms_plugins_namespace_key",
+        "n|rel|public.cms_plugins_namespace_key"
+      ],
+      "reads": ["n|tbl|public.cms_plugins", "n|sch|public", "n|col|public.cms_plugins.namespace"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_plugins",
+        "name": "namespace",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_plugins",
+        "name": "cms_plugins_namespace_key",
+        "nameExplicit": false,
+        "columns": ["namespace"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

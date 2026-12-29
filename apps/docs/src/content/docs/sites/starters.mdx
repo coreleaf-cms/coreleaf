@@ -1,0 +1,56 @@
+---
+title: "Starters and sample content"
+description: "The blank and blog starters, what a site gets from each, and how a content pack fills a new site once."
+sidebar:
+  order: 1
+---
+
+import Excerpt from "../../../components/Excerpt.astro";
+
+A starter is the folder a new site begins from: its `cms.config.ts`, its own theme and, for some, sample content. `create-coreleaf` asks which one, or takes it with `--starter`:
+
+```sh
+pnpm create coreleaf my-site --starter blog
+```
+
+With `--yes`, it asks nothing and takes `blank`.
+
+## The two starters
+
+- **`blank`**: a small theme of its own and no content. Its front page says which file to edit, `themes/starter/templates/home.liquid`, and that the first content is made in the admin. It is the theme of [Your first theme](/themes/first-theme/), file for file.
+- **`blog`**: the theme Field Notes, and sample content in English and Spanish: five short posts that teach the admin (editing a post, the theme's colors, menus, images), an About page, two topics, a menu, a logo and six pictures. The pictures are paintings in the public domain, from the open access collection of The Metropolitan Museum of Art; `CREDITS.md` names each one.
+
+Either way, the theme is in `themes/` and `cms.config.ts` names it in `defaultTheme`, so the site starts with it and **Appearance** can still switch to another ([ADR 0064](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0064-a-sites-default-theme.md)):
+
+<Excerpt file="starters/blog/cms.config.ts" />
+
+The theme is yours from then on: change it as you like. CoreLeaf never updates it; the base theme, which **Appearance** also offers, is the one that is updated with CoreLeaf.
+
+## Loading the sample content
+
+A starter with sample content puts it in `content/`, one `content.<locale>.json` per language with the media it names. The installer then shows **Add sample content**:
+
+- it loads once, after the installer, into the still empty site, in the site's language, or in English when the starter has no file for it;
+- the box starts checked only when `cms dev` started the server, so a site deployed with an empty database does not publish it by mistake;
+- the first administrator becomes its author, and the dashboard says when it is ready;
+- if it fails, nothing of it stays: the load is undone, the installer finishes anyway, and **System** says why, with **Retry** while the site is still empty, and **Discard** to drop the notice.
+
+Remove what you no longer need from the admin like any other content. Deleting `content/` changes nothing once the content is loaded.
+
+## Writing a content pack
+
+A pack is a JSON file in the format of the [content pack reference](/reference/content-pack/) (its JSON Schema is in `node_modules/coreleaf/schemas/content-pack.schema.json`, which the `$schema` key points to). It names everything by what a person would type, never by an id:
+
+- a media file by its path from `content/`, as `{ "file": "media/harbor.jpg" }`, with its alternative text;
+- an entry by its collection and slug, a term by its taxonomy and slug;
+- a link to an entry as `entry:<collection>/<slug>`, which becomes the entry's address when it loads.
+
+A small pack, with a page, a post that links to it, a category and a menu:
+
+<Excerpt file="fixtures/content-pack/content.en.json" />
+
+The fields of an entry are the ones its collection defines in `cms.config.ts`, or in a bundled plugin, as `posts` and `pages` are; a rich text field holds the editor's document. A menu fills one of the theme's locations, and its items point at an entry, a term, a collection's archive or an address; an item may have `children`, one level deep. The settings a pack may set are the front page and reading, the tagline, the logo and icon, and the active theme's settings:
+
+<Excerpt file="starters/blog/content/default/content.en.json" keys={["menus", "settings"]} />
+
+Before it writes anything, the whole pack is checked against the site: an unknown collection or field, a missing file, a link to an entry that is not there, a menu location the theme lacks. Each problem names its place in the file, and **System** shows them. Version 1 leaves out blocks that read data when they render, such as a form or a map.

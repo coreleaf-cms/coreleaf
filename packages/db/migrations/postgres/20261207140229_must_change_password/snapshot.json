@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "753a155b-87a9-403c-8905-10c5e6710eac",
+  "prevIds": ["a5d6189e-efd9-4b9c-bdb9-cf15f9a45f68"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "cms_users", "must_change_password"],
+      "writes": [
+        "s|col|public.cms_users.must_change_password",
+        "n|col|public.cms_users.must_change_password",
+        "e|col|public.cms_users.must_change_password"
+      ],
+      "reads": ["n|tbl|public.cms_users", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_users",
+        "name": "must_change_password",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

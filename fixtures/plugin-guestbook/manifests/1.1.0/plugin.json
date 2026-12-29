@@ -1,0 +1,134 @@
+{
+  "name": "@coreleaf/fixture-guestbook",
+  "version": "1.1.0",
+  "engines": {
+    "cms": ">=0.3.0"
+  },
+  "entry": "./dist/index.js",
+  "label": {
+    "label": "Guestbook",
+    "translations": {
+      "es": "Libro de visitas"
+    }
+  },
+  "description": {
+    "label": "A guestbook: a block with the latest signatures and a form to sign.",
+    "translations": {
+      "es": "Un libro de visitas: las últimas firmas y un formulario para firmar."
+    }
+  },
+  "icon": "book-open",
+  "namespace": "guestbook",
+  "permissions": {
+    "tables": true,
+    "settings": true,
+    "forms:public": true,
+    "jobs": true
+  },
+  "tables": {
+    "signatures": {
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "notNull": true
+        },
+        "name": {
+          "type": "text",
+          "notNull": true
+        },
+        "message": {
+          "type": "text",
+          "notNull": true
+        },
+        "at": {
+          "type": "timestamp",
+          "notNull": true
+        },
+        "from_place": {
+          "type": "text"
+        }
+      },
+      "primaryKey": ["id"]
+    }
+  },
+  "settings": [
+    {
+      "name": "greeting",
+      "label": "Greeting",
+      "description": "A line above the signatures.",
+      "type": "text",
+      "default": "Leave a few words.",
+      "maxLength": 200
+    },
+    {
+      "name": "shown",
+      "label": "Signatures shown",
+      "description": "How many of the latest signatures the block shows.",
+      "type": "number",
+      "integer": true,
+      "min": 1,
+      "max": 50,
+      "default": 10
+    }
+  ],
+  "settingLabels": {
+    "greeting": {
+      "es": "Saludo"
+    },
+    "shown": {
+      "es": "Firmas que se muestran"
+    }
+  },
+  "settingDescriptions": {
+    "greeting": {
+      "es": "Una línea sobre las firmas."
+    },
+    "shown": {
+      "es": "Cuántas de las últimas firmas muestra el bloque."
+    }
+  },
+  "blocks": {
+    "book": {
+      "label": {
+        "label": "Guestbook",
+        "translations": {
+          "es": "Libro de visitas"
+        }
+      },
+      "description": {
+        "label": "The latest signatures, and a form to sign.",
+        "translations": {
+          "es": "Las últimas firmas y un formulario para firmar."
+        }
+      },
+      "attrs": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text",
+          "required": true,
+          "maxLength": 120
+        }
+      ],
+      "attrLabels": {
+        "heading": {
+          "es": "Título"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css",
+      "uses": {
+        "blocks": ["book"]
+      }
+    },
+    {
+      "path": "./dist/client/counter.js",
+      "uses": {
+        "islands": ["guestbook-counter"]
+      }
+    }
+  ]
+}

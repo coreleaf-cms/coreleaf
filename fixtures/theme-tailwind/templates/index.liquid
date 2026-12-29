@@ -1,0 +1,12 @@
+{%- if page -%}
+  <article>
+    <h1 class="text-3xl font-bold">{{ page.title }}</h1>
+    <div class="prose">{{ page.body }}</div>
+  </article>
+{%- else -%}
+  <ul class="space-y-2">
+    {%- for entry in listing.items -%}
+      <li><a class="text-site-accent hover:underline" href="{{ entry.url }}">{{ entry.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

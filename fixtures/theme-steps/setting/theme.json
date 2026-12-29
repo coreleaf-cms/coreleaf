@@ -1,0 +1,20 @@
+{
+  "settings": [
+    {
+      "name": "footer_note",
+      "label": "Footer note",
+      "type": "text",
+      "description": "Shown in the footer instead of the site's name."
+    }
+  ],
+  "settingLabels": {
+    "footer_note": {
+      "es": "Nota del pie"
+    }
+  },
+  "settingDescriptions": {
+    "footer_note": {
+      "es": "Se muestra en el pie en lugar del nombre del sitio."
+    }
+  }
+}

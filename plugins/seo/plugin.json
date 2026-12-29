@@ -1,0 +1,16 @@
+{
+  "name": "@coreleaf/plugin-seo",
+  "version": "0.6.0",
+  "engines": { "cms": ">=0.3.0" },
+  "entry": "./dist/index.js",
+  "label": { "label": "SEO", "translations": { "es": "SEO" } },
+  "description": {
+    "label": "What search engines and link previews show of each page.",
+    "translations": {
+      "es": "Lo que muestran de cada página los buscadores y las vistas previas."
+    }
+  },
+  "icon": "search",
+  "permissions": { "render:head": true },
+  "head": { "meta": ["description", "og:*"] }
+}

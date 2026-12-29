@@ -1,0 +1,35 @@
+/* The source of the theme's stylesheet: compiled to assets/styles.css,
+   which theme.json lists and the zip carries. This file is not packed. */
+
+/* #region import */
+@import "tailwindcss";
+
+/* The files Tailwind reads for class names: the theme's Liquid. */
+@source "../layout.liquid";
+@source "../templates";
+/* #endregion import */
+
+/* #region tokens */
+/* The theme's tokens, which an administrator changes in Appearance › Tokens,
+   are CSS variables the core serves. `inline` makes each utility read the
+   variable itself, so a change shows without compiling again. The `site-`
+   names keep them apart from the tokens' own: `--color-accent: var(--color-accent)`
+   would point to itself. */
+@theme inline {
+  --color-site-background: var(--color-background);
+  --color-site-text: var(--color-text);
+  --color-site-accent: var(--color-accent);
+  --spacing-site-gap: var(--space-gap);
+}
+/* #endregion tokens */
+
+/* #region prose */
+/* An entry's body is HTML the core renders, without classes: style it here. */
+.prose h2 {
+  @apply mt-site-gap text-2xl font-semibold;
+}
+
+.prose a {
+  @apply text-site-accent underline;
+}
+/* #endregion prose */

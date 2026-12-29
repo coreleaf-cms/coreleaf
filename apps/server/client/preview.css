@@ -1,0 +1,43 @@
+/* The preview bar (ADR 0027): the core's, above the theme's page and outside its styles. */
+.cms-preview-bar {
+  all: initial;
+  position: sticky;
+  top: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.5rem 1rem;
+  background: #1f2328;
+  color: #ffffff;
+  font:
+    600 0.875rem / 1.4 system-ui,
+    sans-serif;
+}
+.cms-preview-bar button {
+  all: initial;
+  cursor: pointer;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #ffffff;
+  border-radius: 0.25rem;
+  color: #ffffff;
+  font: inherit;
+}
+.cms-preview-bar button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+.cms-preview-unknown,
+.cms-preview-island {
+  padding: 0.75rem 1rem;
+  border: 2px dashed #b35900;
+  background: #fff4e5;
+  color: #5c2e00;
+  font:
+    0.875rem / 1.4 system-ui,
+    sans-serif;
+}

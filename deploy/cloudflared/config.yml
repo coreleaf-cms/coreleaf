@@ -1,0 +1,12 @@
+# Cloudflare Tunnel to the CMS on this machine, installed as
+# /etc/cloudflared/config.yml. Replace TUNNEL-ID with the id that
+# `cloudflared tunnel create cms` printed, and example.com with the site.
+tunnel: TUNNEL-ID
+credentials-file: /root/.cloudflared/TUNNEL-ID.json
+
+ingress:
+  # #region ingress
+  - hostname: example.com
+    service: http://127.0.0.1:3000
+  # #endregion ingress
+  - service: http_status:404

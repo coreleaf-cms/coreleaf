@@ -1,0 +1,14 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // Web Crypto and TextEncoder, globals of Node and browsers alike: no Node types.
+    "lib": ["es2024", "dom", "dom.iterable"],
+    // The admin pages (src/admin) are React, built by Vite; the server code has no JSX.
+    "jsx": "react-jsx"
+  },
+  "include": ["src"],
+  // Reads plugin.json with Node; the plugin's own code has no Node types.
+  "exclude": ["src/manifest.test.ts"]
+}

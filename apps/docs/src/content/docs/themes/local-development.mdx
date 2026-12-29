@@ -1,0 +1,41 @@
+---
+title: "Developing a theme locally"
+description: "List a theme folder in cms.config.ts and see each change to a template, a stylesheet or a translation at the next request."
+sidebar:
+  order: 2
+---
+
+## A theme in a folder
+
+List the theme's folder in the site's `cms.config.ts`, relative to that file, and make it the site's default theme:
+
+```ts
+export default {
+  themes: ["../my-theme"],
+  defaultTheme: "my-theme",
+};
+```
+
+`defaultTheme` is the theme the site uses until someone chooses another in Appearance, where the base theme stays available. It is never stored: if the theme chosen in Appearance leaves the site, the site goes back to it. To fix the theme so the admin cannot change it, set `settings: { "theme.active": "my-theme" }` instead; `cms config check` notes that `defaultTheme` has no effect then.
+
+A theme in a folder loads exactly as an uploaded one: the same check, the same templates, the same assets. It needs only `theme.json`, with its `name` and `version`, and its files; a `package.json` is optional. When there is one, it gives the name and the version, and its `files` list says what the theme ships.
+
+A theme can also be named by its package (`themes: ["@acme/theme-dusk"]`) when it is installed in the site's `node_modules`; then its `package.json` is required.
+
+## Changes at the next request
+
+With `pnpm dev` (the server in development), the CMS watches the folders of the themes listed in `cms.config.ts`. A change to a `.liquid` file, a stylesheet, a translation in `locales/` or `theme.json` is seen at the next request, without a restart:
+
+- the theme is checked and compiled again;
+- if it compiles, the page cache is emptied and the next request uses it;
+- if it does not, the last version that compiled stays in use, and the server's log says which file and which line failed.
+
+In production, nothing is watched: a theme changes with a new version, uploaded or deployed, and its compiled templates are kept by the hash of its files.
+
+## Checking as an upload
+
+Before packing, check the folder as the admin would check the zip:
+
+```sh
+pnpm exec cms check --upload ../my-theme
+```

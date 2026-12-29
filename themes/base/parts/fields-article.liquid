@@ -1,0 +1,5 @@
+{%- comment -%} An entry of a collection without a template of its own: its fields in a list. {%- endcomment -%}
+<article class="entry">
+  <header class="entry-header"><h1>{{ entry.title }}</h1></header>
+  {%- render "field-list", rows: entry.field_list -%}
+</article>

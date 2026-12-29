@@ -1,0 +1,12 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // The island's file runs in the browser.
+    "lib": ["es2024", "dom"]
+  },
+  "include": ["src"],
+  // Reads plugin.json with Node; the plugin's own code has no Node types.
+  "exclude": ["src/manifest.test.ts"]
+}

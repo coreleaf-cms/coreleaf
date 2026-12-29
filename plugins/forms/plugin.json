@@ -1,0 +1,259 @@
+{
+  "name": "@coreleaf/plugin-forms",
+  "version": "0.6.0",
+  "engines": {
+    "cms": ">=0.4.0"
+  },
+  "entry": "./dist/index.js",
+  "label": {
+    "label": "Forms",
+    "translations": {
+      "es": "Formularios"
+    }
+  },
+  "description": {
+    "label": "Forms you define, their submissions, a CSV export and a signed webhook.",
+    "translations": {
+      "es": "Formularios que defines, sus envíos, una exportación CSV y un webhook firmado."
+    }
+  },
+  "icon": "list",
+  "namespace": "forms",
+  "permissions": {
+    "tables": true,
+    "settings": true,
+    "jobs": true,
+    "mail:send": true,
+    "forms:public": true,
+    "api:routes": true,
+    "http:fetch": {
+      "hosts": {
+        "setting": "webhookUrl"
+      }
+    },
+    "admin:ui": true
+  },
+  "capabilities": [
+    {
+      "name": "forms:manage",
+      "label": {
+        "label": "Manage forms",
+        "translations": {
+          "es": "Gestionar formularios"
+        }
+      }
+    },
+    {
+      "name": "forms:submissions",
+      "label": {
+        "label": "Read and delete form submissions",
+        "translations": {
+          "es": "Leer y borrar los envíos de formularios"
+        }
+      }
+    }
+  ],
+  "tables": {
+    "forms": {
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "notNull": true
+        },
+        "title": {
+          "type": "text",
+          "notNull": true
+        },
+        "definition": {
+          "type": "json",
+          "notNull": true
+        },
+        "retired": {
+          "type": "json",
+          "notNull": true
+        },
+        "version": {
+          "type": "integer",
+          "notNull": true
+        },
+        "created_at": {
+          "type": "timestamp",
+          "notNull": true
+        },
+        "updated_at": {
+          "type": "timestamp",
+          "notNull": true
+        }
+      },
+      "primaryKey": ["id"]
+    },
+    "submissions": {
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "notNull": true
+        },
+        "form": {
+          "type": "uuid",
+          "notNull": true
+        },
+        "at": {
+          "type": "timestamp",
+          "notNull": true
+        },
+        "data": {
+          "type": "json",
+          "notNull": true
+        },
+        "fields": {
+          "type": "json",
+          "notNull": true
+        },
+        "consent": {
+          "type": "json"
+        }
+      },
+      "primaryKey": ["id"],
+      "indexes": [
+        {
+          "columns": ["form", "id"]
+        },
+        {
+          "columns": ["at"]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "columns": ["form"],
+          "references": {
+            "table": "forms",
+            "columns": ["id"]
+          },
+          "onDelete": "cascade"
+        }
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "webhookUrl",
+      "label": "Webhook address",
+      "description": "An https: address that receives each submission as JSON, signed with the webhook secret. Empty, nothing is sent. Submissions are personal data: send them only where you may.",
+      "type": "url"
+    },
+    {
+      "name": "retentionDays",
+      "label": "Keep submissions for (days)",
+      "description": "Submissions older than this are deleted once a day. Empty, they are kept until you delete them.",
+      "type": "number",
+      "integer": true,
+      "min": 1,
+      "max": 3650
+    }
+  ],
+  "secrets": [
+    {
+      "name": "webhookSecret",
+      "label": "Webhook secret",
+      "description": "Signs each webhook request. Made when the plugin is activated; see it, copy it or make a new one on the Forms page.",
+      "env": "FORMS_WEBHOOK_SECRET",
+      "generated": true
+    }
+  ],
+  "settingLabels": {
+    "webhookUrl": {
+      "es": "Dirección del webhook"
+    },
+    "retentionDays": {
+      "es": "Conservar los envíos (días)"
+    },
+    "webhookSecret": {
+      "es": "Secreto del webhook"
+    }
+  },
+  "settingDescriptions": {
+    "webhookUrl": {
+      "es": "Una dirección https: que recibe cada envío como JSON, firmado con el secreto del webhook. Vacía, no se envía nada. Los envíos son datos personales: envíalos solo adonde puedas."
+    },
+    "retentionDays": {
+      "es": "Los envíos más antiguos se borran una vez al día. Vacío, se conservan hasta que los borres."
+    },
+    "webhookSecret": {
+      "es": "Firma cada petición del webhook. Se crea al activar el plugin; puedes verlo, copiarlo o crear uno nuevo en la página Formularios."
+    }
+  },
+  "blocks": {
+    "form": {
+      "label": {
+        "label": "Form",
+        "translations": {
+          "es": "Formulario"
+        }
+      },
+      "description": {
+        "label": "One of the site's forms.",
+        "translations": {
+          "es": "Uno de los formularios del sitio."
+        }
+      },
+      "attrs": [
+        {
+          "name": "form",
+          "label": "Form",
+          "type": "text",
+          "required": true,
+          "maxLength": 36
+        }
+      ],
+      "attrLabels": {
+        "form": {
+          "es": "Formulario"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css",
+      "uses": {
+        "blocks": ["form"]
+      }
+    },
+    {
+      "path": "./dist/client/form.js",
+      "uses": {
+        "islands": ["forms-form"]
+      }
+    }
+  ],
+  "admin": {
+    "pages": [
+      {
+        "name": "forms",
+        "label": {
+          "label": "Forms",
+          "translations": {
+            "es": "Formularios"
+          }
+        },
+        "capability": "forms:manage",
+        "module": "./dist/admin/forms.js"
+      },
+      {
+        "name": "submissions",
+        "label": {
+          "label": "Submissions",
+          "translations": {
+            "es": "Envíos"
+          }
+        },
+        "capability": "forms:submissions",
+        "module": "./dist/admin/submissions.js"
+      }
+    ],
+    "blockEditors": {
+      "form": "./dist/admin/block.js"
+    },
+    "files": ["./dist/admin/shared.js"]
+  }
+}

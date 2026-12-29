@@ -1,0 +1,43 @@
+{%- comment -%}
+  Around every template: the skip link; the header with the logo beside the
+  site's name (never instead of it), the tagline and the menu, which on small
+  screens is a native <details> the menu-toggle island only improves; <main>;
+  and the footer, with the site's name, its tagline and the theme's note.
+{%- endcomment -%}
+<a class="skip-link" href="#content">{{ "skip_to_content" | t }}</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href="{{ site.url }}/">
+      {%- if site.logo %}<img class="brand-mark" src="{{ site.logo.src }}" alt="" width="56" height="56">{% endif -%}
+      <span class="brand-text">
+        <span class="brand-name">{{ site.name }}</span>
+        {%- if site.tagline %}<span class="brand-tagline">{{ site.tagline }}</span>{% endif -%}
+      </span>
+    </a>
+    {%- if menus.header.size > 0 %}
+    <nav class="menu menu-header" aria-label="{{ "main_menu" | t }}">{% render "menu", items: menus.header %}</nav>
+    {% island "menu-toggle" -%}
+      <details class="nav-mobile"><summary>{{ "menu_button" | t }}</summary><nav class="menu" aria-label="{{ "main_menu" | t }}">{% render "menu", items: menus.header %}</nav></details>
+    {%- endisland %}
+    {%- endif %}
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">{{ content }}</main>
+<footer class="site-footer">
+  <div class="wrap site-footer-inner">
+    <p class="site-footer-name"><strong>{{ site.name }}</strong>{% if site.tagline %}<span>{{ site.tagline }}</span>{% endif %}</p>
+    {%- if menus.footer.size > 0 %}
+    <nav class="menu menu-footer" aria-label="{{ "footer_menu" | t }}">{% render "menu", items: menus.footer %}</nav>
+    {%- endif %}
+    {%- if site.social.size > 0 %}
+    <ul class="social-links" aria-label="{{ "social_links" | t }}">
+      {%- for link in site.social %}
+      <li><a href="{{ link.url }}" rel="me noopener">{% if link.network == "other" %}{{ link.label }}{% else %}{% assign key = "social_" | append: link.network %}{{ key | t }}{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if settings.footer_note %}
+    <p class="site-footer-note">{{ settings.footer_note }}</p>
+    {%- endif %}
+  </div>
+</footer>

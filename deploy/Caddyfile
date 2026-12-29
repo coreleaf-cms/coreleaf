@@ -1,0 +1,18 @@
+# Caddy in front of the CMS when the origin is exposed to Cloudflare instead
+# of a tunnel. Installed as /etc/caddy/Caddyfile; /etc/caddy/cloudflare-ranges
+# holds `trusted_proxies static <Cloudflare's ranges>` (the guide writes it).
+{
+	servers {
+		import cloudflare-ranges
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+example.com {
+	# Cloudflare's origin certificate, for its "Full (strict)" mode.
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	reverse_proxy 127.0.0.1:3000 {
+		# Only the visitor's address, as Caddy worked it out from CF-Connecting-IP.
+		header_up X-Forwarded-For {client_ip}
+	}
+}

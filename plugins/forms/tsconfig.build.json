@@ -1,0 +1,5 @@
+{
+  "extends": ["./tsconfig.json", "@coreleaf/tsconfig/build.json"],
+  // The admin pages and the island are built by Vite into dist/admin and dist/client.
+  "exclude": ["src/**/*.test.ts", "src/**/*.test-data.ts", "src/admin", "src/client"]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "coreleaf",
+  "version": "0.6.0",
+  "private": true,
+  "description": "CoreLeaf, the CMS: its server, the cms command line, and defineConfig for a site's cms.config.ts.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": "^24.3.0 || ^26.0.0"
+  },
+  "bin": {
+    "cms": "bin/cms.js"
+  },
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "schemas",
+    "client/*.js",
+    "client/*.css",
+    "NOTICE"
+  ],
+  "scripts": {
+    "dev": "node --conditions=development src/dev.ts",
+    "start": "CMS_SITE_DIR=${CMS_SITE_DIR:-../../sites/dev} node dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json",
+    "test": "vitest run",
+    "cli": "CMS_SITE_DIR=${CMS_SITE_DIR:-../../sites/dev} node --conditions=development src/cli.ts"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/semver": "7.8.0",
+    "aws4fetch": "1.0.20"
+  },
+  "dependencies": {
+    "@coreleaf/admin": "workspace:*",
+    "@coreleaf/core": "workspace:*",
+    "@coreleaf/db": "workspace:*",
+    "@coreleaf/plugin-forms": "workspace:*",
+    "@coreleaf/plugin-kit": "workspace:*",
+    "@coreleaf/plugin-map": "workspace:*",
+    "@coreleaf/plugin-pages": "workspace:*",
+    "@coreleaf/plugin-posts": "workspace:*",
+    "@coreleaf/plugin-sections": "workspace:*",
+    "@coreleaf/plugin-seo": "workspace:*",
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/sdk": "workspace:*",
+    "@coreleaf/theme-base": "workspace:*",
+    "@hono/node-server": "2.1.11",
+    "better-auth": "1.7.29",
+    "hono": "4.13.28",
+    "nodemailer": "10.6.10",
+    "preact": "11.2.0",
+    "semver": "7.8.6",
+    "zod": "4.6.7"
+  }
+}

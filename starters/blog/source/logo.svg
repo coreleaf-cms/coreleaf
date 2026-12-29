@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>The site's logo: an open notebook under the sun</title>
+  <defs><clipPath id="c"><circle cx="256" cy="256" r="248"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#5b6631"/>
+    <circle cx="322" cy="214" r="60" fill="#f2b880"/>
+    <path d="M0 318 C96 262 176 254 256 300 C332 256 412 246 512 292 V512 H0 Z" fill="#f7f3ec"/>
+    <path d="M40 360 C120 322 190 320 256 348 C324 318 396 316 472 350" fill="none" stroke="#5b6631" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+    <path d="M104 404 H408 M150 444 H362" stroke="#5b6631" stroke-width="10" stroke-linecap="round" opacity=".3"/>
+  </g>
+  <circle cx="256" cy="256" r="242" fill="none" stroke="#5b6631" stroke-width="12"/>
+</svg>

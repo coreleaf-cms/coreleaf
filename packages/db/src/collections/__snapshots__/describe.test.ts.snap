@@ -1,0 +1,255 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DDL for postgres > matches the snapshot for a singleton 1`] = `
+[
+  "CREATE TABLE "cms_s_store_info" (
+  "locale" text NOT NULL,
+  "created_at" timestamptz NOT NULL,
+  "updated_at" timestamptz NOT NULL,
+  "phone" text,
+  "logo" uuid,
+  CONSTRAINT "cms_pk_3ab7f1f8ed7145ac" PRIMARY KEY ("locale"),
+  CONSTRAINT "cms_fk_adda96dce877b131" FOREIGN KEY ("logo") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_0dcd1c6343d43d4c" ON "cms_s_store_info" ("logo")",
+  "CREATE TABLE "cms_s_store_info__hours" (
+  "locale" text NOT NULL,
+  "id" uuid NOT NULL,
+  "position" bigint NOT NULL,
+  "day" text,
+  CONSTRAINT "cms_pk_9511efc956c4badb" PRIMARY KEY ("id"),
+  CONSTRAINT "cms_fk_751d7ba1714ffbf9" FOREIGN KEY ("locale") REFERENCES "cms_s_store_info" ("locale") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_b0df6119070efb27" ON "cms_s_store_info__hours" ("locale", "position")",
+  "CREATE TABLE "cms_s_store_info__socials" (
+  "locale" text NOT NULL,
+  "value" text NOT NULL,
+  "position" bigint NOT NULL,
+  CONSTRAINT "cms_pk_3d56777f3b008248" PRIMARY KEY ("locale", "value"),
+  CONSTRAINT "cms_fk_b2878dbed33f5e94" FOREIGN KEY ("locale") REFERENCES "cms_s_store_info" ("locale") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_feb5317b0e2a09f2" ON "cms_s_store_info__socials" ("locale", "position")",
+]
+`;
+
+exports[`DDL for postgres > matches the snapshot for every field type 1`] = `
+[
+  "CREATE TABLE "cms_c_every_field" (
+  "entry_id" uuid NOT NULL,
+  "title" text,
+  "body" jsonb,
+  "ratio" double precision,
+  "stock" bigint,
+  "price" numeric(18, 2),
+  "featured" boolean,
+  "birthday" date,
+  "starts_at" timestamptz,
+  "color" text,
+  "writer" uuid,
+  "cover" uuid,
+  "size" uuid,
+  "website" text,
+  "contact" text,
+  "venue__lat" double precision,
+  "venue__lng" double precision,
+  "venue__address" text,
+  "seo__meta_title" text,
+  "seo__image" uuid,
+  "seo__robots" jsonb,
+  "seo__place__lat" double precision,
+  "seo__place__lng" double precision,
+  "seo__place__address" text,
+  CONSTRAINT "cms_pk_ccf9a1db9890eb58" PRIMARY KEY ("entry_id"),
+  CONSTRAINT "cms_fk_b789a3ed17d26f22" FOREIGN KEY ("entry_id") REFERENCES "cms_entries" ("id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_2bdf13b28a633c54" FOREIGN KEY ("writer") REFERENCES "cms_entries" ("id") ON DELETE SET NULL,
+  CONSTRAINT "cms_fk_7f4828bfd152c500" FOREIGN KEY ("cover") REFERENCES "cms_media" ("id") ON DELETE RESTRICT,
+  CONSTRAINT "cms_fk_5229a03befa27c01" FOREIGN KEY ("size") REFERENCES "cms_terms" ("id") ON DELETE SET NULL,
+  CONSTRAINT "cms_fk_b863f24b58f97e0c" FOREIGN KEY ("seo__image") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_34305b6a4842b5e7" ON "cms_c_every_field" ("writer")",
+  "CREATE INDEX "cms_ix_b9583466923ec6c3" ON "cms_c_every_field" ("cover")",
+  "CREATE INDEX "cms_ix_148db5117d5516a2" ON "cms_c_every_field" ("size")",
+  "CREATE INDEX "cms_ix_0bff339c603163a3" ON "cms_c_every_field" ("seo__image")",
+  "CREATE TABLE "cms_c_every_field__colors" (
+  "entry_id" uuid NOT NULL,
+  "value" text NOT NULL,
+  "position" bigint NOT NULL,
+  CONSTRAINT "cms_pk_e27dd90ec35868fd" PRIMARY KEY ("entry_id", "value"),
+  CONSTRAINT "cms_fk_dd0c75ecc3b5b577" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_d07484048142fe45" ON "cms_c_every_field__colors" ("entry_id", "position")",
+  "CREATE TABLE "cms_c_every_field__related" (
+  "entry_id" uuid NOT NULL,
+  "target_id" uuid NOT NULL,
+  "position" bigint NOT NULL,
+  CONSTRAINT "cms_pk_d3176b276c0eb4d9" PRIMARY KEY ("entry_id", "target_id"),
+  CONSTRAINT "cms_fk_4660d12f8bc621b1" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_6193d6cc65c66311" FOREIGN KEY ("target_id") REFERENCES "cms_entries" ("id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_28ecbc72ec881a75" ON "cms_c_every_field__related" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_b2efdd322e2a4148" ON "cms_c_every_field__related" ("target_id")",
+  "CREATE TABLE "cms_c_every_field__gallery" (
+  "entry_id" uuid NOT NULL,
+  "media_id" uuid NOT NULL,
+  "position" bigint NOT NULL,
+  CONSTRAINT "cms_pk_1b24d1bf293cb1e8" PRIMARY KEY ("entry_id", "media_id"),
+  CONSTRAINT "cms_fk_ff6b74a6e51f7a2f" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_e4a334aeafdb34eb" FOREIGN KEY ("media_id") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_c75a045b39591a03" ON "cms_c_every_field__gallery" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_4000457eb3b958d8" ON "cms_c_every_field__gallery" ("media_id")",
+  "CREATE TABLE "cms_c_every_field__tags" (
+  "entry_id" uuid NOT NULL,
+  "term_id" uuid NOT NULL,
+  "position" bigint NOT NULL,
+  CONSTRAINT "cms_pk_dab90ff0f683f5de" PRIMARY KEY ("entry_id", "term_id"),
+  CONSTRAINT "cms_fk_55118b38a2e7058b" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_8c4e26e9cee026e0" FOREIGN KEY ("term_id") REFERENCES "cms_terms" ("id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_28dd0e123c54a6a8" ON "cms_c_every_field__tags" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_1be1f4995edff0e6" ON "cms_c_every_field__tags" ("term_id")",
+  "CREATE TABLE "cms_c_every_field__variants" (
+  "entry_id" uuid NOT NULL,
+  "id" uuid NOT NULL,
+  "position" bigint NOT NULL,
+  "size" uuid,
+  "price" numeric(18, 2),
+  "colors" jsonb,
+  "pickup__lat" double precision,
+  "pickup__lng" double precision,
+  "pickup__address" text,
+  CONSTRAINT "cms_pk_3cc9b671e52595e7" PRIMARY KEY ("id"),
+  CONSTRAINT "cms_fk_5bf77f2ce7262615" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_09cb4d9b311e1b5a" FOREIGN KEY ("size") REFERENCES "cms_terms" ("id") ON DELETE SET NULL
+)",
+  "CREATE INDEX "cms_ix_eb35cbbee137095f" ON "cms_c_every_field__variants" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_99f992c6e111fb9a" ON "cms_c_every_field__variants" ("size")",
+]
+`;
+
+exports[`DDL for sqlite > matches the snapshot for a singleton 1`] = `
+[
+  "CREATE TABLE "cms_s_store_info" (
+  "locale" TEXT NOT NULL,
+  "created_at" INTEGER NOT NULL,
+  "updated_at" INTEGER NOT NULL,
+  "phone" TEXT,
+  "logo" TEXT,
+  CONSTRAINT "cms_pk_3ab7f1f8ed7145ac" PRIMARY KEY ("locale"),
+  CONSTRAINT "cms_fk_adda96dce877b131" FOREIGN KEY ("logo") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_0dcd1c6343d43d4c" ON "cms_s_store_info" ("logo")",
+  "CREATE TABLE "cms_s_store_info__hours" (
+  "locale" TEXT NOT NULL,
+  "id" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  "day" TEXT,
+  CONSTRAINT "cms_pk_9511efc956c4badb" PRIMARY KEY ("id"),
+  CONSTRAINT "cms_fk_751d7ba1714ffbf9" FOREIGN KEY ("locale") REFERENCES "cms_s_store_info" ("locale") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_b0df6119070efb27" ON "cms_s_store_info__hours" ("locale", "position")",
+  "CREATE TABLE "cms_s_store_info__socials" (
+  "locale" TEXT NOT NULL,
+  "value" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  CONSTRAINT "cms_pk_3d56777f3b008248" PRIMARY KEY ("locale", "value"),
+  CONSTRAINT "cms_fk_b2878dbed33f5e94" FOREIGN KEY ("locale") REFERENCES "cms_s_store_info" ("locale") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_feb5317b0e2a09f2" ON "cms_s_store_info__socials" ("locale", "position")",
+]
+`;
+
+exports[`DDL for sqlite > matches the snapshot for every field type 1`] = `
+[
+  "CREATE TABLE "cms_c_every_field" (
+  "entry_id" TEXT NOT NULL,
+  "title" TEXT,
+  "body" TEXT,
+  "ratio" REAL,
+  "stock" INTEGER,
+  "price" INTEGER,
+  "featured" INTEGER,
+  "birthday" TEXT,
+  "starts_at" INTEGER,
+  "color" TEXT,
+  "writer" TEXT,
+  "cover" TEXT,
+  "size" TEXT,
+  "website" TEXT,
+  "contact" TEXT,
+  "venue__lat" REAL,
+  "venue__lng" REAL,
+  "venue__address" TEXT,
+  "seo__meta_title" TEXT,
+  "seo__image" TEXT,
+  "seo__robots" TEXT,
+  "seo__place__lat" REAL,
+  "seo__place__lng" REAL,
+  "seo__place__address" TEXT,
+  CONSTRAINT "cms_pk_ccf9a1db9890eb58" PRIMARY KEY ("entry_id"),
+  CONSTRAINT "cms_fk_b789a3ed17d26f22" FOREIGN KEY ("entry_id") REFERENCES "cms_entries" ("id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_2bdf13b28a633c54" FOREIGN KEY ("writer") REFERENCES "cms_entries" ("id") ON DELETE SET NULL,
+  CONSTRAINT "cms_fk_7f4828bfd152c500" FOREIGN KEY ("cover") REFERENCES "cms_media" ("id") ON DELETE RESTRICT,
+  CONSTRAINT "cms_fk_5229a03befa27c01" FOREIGN KEY ("size") REFERENCES "cms_terms" ("id") ON DELETE SET NULL,
+  CONSTRAINT "cms_fk_b863f24b58f97e0c" FOREIGN KEY ("seo__image") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_34305b6a4842b5e7" ON "cms_c_every_field" ("writer")",
+  "CREATE INDEX "cms_ix_b9583466923ec6c3" ON "cms_c_every_field" ("cover")",
+  "CREATE INDEX "cms_ix_148db5117d5516a2" ON "cms_c_every_field" ("size")",
+  "CREATE INDEX "cms_ix_0bff339c603163a3" ON "cms_c_every_field" ("seo__image")",
+  "CREATE TABLE "cms_c_every_field__colors" (
+  "entry_id" TEXT NOT NULL,
+  "value" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  CONSTRAINT "cms_pk_e27dd90ec35868fd" PRIMARY KEY ("entry_id", "value"),
+  CONSTRAINT "cms_fk_dd0c75ecc3b5b577" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_d07484048142fe45" ON "cms_c_every_field__colors" ("entry_id", "position")",
+  "CREATE TABLE "cms_c_every_field__related" (
+  "entry_id" TEXT NOT NULL,
+  "target_id" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  CONSTRAINT "cms_pk_d3176b276c0eb4d9" PRIMARY KEY ("entry_id", "target_id"),
+  CONSTRAINT "cms_fk_4660d12f8bc621b1" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_6193d6cc65c66311" FOREIGN KEY ("target_id") REFERENCES "cms_entries" ("id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_28ecbc72ec881a75" ON "cms_c_every_field__related" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_b2efdd322e2a4148" ON "cms_c_every_field__related" ("target_id")",
+  "CREATE TABLE "cms_c_every_field__gallery" (
+  "entry_id" TEXT NOT NULL,
+  "media_id" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  CONSTRAINT "cms_pk_1b24d1bf293cb1e8" PRIMARY KEY ("entry_id", "media_id"),
+  CONSTRAINT "cms_fk_ff6b74a6e51f7a2f" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_e4a334aeafdb34eb" FOREIGN KEY ("media_id") REFERENCES "cms_media" ("id") ON DELETE RESTRICT
+)",
+  "CREATE INDEX "cms_ix_c75a045b39591a03" ON "cms_c_every_field__gallery" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_4000457eb3b958d8" ON "cms_c_every_field__gallery" ("media_id")",
+  "CREATE TABLE "cms_c_every_field__tags" (
+  "entry_id" TEXT NOT NULL,
+  "term_id" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  CONSTRAINT "cms_pk_dab90ff0f683f5de" PRIMARY KEY ("entry_id", "term_id"),
+  CONSTRAINT "cms_fk_55118b38a2e7058b" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_8c4e26e9cee026e0" FOREIGN KEY ("term_id") REFERENCES "cms_terms" ("id") ON DELETE CASCADE
+)",
+  "CREATE INDEX "cms_ix_28dd0e123c54a6a8" ON "cms_c_every_field__tags" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_1be1f4995edff0e6" ON "cms_c_every_field__tags" ("term_id")",
+  "CREATE TABLE "cms_c_every_field__variants" (
+  "entry_id" TEXT NOT NULL,
+  "id" TEXT NOT NULL,
+  "position" INTEGER NOT NULL,
+  "size" TEXT,
+  "price" INTEGER,
+  "colors" TEXT,
+  "pickup__lat" REAL,
+  "pickup__lng" REAL,
+  "pickup__address" TEXT,
+  CONSTRAINT "cms_pk_3cc9b671e52595e7" PRIMARY KEY ("id"),
+  CONSTRAINT "cms_fk_5bf77f2ce7262615" FOREIGN KEY ("entry_id") REFERENCES "cms_c_every_field" ("entry_id") ON DELETE CASCADE,
+  CONSTRAINT "cms_fk_09cb4d9b311e1b5a" FOREIGN KEY ("size") REFERENCES "cms_terms" ("id") ON DELETE SET NULL
+)",
+  "CREATE INDEX "cms_ix_eb35cbbee137095f" ON "cms_c_every_field__variants" ("entry_id", "position")",
+  "CREATE INDEX "cms_ix_99f992c6e111fb9a" ON "cms_c_every_field__variants" ("size")",
+]
+`;

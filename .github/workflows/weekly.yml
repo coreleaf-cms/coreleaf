@@ -1,0 +1,70 @@
+name: Weekly
+
+# What a site meets that a push does not test (ADR 0062). Once a week, not on
+# every push, and by hand:
+# - sites installed with no lockfile, so their indirect dependencies are
+#   today's: each starts, its web installer creates the first admin and its
+#   home page renders. pnpm 12 and npm, and pnpm 11 apart. An indirect
+#   dependency that breaks one becomes a direct one, exact, in the next alpha;
+# - the lockfiles of the last published create-coreleaf, the ones the sites
+#   made since have, audited with pnpm and npm: high or critical fails.
+# Nothing is published.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unlocked:
+    name: Sites without a lockfile (pnpm ${{ matrix.pnpm }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pnpm: "12"
+            managers: pnpm,npm
+          - pnpm: "11"
+            managers: pnpm
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      # The repository's pnpm packs; the sites use this one, outside the repository.
+      - name: pnpm ${{ matrix.pnpm }} for the sites
+        if: matrix.pnpm != '12'
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/site-pnpm" "pnpm@${{ matrix.pnpm }}"
+          echo "SITE_PNPM=$RUNNER_TEMP/site-pnpm/bin/pnpm" >> "$GITHUB_ENV"
+
+      - name: Sites without a lockfile
+        run: node scripts/packages.ts "$RUNNER_TEMP/packages" --unlocked --managers ${{ matrix.managers }}
+
+  audit:
+    name: The published lockfiles, audited
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Audit
+        run: node scripts/packages.ts --audit

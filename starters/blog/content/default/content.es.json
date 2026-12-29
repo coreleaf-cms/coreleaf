@@ -1,0 +1,815 @@
+{
+  "$schema": "../node_modules/coreleaf/schemas/content-pack.schema.json",
+  "version": 1,
+  "locale": "es",
+  "media": [
+    {
+      "file": "media/logo.png"
+    },
+    {
+      "file": "media/tivoli-hills.jpg",
+      "alt": "Colinas verdes bajo un cielo pálido, con árboles y un prado en primer plano"
+    },
+    {
+      "file": "media/evening-clouds.jpg",
+      "alt": "Nubes altas, blancas y grises, en un cielo azul de atardecer"
+    },
+    {
+      "file": "media/distant-storm.jpg",
+      "alt": "Un banco de nubes de tormenta iluminado de rosa desde abajo, bajo un cielo azul"
+    },
+    {
+      "file": "media/rance-headland.jpg",
+      "alt": "Un cabo arbolado que se adentra en un agua verde y tranquila"
+    },
+    {
+      "file": "media/sunset-plain.jpg",
+      "alt": "Una llanura bajo un cielo que pasa del gris al naranja al atardecer"
+    },
+    {
+      "file": "media/stream-and-plants.jpg",
+      "alt": "Un arroyo quieto que refleja los árboles, con plantas altas en la orilla"
+    }
+  ],
+  "terms": [
+    {
+      "taxonomy": "categories",
+      "slug": "primeros-pasos",
+      "name": "Primeros pasos",
+      "description": "Lo primero que conviene probar en un sitio nuevo: editar, publicar y añadir imágenes."
+    },
+    {
+      "taxonomy": "categories",
+      "slug": "diseno",
+      "name": "Diseño",
+      "description": "Cómo se ve el sitio: los colores del tema y sus menús."
+    }
+  ],
+  "entries": [
+    {
+      "collection": "posts",
+      "slug": "te-damos-la-bienvenida",
+      "status": "published",
+      "publishedAt": "2026-12-28T09:00:00Z",
+      "fields": {
+        "title": "Te damos la bienvenida a tu nuevo sitio",
+        "excerpt": "Todo lo que ves es contenido de ejemplo: cinco artículos breves que enseñan cómo funciona CoreLeaf y luego dejan sitio a los tuyos.",
+        "featuredImage": {
+          "file": "media/evening-clouds.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Este sitio se creó con el starter de blog. Los artículos, la página «Acerca de», el menú y las imágenes están aquí para mostrar cómo encajan las piezas, y para que los sustituyas."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "El panel de administración está en "
+                },
+                {
+                  "type": "text",
+                  "text": "/admin",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "/admin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". Entra con la cuenta que creaste al instalar el sitio: encontrarás los artículos en "
+                },
+                {
+                  "type": "text",
+                  "text": "Contenido",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", las imágenes en "
+                },
+                {
+                  "type": "text",
+                  "text": "Medios",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " y el aspecto del sitio en "
+                },
+                {
+                  "type": "text",
+                  "text": "Apariencia",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cada uno de los artículos siguientes enseña una cosa: "
+                },
+                {
+                  "type": "text",
+                  "text": "editar un artículo",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/edita-este-articulo"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "cambiar los colores del tema",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/cambia-los-colores"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "crear un menú",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/crea-un-menu"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " y "
+                },
+                {
+                  "type": "text",
+                  "text": "añadir imágenes",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "entry:posts/imagenes-que-todos-pueden-leer"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". Léelos en el orden que quieras y después bórralos."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["primeros-pasos"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "edita-este-articulo",
+      "status": "published",
+      "publishedAt": "2026-12-27T09:00:00Z",
+      "fields": {
+        "title": "Edita este artículo",
+        "excerpt": "Bloques, borradores, publicar y las revisiones que guardan cada versión anterior.",
+        "featuredImage": {
+          "file": "media/tivoli-hills.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Entra en "
+                },
+                {
+                  "type": "text",
+                  "text": "/admin",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "/admin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", ve a "
+                },
+                {
+                  "type": "text",
+                  "text": "Contenido › Artículos",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " y abre este. El título está arriba; debajo, el cuerpo está hecho de bloques: párrafos, encabezados, listas, imágenes y citas."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Para añadir un bloque, escribe "
+                },
+                {
+                  "type": "text",
+                  "text": "/",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " al principio de una línea vacía y elige uno de la lista."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Nada es público hasta que lo decides"
+                }
+              ]
+            },
+            {
+              "type": "orderedList",
+              "attrs": {},
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Guardar borrador",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " conserva tus cambios sin mostrarlos."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Publicar",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " los lleva al sitio."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Revisiones",
+                          "marks": [
+                            {
+                              "type": "bold"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "text": " lista cada guardado: compara dos y recupera uno anterior."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Pruébalo ahora: cambia este párrafo, publica y vuelve a cargar esta página."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cuando ya no necesites un artículo de ejemplo, elige "
+                },
+                {
+                  "type": "text",
+                  "text": "Mover a la papelera",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " en su editor. Desde la papelera, "
+                },
+                {
+                  "type": "text",
+                  "text": "Eliminar definitivamente",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " lo borra para siempre."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["primeros-pasos"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "cambia-los-colores",
+      "status": "published",
+      "publishedAt": "2026-12-26T09:00:00Z",
+      "fields": {
+        "title": "Cambia los colores del tema",
+        "excerpt": "Unos pocos tokens deciden los colores, el espaciado y las fuentes de todas las páginas.",
+        "featuredImage": {
+          "file": "media/sunset-plain.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "El tema no lleva sus colores fijos en el código. Los lee, con su espaciado y sus fuentes, de un pequeño conjunto de valores llamados tokens: cambia uno y todas las páginas lo siguen."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Abre "
+                },
+                {
+                  "type": "text",
+                  "text": "Apariencia › Tokens",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". En "
+                },
+                {
+                  "type": "text",
+                  "text": "Colores",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "text",
+                  "text": "Principal",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " es el color de los enlaces y los botones: elige otro o escribe un valor como "
+                },
+                {
+                  "type": "text",
+                  "text": "#353583",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ". "
+                },
+                {
+                  "type": "text",
+                  "text": "Fondo",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " y "
+                },
+                {
+                  "type": "text",
+                  "text": "Texto",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " definen la página."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mantén suficiente contraste entre el texto y el fondo, para que todos puedan leerlo. Si un cambio no te convence, "
+                },
+                {
+                  "type": "text",
+                  "text": "Restablecer",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " recupera el valor del tema."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["diseno"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "crea-un-menu",
+      "status": "published",
+      "publishedAt": "2026-12-25T09:00:00Z",
+      "fields": {
+        "title": "Crea un menú",
+        "excerpt": "Enlaces a páginas, artículos, temas o cualquier otro sitio, y los lugares donde aparecen.",
+        "featuredImage": {
+          "file": "media/rance-headland.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Los enlaces de la parte de arriba de esta página son un menú. Los menús se crean en "
+                },
+                {
+                  "type": "text",
+                  "text": "Apariencia › Menús",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", aparte de tu contenido, así que una página puede cambiar sin romperlos."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elige "
+                },
+                {
+                  "type": "text",
+                  "text": "Añadir un elemento",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " y qué enlazar: una entrada, como una página o un artículo; un término, como un tema; el archivo de una colección; o un enlace a cualquier dirección. Si dejas la etiqueta vacía, el elemento toma el título de lo que enlaza. Pon un elemento dentro del de arriba para crear un submenú, de un solo nivel."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Un menú aparece en el sitio cuando tiene un lugar. En "
+                },
+                {
+                  "type": "text",
+                  "text": "Ubicaciones de menús",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", elige qué menú ocupa cada lugar que ofrece el tema, como la cabecera."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["diseno"]
+      }
+    },
+    {
+      "collection": "posts",
+      "slug": "imagenes-que-todos-pueden-leer",
+      "status": "published",
+      "publishedAt": "2026-12-24T09:00:00Z",
+      "fields": {
+        "title": "Añade imágenes que todos puedan leer",
+        "excerpt": "Subidas, copias más ligeras para el móvil y el texto alternativo que las describe.",
+        "featuredImage": {
+          "file": "media/stream-and-plants.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sube imágenes en "
+                },
+                {
+                  "type": "text",
+                  "text": "Medios",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " o insértalas directamente en un artículo con el bloque de imagen. De cada una, CoreLeaf crea copias más ligeras en formato WebP, para que un móvil descargue solo el tamaño que necesita."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Da a cada imagen un "
+                },
+                {
+                  "type": "text",
+                  "text": "texto alternativo",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ": una frase que diga qué muestra, para quien usa un lector de pantalla y para los buscadores. Déjalo vacío solo en una imagen puramente decorativa."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Las imágenes de este blog son bocetos al óleo pintados al aire libre entre 1785 y 1840, de la colección de acceso abierto del Metropolitan Museum of Art. Son de dominio público: puedes conservarlas, cambiarlas o sustituirlas."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": {
+        "categories": ["primeros-pasos"]
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "acerca-de",
+      "status": "published",
+      "fields": {
+        "title": "Acerca de",
+        "featuredImage": {
+          "file": "media/distant-storm.jpg"
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Esto es una página, no un artículo: no tiene fecha y no aparece en la lista de artículos. Usa las páginas para lo que cambia poco, como quién eres o cómo contactar contigo."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Escribe aquí para quién es el sitio y qué encontrarán sus lectores. Las páginas están en "
+                },
+                {
+                  "type": "text",
+                  "text": "Contenido › Páginas",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ", y esta ya está en el menú."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "menus": [
+    {
+      "location": "header",
+      "name": "Menú principal",
+      "items": [
+        {
+          "label": "Artículos",
+          "url": "/"
+        },
+        {
+          "entry": {
+            "collection": "pages",
+            "slug": "acerca-de"
+          }
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "site.tagline": "Notas de un sitio nuevo hecho con CoreLeaf",
+    "site.logo": {
+      "file": "media/logo.png"
+    },
+    "site.icon": {
+      "file": "media/logo.png"
+    },
+    "theme.settings.field-notes.footer_note": "Imágenes: The Metropolitan Museum of Art, dominio público · Hecho con CoreLeaf"
+  }
+}

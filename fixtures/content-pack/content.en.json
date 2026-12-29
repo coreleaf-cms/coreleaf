@@ -1,0 +1,62 @@
+{
+  "$schema": "../node_modules/coreleaf/schemas/content-pack.schema.json",
+  "version": 1,
+  "locale": "en",
+  "media": [{ "file": "media/harbor.jpg", "alt": "A calm harbor at dawn" }],
+  "terms": [
+    {
+      "taxonomy": "categories",
+      "slug": "news",
+      "name": "News",
+      "description": "What changed on the site."
+    }
+  ],
+  "entries": [
+    {
+      "collection": "pages",
+      "slug": "about",
+      "status": "published",
+      "fields": { "title": "About" }
+    },
+    {
+      "collection": "posts",
+      "slug": "hello",
+      "status": "published",
+      "publishedAt": "2026-12-01T09:00:00Z",
+      "fields": {
+        "title": "Hello",
+        "featuredImage": { "file": "media/harbor.jpg" },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                { "type": "text", "text": "Read " },
+                {
+                  "type": "text",
+                  "text": "who we are",
+                  "marks": [{ "type": "link", "attrs": { "href": "entry:pages/about" } }]
+                },
+                { "type": "text", "text": "." }
+              ]
+            }
+          ]
+        }
+      },
+      "terms": { "categories": ["news"] }
+    }
+  ],
+  "menus": [
+    {
+      "location": "header",
+      "name": "Main menu",
+      "items": [
+        { "label": "News", "term": { "taxonomy": "categories", "slug": "news" } },
+        { "entry": { "collection": "pages", "slug": "about" } }
+      ]
+    }
+  ],
+  "settings": { "site.tagline": "Notes from the harbor" }
+}

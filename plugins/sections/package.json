@@ -1,0 +1,42 @@
+{
+  "name": "@coreleaf/plugin-sections",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: hero, features and call-to-action blocks for pages.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./plugin.json": "./plugin.json"
+  },
+  "files": [
+    "dist",
+    "plugin.json",
+    "styles.css",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -w -p tsconfig.build.json --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/tsconfig": "workspace:*",
+    "preact": "11.2.0",
+    "preact-render-to-string": "6.8.3"
+  },
+  "dependencies": {
+    "@coreleaf/plugin-kit": "workspace:*"
+  },
+  "peerDependencies": {
+    "preact": "^11.2.0"
+  }
+}

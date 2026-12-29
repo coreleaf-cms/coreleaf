@@ -1,0 +1,19 @@
+# cloudflared in a container, with the CMS on the host (deploy/cms.config.docker.ts).
+# A fixed subnet, so the CMS can trust it; the tunnel's public hostname points
+# to http://172.30.0.1:3000 (set in Cloudflare's dashboard for a token tunnel).
+services:
+  cloudflared:
+    # Pin the version you tested.
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    restart: unless-stopped
+    networks: [tunnel]
+
+networks:
+  tunnel:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

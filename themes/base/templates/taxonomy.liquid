@@ -1,0 +1,2 @@
+{%- comment -%} A term's page: its taxonomy, its name and its description. {%- endcomment -%}
+{%- render "listing", listing: listing, path: request.path, heading: term.name, eyebrow: listing.label, description: term.description -%}

@@ -1,0 +1,64 @@
+{
+  "name": "@coreleaf/plugin-posts",
+  "version": "0.6.0",
+  "engines": { "cms": ">=0.3.0" },
+  "entry": "./dist/index.js",
+  "label": { "label": "Posts", "translations": { "es": "Entradas" } },
+  "description": {
+    "label": "Posts with categories and tags: the site's index and its feed.",
+    "translations": {
+      "es": "Entradas con categorías y etiquetas: el índice del sitio y su feed."
+    }
+  },
+  "icon": "newspaper",
+  "permissions": {
+    "content:define": { "slugs": ["posts", "categories", "tags"] },
+    "settings": true
+  },
+  "settings": [
+    {
+      "name": "permalink",
+      "label": "Permalink",
+      "type": "text",
+      "default": "/:slug",
+      "required": true,
+      "description": "The address of each post: /:slug, /:year/:month/:slug or a prefix such as /blog/:slug."
+    }
+  ],
+  "settingLabels": { "permalink": { "es": "Enlace permanente" } },
+  "taxonomies": [
+    {
+      "slug": "categories",
+      "labels": { "singular": "Category", "plural": "Categories" },
+      "hierarchical": true
+    },
+    { "slug": "tags", "labels": { "singular": "Tag", "plural": "Tags" } }
+  ],
+  "collections": [
+    {
+      "slug": "posts",
+      "labels": { "singular": "Post", "plural": "Posts" },
+      "fields": [
+        { "name": "title", "label": "Title", "type": "text", "required": true, "maxLength": 200 },
+        {
+          "name": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "maxLength": 300,
+          "admin": { "multiline": true }
+        },
+        {
+          "name": "featuredImage",
+          "label": "Featured image",
+          "type": "media",
+          "accept": ["image/*"],
+          "admin": { "placement": "sidebar" }
+        },
+        { "name": "body", "label": "Body", "type": "richText" }
+      ],
+      "routing": { "pattern": { "setting": "permalink" } },
+      "supports": { "revisions": true, "drafts": true, "taxonomies": ["categories", "tags"] },
+      "index": true
+    }
+  ]
+}

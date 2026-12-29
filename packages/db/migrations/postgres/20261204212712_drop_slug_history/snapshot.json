@@ -1,0 +1,63 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fe554b1a-3300-443f-8fd4-a0fc15a5c32a",
+  "prevIds": ["6a0bbf60-d482-4711-9e75-6e5873202c68"],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": ["table", "public", "cms_slug_history"],
+      "writes": [
+        "s|tbl|public.cms_slug_history",
+        "n|tbl|public.cms_slug_history",
+        "e|tbl|public.cms_slug_history",
+        "n|rel|public.cms_slug_history",
+        "n|type|public.cms_slug_history"
+      ],
+      "reads": ["n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"cms_slug_history\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cms_slug_history\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cms_slug_history\",\"entry_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cms_slug_history\",\"slug\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cms_slug_history\",\"locale\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cms_slug_history\",\"changed_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"cms_slug_history_entry_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"cms_slug_history_slug_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"cms_slug_history\",\"cms_slug_history_entry_id_cms_entries_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"cms_slug_history\",\"cms_slug_history_pkey\"]"
+    }
+  ]
+}

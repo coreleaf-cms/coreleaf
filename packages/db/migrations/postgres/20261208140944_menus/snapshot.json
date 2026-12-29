@@ -1,0 +1,753 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e6e1fc7e-2400-47e1-9ea4-1712aa6d53e8",
+  "prevIds": ["68e6adea-e95c-4a25-9330-e7b434b3fd82"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_menu_items"],
+      "writes": [
+        "s|tbl|public.cms_menu_items",
+        "n|tbl|public.cms_menu_items",
+        "e|tbl|public.cms_menu_items",
+        "n|rel|public.cms_menu_items",
+        "n|type|public.cms_menu_items",
+        "n|rel|public.cms_menu_items_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_menu_locations"],
+      "writes": [
+        "s|tbl|public.cms_menu_locations",
+        "n|tbl|public.cms_menu_locations",
+        "e|tbl|public.cms_menu_locations",
+        "n|rel|public.cms_menu_locations",
+        "n|type|public.cms_menu_locations",
+        "n|rel|public.cms_menu_locations_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_menus"],
+      "writes": [
+        "s|tbl|public.cms_menus",
+        "n|tbl|public.cms_menus",
+        "e|tbl|public.cms_menus",
+        "n|rel|public.cms_menus",
+        "n|type|public.cms_menus",
+        "n|rel|public.cms_menus_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_menu_items", "cms_menu_items_menu_idx"],
+      "writes": [
+        "s|idx|public.cms_menu_items_menu_idx",
+        "n|idx|public.cms_menu_items_menu_idx",
+        "e|idx|public.cms_menu_items_menu_idx",
+        "n|rel|public.cms_menu_items_menu_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.menu_id",
+        "n|col|public.cms_menu_items.position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_menu_items", "cms_menu_items_parent_idx"],
+      "writes": [
+        "s|idx|public.cms_menu_items_parent_idx",
+        "n|idx|public.cms_menu_items_parent_idx",
+        "e|idx|public.cms_menu_items_parent_idx",
+        "n|rel|public.cms_menu_items_parent_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.parent_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_menu_items", "cms_menu_items_entry_idx"],
+      "writes": [
+        "s|idx|public.cms_menu_items_entry_idx",
+        "n|idx|public.cms_menu_items_entry_idx",
+        "e|idx|public.cms_menu_items_entry_idx",
+        "n|rel|public.cms_menu_items_entry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.entry_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_menu_items", "cms_menu_items_term_idx"],
+      "writes": [
+        "s|idx|public.cms_menu_items_term_idx",
+        "n|idx|public.cms_menu_items_term_idx",
+        "e|idx|public.cms_menu_items_term_idx",
+        "n|rel|public.cms_menu_items_term_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.term_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_menu_items"],
+      "writes": [
+        "s|fk|public.cms_menu_items.cms_menu_items_menu_id_cms_menus_id_fkey",
+        "n|fk|public.cms_menu_items.cms_menu_items_menu_id_cms_menus_id_fkey",
+        "e|fk|public.cms_menu_items.cms_menu_items_menu_id_cms_menus_id_fkey",
+        "n|con|public.cms_menu_items.cms_menu_items_menu_id_cms_menus_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|tbl|public.cms_menus",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.menu_id",
+        "n|col|public.cms_menus.id",
+        "e|uniqueness|public.cms_menus.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_menu_items"],
+      "writes": [
+        "s|fk|public.cms_menu_items.cms_menu_items_parent_id_cms_menu_items_id_fkey",
+        "n|fk|public.cms_menu_items.cms_menu_items_parent_id_cms_menu_items_id_fkey",
+        "e|fk|public.cms_menu_items.cms_menu_items_parent_id_cms_menu_items_id_fkey",
+        "n|con|public.cms_menu_items.cms_menu_items_parent_id_cms_menu_items_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.parent_id",
+        "n|col|public.cms_menu_items.id",
+        "e|uniqueness|public.cms_menu_items.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_menu_items"],
+      "writes": [
+        "s|fk|public.cms_menu_items.cms_menu_items_entry_id_cms_entries_id_fkey",
+        "n|fk|public.cms_menu_items.cms_menu_items_entry_id_cms_entries_id_fkey",
+        "e|fk|public.cms_menu_items.cms_menu_items_entry_id_cms_entries_id_fkey",
+        "n|con|public.cms_menu_items.cms_menu_items_entry_id_cms_entries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.entry_id",
+        "n|col|public.cms_entries.id",
+        "e|uniqueness|public.cms_entries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_menu_items"],
+      "writes": [
+        "s|fk|public.cms_menu_items.cms_menu_items_term_id_cms_terms_id_fkey",
+        "n|fk|public.cms_menu_items.cms_menu_items_term_id_cms_terms_id_fkey",
+        "e|fk|public.cms_menu_items.cms_menu_items_term_id_cms_terms_id_fkey",
+        "n|con|public.cms_menu_items.cms_menu_items_term_id_cms_terms_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_items",
+        "n|sch|public",
+        "n|tbl|public.cms_terms",
+        "n|sch|public",
+        "n|col|public.cms_menu_items.term_id",
+        "n|col|public.cms_terms.id",
+        "e|uniqueness|public.cms_terms.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_menu_locations"],
+      "writes": [
+        "s|fk|public.cms_menu_locations.cms_menu_locations_menu_id_cms_menus_id_fkey",
+        "n|fk|public.cms_menu_locations.cms_menu_locations_menu_id_cms_menus_id_fkey",
+        "e|fk|public.cms_menu_locations.cms_menu_locations_menu_id_cms_menus_id_fkey",
+        "n|con|public.cms_menu_locations.cms_menu_locations_menu_id_cms_menus_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_menu_locations",
+        "n|sch|public",
+        "n|tbl|public.cms_menus",
+        "n|sch|public",
+        "n|col|public.cms_menu_locations.menu_id",
+        "n|col|public.cms_menus.id",
+        "e|uniqueness|public.cms_menus.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_menu_items",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_menu_locations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_menus",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "menu_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "parent_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "position",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "entry_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "term_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "collection",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_locations",
+        "name": "location",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_locations",
+        "name": "menu_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_menu_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "menu_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "position",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_parent_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "parent_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_entry_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "entry_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_term_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "term_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_menu_id_cms_menus_id_fkey",
+        "nameExplicit": false,
+        "columns": ["menu_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_menus",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_parent_id_cms_menu_items_id_fkey",
+        "nameExplicit": false,
+        "columns": ["parent_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_menu_items",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_entry_id_cms_entries_id_fkey",
+        "nameExplicit": false,
+        "columns": ["entry_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_entries",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_term_id_cms_terms_id_fkey",
+        "nameExplicit": false,
+        "columns": ["term_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_terms",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_locations",
+        "name": "cms_menu_locations_menu_id_cms_menus_id_fkey",
+        "nameExplicit": false,
+        "columns": ["menu_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_menus",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_locations",
+        "name": "cms_menu_locations_pkey",
+        "columns": ["location"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menus",
+        "name": "cms_menus_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_kind_check",
+        "value": "\"kind\" in ('entry', 'term', 'archive', 'url')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_menu_items",
+        "name": "cms_menu_items_target_check",
+        "value": "(\"kind\" = 'entry' and \"entry_id\" is not null and \"term_id\" is null and \"collection\" is null and \"url\" is null) or (\"kind\" = 'term' and \"term_id\" is not null and \"entry_id\" is null and \"collection\" is null and \"url\" is null) or (\"kind\" = 'archive' and \"collection\" is not null and \"entry_id\" is null and \"term_id\" is null and \"url\" is null) or (\"kind\" = 'url' and \"url\" is not null and \"entry_id\" is null and \"term_id\" is null and \"collection\" is null)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

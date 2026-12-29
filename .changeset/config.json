@@ -1,0 +1,37 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "coreleaf",
+      "create-coreleaf",
+      "@coreleaf/plugin-kit",
+      "@coreleaf/admin-ui",
+      "@coreleaf/sdk",
+      "@coreleaf/schema",
+      "@coreleaf/core",
+      "@coreleaf/db",
+      "@coreleaf/render",
+      "@coreleaf/editor",
+      "@coreleaf/admin",
+      "@coreleaf/plugin-forms",
+      "@coreleaf/plugin-map",
+      "@coreleaf/plugin-pages",
+      "@coreleaf/plugin-posts",
+      "@coreleaf/plugin-sections",
+      "@coreleaf/plugin-seo",
+      "@coreleaf/theme-base"
+    ]
+  ],
+  "linked": [],
+  "access": "restricted",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@coreleaf/docs"],
+  "privatePackages": {
+    "version": true,
+    "tag": true
+  },
+  "format": false
+}

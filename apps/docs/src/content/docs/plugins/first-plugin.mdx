@@ -1,0 +1,147 @@
+---
+title: "Your first plugin"
+description: "Build a guestbook: a block, its settings, a public form and an island, packed as a zip and uploaded from the admin."
+sidebar:
+  order: 1
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+This guide builds a guestbook: a block that shows the latest signatures, a setting for the line above them, a public form to sign, and a small island that counts the characters left. You pack it as a zip, upload it from the admin, update it and roll it back.
+
+The guestbook is real code: it lives in [`fixtures/plugin-guestbook`](https://github.com/coreleaf-cms/coreleaf/tree/main/fixtures/plugin-guestbook), and the end-to-end test of phase 4 uploads it to a site and uses it. Every sample on this page is read from those files when the docs are built, so it is the code that is built and tested.
+
+<Aside>
+The fixture builds two editions, 1.0.0 and 1.1.0, from one source, to test an update; that is why its code asks for `edition` here and there. A plugin of yours has one edition: the version in its `plugin.json`.
+</Aside>
+
+## What a plugin is
+
+A plugin is an npm-style package with two manifests:
+
+- `package.json`, as for any package: its `name`, `version` and `"type": "module"`.
+- `plugin.json`, read and checked **before any of its code runs**: what the plugin is, what it may do, and what it brings (tables, settings, blocks, assets). The admin shows it to whoever installs the plugin.
+
+Its code is one ES module, the `entry` of `plugin.json`, whose default export is a `definePlugin({...})` from `@coreleaf/plugin-kit`. It runs in the server's process, with only what its permissions allow.
+
+## The manifest
+
+Start with who the plugin is and what it needs:
+
+<Excerpt
+  file="fixtures/plugin-guestbook/manifests/1.0.0/plugin.json"
+  keys={["name", "version", "engines", "entry", "label", "icon", "namespace", "permissions"]}
+/>
+
+- `name` and `version` must be the package's.
+- `engines.cms` is the range of CoreLeaf versions it runs on.
+- `icon` is how the Plugins screen shows it: a name from the [list of icons](/reference/manifests/), lucide's. A name the CMS does not have shows a plug, and `cms check` warns.
+- `namespace` prefixes what it adds to shared places: its block is `guestbook/book`, its island `guestbook-counter`.
+- `permissions` lists what it may do, from a [closed vocabulary](/reference/permissions/): its own tables, its own settings, and a public form. Anything it does not declare is denied.
+
+The [JSON Schema of `plugin.json`](/reference/manifests/) lets your editor check the file as you write it.
+
+## Its own table
+
+A plugin keeps its data in tables it declares; the CMS creates them, prefixed with the plugin's name, and changes them when an update changes the declaration:
+
+<Excerpt file="fixtures/plugin-guestbook/manifests/1.0.0/plugin.json" keys={["tables"]} />
+
+## Its settings
+
+Settings are declared too, with their types and bounds, so the admin can draw their form and the CMS can check every value before the plugin sees it:
+
+<Excerpt
+  file="fixtures/plugin-guestbook/manifests/1.0.0/plugin.json"
+  keys={["settings", "settingLabels", "settingDescriptions"]}
+/>
+
+Labels and descriptions are in English; `settingLabels` and `settingDescriptions` give their translations.
+
+## The block
+
+The manifest declares the block, its attributes and their form in the editor:
+
+<Excerpt file="fixtures/plugin-guestbook/manifests/1.0.0/plugin.json" keys={["blocks"]} />
+
+The code gives it a `load`, which reads what the block shows on the server, and a `render`, which draws it with Preact:
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="block" />
+
+- `ctx.context` is the plugin's context: its tables and its settings, because it declared them.
+- `ctx.tag("signatures")` tags the page in the page cache: the form below drops every page with that tag when someone signs, and only those.
+- `fallback` is what the block shows when `load` failed or timed out, or did not run for it: neutral, never the data, and nothing by default. A page drawn with it is not cached.
+- While the plugin is deactivated, its blocks are not shown at all; the content stays, and shows again when it is activated.
+- A block can be in content every page shows, such as a footer a theme keeps in a singleton. Its `load` then runs for every page that is not in the cache, so keep it fast: a second at most, and 30 loads a page in all. `ctx.private()` there keeps every page of the site out of the cache, and System says so.
+- The same block can show twice on a page. Its `render` gets `appearance`, its showing's number from 1: an id the block writes includes it when it is above 1, so no two showings share one.
+
+## The public form
+
+A form is declared in code: its fields as a Zod schema, its labels, a rate limit, and a handler that runs only after the CMS checked the request's origin, its rate and its size, the honeypot and the fields:
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="fields" />
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="form" />
+
+It is served at `/api/forms/<plugin>/<name>`. A browser without JavaScript posts it as a plain form and comes back to the page, at the fragment the handler gives; a script may ask for JSON instead.
+
+The rate limit is the form's own. Keep it to what a person would send:
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="names" />
+
+## The island
+
+The block works without JavaScript. An island adds behavior where a block asks for it: here, the characters left in the message. It is a Preact component, drawn on the server first, then hydrated in the browser:
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="island" />
+
+<Excerpt file="fixtures/plugin-guestbook/src/client/counter.ts" />
+
+Its browser bundle imports only Preact, which the page shares through its import map. The manifest lists it, and the block's stylesheet, under `assets`: the page loads them only where the block is.
+
+<Excerpt file="fixtures/plugin-guestbook/manifests/1.0.0/plugin.json" keys={["assets"]} />
+
+## Building
+
+A plugin is a package of its own, outside the site: `@coreleaf/plugin-kit`, `preact` and `zod` are its development dependencies, for its types and its build, with a bundler such as Vite. Build two ES modules: the server module, with `@coreleaf/plugin-kit`, Preact and Zod left out (the server shares them), and the island, with Preact left out. The fixture uses Vite:
+
+<Excerpt file="fixtures/plugin-guestbook/build.ts" region="vite" />
+
+Anything else your code imports must be bundled in: an uploaded plugin may import by name only what the server shares.
+
+## Checking and packing
+
+Check the package as the admin will, from your site's folder (`cms` comes with the site's `coreleaf`; with npm, `npx cms`):
+
+```sh
+pnpm exec cms check --upload path/to/your-plugin
+```
+
+It reads the manifests, checks them, and reads what every script imports. Then pack it:
+
+```sh
+pnpm exec cms pack path/to/your-plugin
+```
+
+The zip holds `package.json`, `plugin.json`, a README and license if there are, and what `files` of `package.json` lists, such as `["dist", "plugin.json", "styles.css"]`: files and folders by name, never patterns, and never dotfiles nor `node_modules`. A plugin without `files` is refused, so its sources never ship by accident. `cms pack` checks the zip as an upload and removes it if the check fails; `cli check` reads any zip the same way, and prints its files' hash, which names the version.
+
+## Installing it
+
+In the admin, **Plugins → Upload a plugin**. The dialog says what the plugin may do, in words, before anything of it runs. Install it, approve its permissions and activate it. Then add its block to a page from the editor.
+
+## Updating and rolling back
+
+Version 1.1.0 of the guestbook adds a column, a field for it, and a scheduled job, which needs a new permission:
+
+<Excerpt file="fixtures/plugin-guestbook/src/plugin.ts" region="jobs" />
+
+Upload it: the admin offers the update and says what it changes. A new permission waits for approval; without it, 1.0.0 keeps running. Once approved, the CMS changes the tables (copying them first), and the new version runs without a restart.
+
+**Roll back** returns to 1.0.0. When the update changed the tables, their copy comes back, and the dialog says how many records made since the update are lost. The site's content is never touched: a page edited after the update keeps its edit.
+
+## Where next
+
+- [Permissions](/reference/permissions/), [hooks](/reference/hooks/) and [API routes](/reference/api/): what a plugin can reach.
+- [The manifests' JSON Schemas](/reference/manifests/).
+- [ADR 0034](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0034-plugin-permissions-and-scoped-context.md) (permissions) and [ADR 0044](https://github.com/coreleaf-cms/coreleaf/blob/main/docs/adr/0044-installing-updating-and-rolling-back-plugins-and-themes.md) (uploads): why it works this way.

@@ -1,0 +1,7 @@
+{%- comment -%} A post's date, and the minutes it takes to read when they are given. {%- endcomment -%}
+{%- if entry.published_at or minutes -%}
+<p class="meta">
+  {%- if entry.published_at %}<span><time datetime="{{ entry.published_at }}">{{ entry.published_at | date }}</time></span>{% endif -%}
+  {%- if minutes %}<span>{% if minutes == 1 %}{{ "reading_time_one" | t }}{% else %}{{ "reading_time_other" | t: count: minutes }}{% endif %}</span>{% endif -%}
+</p>
+{%- endif -%}

@@ -1,0 +1,12 @@
+{
+  "main_menu": "Principal",
+  "welcome_file": "Esta es la portada de tu sitio. Para cambiarla, edita",
+  "welcome_admin": "Tu primera entrada se escribe en el admin.",
+  "open_admin": "Abrir el admin",
+  "empty": "Todavía no hay nada.",
+  "older": "Entradas anteriores",
+  "published_on": "Publicado el {date}",
+  "latest_posts": "Últimas entradas",
+  "not_found": "Página no encontrada",
+  "home": "Volver a la portada"
+}

@@ -1,0 +1,48 @@
+---
+title: "Settings and the site's identity"
+description: "What a site's admin changes without touching a template: the theme's settings, and the logo and social links every theme shares."
+sidebar:
+  order: 3
+---
+
+import Excerpt from "../../../components/Excerpt.astro";
+
+A template should not hold text that a site's admin will want to change: a footer note, a booking link, a hero image. A theme declares those as **settings**, and the admin edits them in **Appearance › Theme settings**, with no change to the theme's files.
+
+Two things are not a theme's settings, because they belong to the site and must survive a change of theme: its **logo** (Settings › General) and its **social links** (Settings › Social links). Every theme reads them as `site.logo` and `site.social`.
+
+## Declaring a setting
+
+Settings go in `theme.json`, with their labels and descriptions translated as the menu locations and tokens are. This step adds one to the `blank` starter's theme ([Your first theme](/themes/first-theme/)); its files are in [`fixtures/theme-steps/setting`](https://github.com/coreleaf-cms/coreleaf/tree/main/fixtures/theme-steps/setting), and a test applies them, checks the theme and renders it. Add these keys to `theme.json`:
+
+<Excerpt file="fixtures/theme-steps/setting/theme.json" />
+
+- A name is `snake_case`, as the template reads it: `settings.footer_note`.
+- The types are `text` (with `"admin": { "multiline": true }` for several lines), `url`, `boolean`, `select` and `media` for one image (`"accept": ["image/*"]`). A theme declares at most 32.
+- `default` is what the template reads until the admin saves a value. An image setting has no default and is never required: the template reads `nil` until one is chosen.
+- `cms check` refuses an invalid declaration, and warns when a template reads a `settings.x` that `theme.json` does not declare.
+
+## Reading it in a template
+
+The layout prints the note, or the site's name until the admin writes one:
+
+<Excerpt file="fixtures/theme-steps/setting/layout.liquid" />
+
+A value is escaped like any other: a setting is text, never markup. An image setting is an image, as `page.image` is: `{{ settings.hero | image_tag: class: "hero" }}`, or `nil`.
+
+## The site's logo and social links
+
+- `site.logo` is an image, or `nil`. A theme shows it in place of the site's name: `{% if site.logo %}<img src="{{ site.logo.src }}" alt="{{ site.name }}">{% else %}{{ site.name }}{% endif %}`.
+- `site.social` is a list of links in the order the admin gave them, each with `network` (`instagram`, `facebook`, `linkedin`, `x`, `youtube`, `tiktok`, `whatsapp` or `other`), `url` (always `https:`) and `label` (the name of an `other` link, `nil` otherwise). The theme decides how to show them, with icons or with names.
+
+The base theme in `themes/base` shows both, and its footer text is a multiline setting.
+
+## The site's icon
+
+A theme has nothing to do for the favicon. The site's **icon** (Settings › General) is an image of the library, best square and at least 512 pixels. The CMS makes square PNGs of it at 32, 180 and 512 pixels, cropped to the centre, and links them in every page's head: the browser tab's icon, and the icon a phone shows when the site is added to its home screen. They are served at `/icon-32.png`, `/apple-touch-icon.png` and `/icon-512.png`, and at `/favicon.ico` for browsers that ask for it. Without an icon there are no links, and those paths answer 404.
+
+## When a new version changes a setting
+
+Each setting is stored under its theme's name: switching themes and back keeps every value. When a new version of a theme no longer accepts a stored value (an option it dropped), the template reads the default, Appearance lists the value as ignored, and System counts it. The value stays stored, in case a later version accepts it again.
+
+A setting can be fixed in `cms.config.ts`, as `"theme.settings.<theme>.<name>"`: the admin then shows it read-only. The values are exported and imported with the site's configuration.

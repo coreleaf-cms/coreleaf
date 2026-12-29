@@ -1,0 +1,62 @@
+{
+  "$schema": "../../node_modules/coreleaf/schemas/theme.schema.json",
+  "name": "starter",
+  "version": "1.0.0",
+  "engines": {
+    "cms": ">=0.6.0"
+  },
+  "defaultLocale": "en",
+  "tokens": {
+    "colors": {
+      "background": "#fffdf8",
+      "text": "#1f2933",
+      "muted": "#52606d",
+      "accent": "#0b6e4f"
+    },
+    "spacing": {
+      "gap": "1.5rem"
+    },
+    "typography": {}
+  },
+  "tokenLabels": {
+    "colors": {
+      "background": {
+        "label": "Background",
+        "translations": {
+          "es": "Fondo"
+        }
+      },
+      "text": {
+        "label": "Text",
+        "translations": {
+          "es": "Texto"
+        }
+      },
+      "muted": {
+        "label": "Muted text",
+        "translations": {
+          "es": "Texto atenuado"
+        }
+      },
+      "accent": {
+        "label": "Accent",
+        "translations": {
+          "es": "Acento"
+        }
+      }
+    }
+  },
+  "menuLocations": {
+    "header": {
+      "label": "Header",
+      "translations": {
+        "es": "Cabecera"
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css"
+    }
+  ]
+}

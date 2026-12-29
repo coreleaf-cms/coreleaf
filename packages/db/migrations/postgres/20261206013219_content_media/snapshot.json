@@ -1,0 +1,382 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c967370e-0352-4d08-b326-6476fe79049e",
+  "prevIds": ["a67148da-f0d3-443d-9b27-0654b969a3b6"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "cms_content_media"],
+      "writes": [
+        "s|tbl|public.cms_content_media",
+        "n|tbl|public.cms_content_media",
+        "e|tbl|public.cms_content_media",
+        "n|rel|public.cms_content_media",
+        "n|type|public.cms_content_media",
+        "n|rel|public.cms_content_media_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_content_media", "cms_content_media_media_idx"],
+      "writes": [
+        "s|idx|public.cms_content_media_media_idx",
+        "n|idx|public.cms_content_media_media_idx",
+        "e|idx|public.cms_content_media_media_idx",
+        "n|rel|public.cms_content_media_media_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|col|public.cms_content_media.media_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "cms_content_media", "cms_content_media_entry_idx"],
+      "writes": [
+        "s|idx|public.cms_content_media_entry_idx",
+        "n|idx|public.cms_content_media_entry_idx",
+        "e|idx|public.cms_content_media_entry_idx",
+        "n|rel|public.cms_content_media_entry_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|col|public.cms_content_media.entry_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "cms_content_media",
+        "cms_content_media_singleton_idx"
+      ],
+      "writes": [
+        "s|idx|public.cms_content_media_singleton_idx",
+        "n|idx|public.cms_content_media_singleton_idx",
+        "e|idx|public.cms_content_media_singleton_idx",
+        "n|rel|public.cms_content_media_singleton_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|col|public.cms_content_media.singleton",
+        "n|col|public.cms_content_media.locale"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_content_media"],
+      "writes": [
+        "s|fk|public.cms_content_media.cms_content_media_media_id_cms_media_id_fkey",
+        "n|fk|public.cms_content_media.cms_content_media_media_id_cms_media_id_fkey",
+        "e|fk|public.cms_content_media.cms_content_media_media_id_cms_media_id_fkey",
+        "n|con|public.cms_content_media.cms_content_media_media_id_cms_media_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|tbl|public.cms_media",
+        "n|sch|public",
+        "n|col|public.cms_content_media.media_id",
+        "n|col|public.cms_media.id",
+        "e|uniqueness|public.cms_media.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_content_media"],
+      "writes": [
+        "s|fk|public.cms_content_media.cms_content_media_entry_id_cms_entries_id_fkey",
+        "n|fk|public.cms_content_media.cms_content_media_entry_id_cms_entries_id_fkey",
+        "e|fk|public.cms_content_media.cms_content_media_entry_id_cms_entries_id_fkey",
+        "n|con|public.cms_content_media.cms_content_media_entry_id_cms_entries_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|tbl|public.cms_entries",
+        "n|sch|public",
+        "n|col|public.cms_content_media.entry_id",
+        "n|col|public.cms_entries.id",
+        "e|uniqueness|public.cms_entries.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "cms_content_media"],
+      "writes": [
+        "s|fk|public.cms_content_media.cms_content_media_singleton_cms_singletons_slug_fkey",
+        "n|fk|public.cms_content_media.cms_content_media_singleton_cms_singletons_slug_fkey",
+        "e|fk|public.cms_content_media.cms_content_media_singleton_cms_singletons_slug_fkey",
+        "n|con|public.cms_content_media.cms_content_media_singleton_cms_singletons_slug_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cms_content_media",
+        "n|sch|public",
+        "n|tbl|public.cms_singletons",
+        "n|sch|public",
+        "n|col|public.cms_content_media.singleton",
+        "n|col|public.cms_singletons.slug",
+        "e|uniqueness|public.cms_singletons.slug"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cms_content_media",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "media_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "entry_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "singleton",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "locale",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "column_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_media_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "media_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_entry_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "entry_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_singleton_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "singleton",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "locale",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_media_id_cms_media_id_fkey",
+        "nameExplicit": false,
+        "columns": ["media_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_media",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_entry_id_cms_entries_id_fkey",
+        "nameExplicit": false,
+        "columns": ["entry_id"],
+        "schemaTo": "public",
+        "tableTo": "cms_entries",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_singleton_cms_singletons_slug_fkey",
+        "nameExplicit": false,
+        "columns": ["singleton"],
+        "schemaTo": "public",
+        "tableTo": "cms_singletons",
+        "columnsTo": ["slug"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cms_content_media",
+        "name": "cms_content_media_owner_check",
+        "value": "(\"entry_id\" is null) <> (\"singleton\" is null)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

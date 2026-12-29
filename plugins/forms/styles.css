@@ -1,0 +1,48 @@
+/* The forms plugin's block (ADR 0036): layout only, colors and type from the theme's tokens. */
+.cms-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 1rem);
+  max-width: 40rem;
+}
+.cms-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.cms-form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.cms-form-help {
+  margin: 0;
+  font-size: 0.875em;
+}
+/* Shown when a plain form came back with its fragment: no script needed. */
+.cms-form-sent {
+  display: none;
+}
+.cms-form-sent:target {
+  display: block;
+}
+/* The island's state (ADR 0029): sent without leaving the page. */
+.cms-form[data-sent] .cms-form-sent {
+  display: block;
+}
+/* What the server refused: said in words, marked by weight and a rule, not by colour alone. */
+.cms-form-problem,
+.cms-form-alert {
+  margin: 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-text, currentColor);
+  color: var(--color-text, inherit);
+  font-weight: 600;
+}
+.cms-form-problem {
+  font-size: 0.875em;
+}
+.cms-form [aria-invalid="true"] {
+  outline: 2px solid var(--color-text, currentColor);
+  outline-offset: 1px;
+}

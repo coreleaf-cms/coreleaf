@@ -1,0 +1,241 @@
+{
+  "engines": {
+    "cms": ">=0.2.0"
+  },
+  "defaultLocale": "en",
+  "islands": {
+    "menu-toggle": {
+      "script": "./islands/menu-toggle.js"
+    }
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "surface": "#f5f5f4",
+      "text": "#1c1917",
+      "muted": "#57534e",
+      "primary": "#1d4ed8",
+      "on-primary": "#ffffff",
+      "border": "#d6d3d1",
+      "focus": "#1d4ed8"
+    },
+    "spacing": {
+      "xs": "0.25rem",
+      "s": "0.5rem",
+      "m": "1rem",
+      "l": "1.5rem",
+      "xl": "3rem",
+      "measure": "42rem",
+      "wide": "64rem"
+    },
+    "typography": {
+      "body": {
+        "font": "sans",
+        "weight": 400
+      },
+      "heading": {
+        "font": "sans",
+        "weight": 700
+      },
+      "code": {
+        "font": "mono"
+      }
+    }
+  },
+  "tokenLabels": {
+    "colors": {
+      "background": {
+        "label": "Background",
+        "translations": {
+          "es": "Fondo"
+        }
+      },
+      "surface": {
+        "label": "Surface",
+        "translations": {
+          "es": "Superficie"
+        }
+      },
+      "text": {
+        "label": "Text",
+        "translations": {
+          "es": "Texto"
+        }
+      },
+      "muted": {
+        "label": "Muted text",
+        "translations": {
+          "es": "Texto atenuado"
+        }
+      },
+      "primary": {
+        "label": "Primary",
+        "translations": {
+          "es": "Principal"
+        }
+      },
+      "on-primary": {
+        "label": "Text on primary",
+        "translations": {
+          "es": "Texto sobre el principal"
+        }
+      },
+      "border": {
+        "label": "Border",
+        "translations": {
+          "es": "Borde"
+        }
+      },
+      "focus": {
+        "label": "Focus ring",
+        "translations": {
+          "es": "Anillo de foco"
+        }
+      }
+    },
+    "spacing": {
+      "xs": {
+        "label": "Extra small space",
+        "translations": {
+          "es": "Espacio muy pequeño"
+        }
+      },
+      "s": {
+        "label": "Small space",
+        "translations": {
+          "es": "Espacio pequeño"
+        }
+      },
+      "m": {
+        "label": "Medium space",
+        "translations": {
+          "es": "Espacio mediano"
+        }
+      },
+      "l": {
+        "label": "Large space",
+        "translations": {
+          "es": "Espacio grande"
+        }
+      },
+      "xl": {
+        "label": "Extra large space",
+        "translations": {
+          "es": "Espacio muy grande"
+        }
+      },
+      "measure": {
+        "label": "Reading width",
+        "translations": {
+          "es": "Ancho de lectura"
+        }
+      },
+      "wide": {
+        "label": "Wide width",
+        "translations": {
+          "es": "Ancho amplio"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "label": "Body text",
+        "translations": {
+          "es": "Texto"
+        }
+      },
+      "heading": {
+        "label": "Headings",
+        "translations": {
+          "es": "Títulos"
+        }
+      },
+      "code": {
+        "label": "Code",
+        "translations": {
+          "es": "Código"
+        }
+      }
+    }
+  },
+  "fonts": {
+    "sans": {
+      "kind": "system",
+      "label": "System sans-serif",
+      "stack": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "Noto Sans",
+        "sans-serif"
+      ],
+      "translations": {
+        "es": "Sans-serif del sistema"
+      }
+    },
+    "mono": {
+      "kind": "system",
+      "label": "System monospace",
+      "stack": ["ui-monospace", "SF Mono", "Menlo", "Consolas", "Liberation Mono", "monospace"],
+      "translations": {
+        "es": "Monoespaciada del sistema"
+      }
+    }
+  },
+  "menuLocations": {
+    "header": {
+      "label": "Header",
+      "translations": {
+        "es": "Cabecera"
+      }
+    },
+    "footer": {
+      "label": "Footer",
+      "translations": {
+        "es": "Pie"
+      }
+    }
+  },
+  "namedTemplates": {
+    "pages": {
+      "full-width": {
+        "label": "Full width",
+        "translations": {
+          "es": "Ancho completo"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "./styles.css"
+    },
+    {
+      "path": "./islands/menu-toggle.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "footer_text",
+      "label": "Footer text",
+      "type": "text",
+      "admin": {
+        "multiline": true
+      },
+      "description": "Shown in the footer, under its menu. Line breaks are kept."
+    }
+  ],
+  "settingLabels": {
+    "footer_text": {
+      "es": "Texto del pie"
+    }
+  },
+  "settingDescriptions": {
+    "footer_text": {
+      "es": "Se muestra en el pie, bajo su menú. Se respetan los saltos de línea."
+    }
+  }
+}

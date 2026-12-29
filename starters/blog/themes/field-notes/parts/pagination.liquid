@@ -1,0 +1,13 @@
+{%- comment -%} Previous and next, and the page numbers; the current one marked. {%- endcomment -%}
+{%- if listing.pages > 1 -%}
+<nav class="pagination" aria-label="{{ "pagination" | t }}">
+  <ul class="pagination-list">
+    {%- if listing.previous_url %}<li><a href="{{ listing.previous_url }}" rel="prev">{{ "previous" | t }}</a></li>{% endif -%}
+    {%- for link in listing.pagination -%}
+    <li>{% if link %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %} aria-label="{{ "page_number" | t: page: link.number }}">{{ link.number }}</a>{% else %}<span aria-hidden="true">…</span>{% endif %}</li>
+    {%- endfor -%}
+    {%- if listing.next_url %}<li><a href="{{ listing.next_url }}" rel="next">{{ "next" | t }}</a></li>{% endif -%}
+  </ul>
+  <p class="pagination-status">{{ "page_of" | t: page: listing.page, pages: listing.pages }}</p>
+</nav>
+{%- endif -%}

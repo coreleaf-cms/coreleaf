@@ -1,0 +1,37 @@
+{
+  "name": "@coreleaf/plugin-kit",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Authoring API: defineCollection, defineSingleton, defineTaxonomy, defineConfig, definePlugin, defineBlock and defineIsland.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*",
+    "preact": "11.2.0"
+  },
+  "dependencies": {
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "@coreleaf/sdk": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "preact": "11.2.0"
+  }
+}

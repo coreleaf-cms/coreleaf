@@ -1,0 +1,45 @@
+{
+  "name": "@coreleaf/db",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Data layer on Drizzle: core tables for SQLite and Postgres, and their migrations.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "development": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "migrations",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate --config drizzle.sqlite.config.ts --name core && drizzle-kit generate --config drizzle.postgres.config.ts --name core"
+  },
+  "devDependencies": {
+    "@better-auth/core": "1.7.29",
+    "@better-auth/test-utils": "1.7.29",
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/node": "26.6.11",
+    "drizzle-kit": "1.0.0-rc.6"
+  },
+  "dependencies": {
+    "@coreleaf/schema": "workspace:*",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "1.0.0-rc.6",
+    "postgres": "4.2.0",
+    "zod": "4.6.7"
+  }
+}

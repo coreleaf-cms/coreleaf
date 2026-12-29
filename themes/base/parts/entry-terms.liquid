@@ -1,0 +1,22 @@
+{%- comment -%} The terms a post is classified with, per taxonomy, each linked to its page. {%- endcomment -%}
+{%- assign shown = false -%}
+{%- for pair in entry.terms -%}
+  {%- if pair[1].size > 0 %}{% assign shown = true %}{% endif -%}
+{%- endfor -%}
+{%- if shown -%}
+<dl class="entry-terms">
+  {%- for pair in entry.terms -%}
+    {%- assign terms = pair[1] -%}
+    {%- if terms.size > 0 -%}
+    {%- assign key = "taxonomy." | append: pair[0] -%}
+    {%- assign label = key | t -%}
+    <dt>{% if label == key %}{{ pair[0] }}{% else %}{{ label }}{% endif %}</dt>
+    <dd><ul>
+      {%- for term in terms -%}
+      <li>{% if term.url %}<a href="{{ term.url }}">{{ term.name }}</a>{% else %}{{ term.name }}{% endif %}</li>
+      {%- endfor -%}
+    </ul></dd>
+    {%- endif -%}
+  {%- endfor -%}
+</dl>
+{%- endif -%}

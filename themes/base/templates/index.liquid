@@ -1,0 +1,13 @@
+{%- comment -%} Whatever no other template takes: an entry's fields, a listing, or the 404. {%- endcomment -%}
+{%- if page -%}
+  {%- render "fields-article", entry: page -%}
+{%- elsif listing -%}
+  {%- if listing.label -%}
+    {%- assign heading = listing.label -%}
+  {%- else -%}
+    {%- assign heading = "blog" | t -%}
+  {%- endif -%}
+  {%- render "listing", listing: listing, path: request.path, heading: heading -%}
+{%- else -%}
+  {%- render "not-found", site: site -%}
+{%- endif -%}

@@ -1,0 +1,21 @@
+---
+// A sample of a guide, read from the repository when the docs are built (ADR 0050).
+import { Code } from "@astrojs/starlight/components";
+import { excerpt } from "../lib/excerpt.ts";
+
+interface Props {
+  /** The file, from the repository's root. */
+  file: string;
+  /** A `// #region <name>` of it. */
+  region?: string;
+  /** Some top-level keys of a JSON file. */
+  keys?: string[];
+  lang?: string;
+  mark?: string | string[];
+}
+
+const { file, region, keys, lang, mark } = Astro.props;
+const code = excerpt(file, { region, keys });
+---
+
+<Code code={code} lang={lang ?? file.split(".").at(-1) ?? "text"} title={file} mark={mark} />

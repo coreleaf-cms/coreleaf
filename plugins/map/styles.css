@@ -1,0 +1,31 @@
+/* The map block (phase 4 step 5c). Static: the place and its link. With a
+   provider: a canvas above them, filled by the island; the attribution below. */
+.map-block {
+  margin: var(--cms-spacing-md, 1rem) 0;
+}
+
+.map-block-canvas {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  min-height: 12rem;
+  background: #e5e7eb;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.map-block-caption {
+  margin-top: 0.5rem;
+}
+
+.map-block-attribution {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.map-block-marker {
+  background: #1d4ed8;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #1d4ed8;
+}

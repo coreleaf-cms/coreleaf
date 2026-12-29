@@ -1,0 +1,10 @@
+<h1>{{ site.name }}</h1>
+{%- if site.tagline %}<p class="tagline">{{ site.tagline }}</p>{% endif -%}
+{%- for entry in listing.items -%}
+  {%- render "entry-card", entry: entry -%}
+{%- else -%}
+  {%- comment %}Shown until the first post is published: replace it with your own words.{% endcomment %}
+  <p>{{ "welcome_file" | t }} <code>themes/starter/templates/home.liquid</code></p>
+  <p>{{ "welcome_admin" | t }} <a href="{{ site.url }}/admin">{{ "open_admin" | t }}</a></p>
+{%- endfor -%}
+{%- if listing.next_url %}<a href="{{ listing.next_url }}" rel="next">{{ "older" | t }}</a>{% endif -%}

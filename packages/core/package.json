@@ -1,0 +1,44 @@
+{
+  "name": "@coreleaf/core",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Internal package of CoreLeaf: no stable API. Headless CMS engine without HTTP: collections, entries, hooks and plugins.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@coreleaf/db": "workspace:*",
+    "@coreleaf/plugin-kit": "workspace:*",
+    "@coreleaf/render": "workspace:*",
+    "@coreleaf/schema": "workspace:*",
+    "aws4fetch": "1.0.20",
+    "es-module-lexer": "2.3.2",
+    "hookable": "6.1.2",
+    "semver": "7.8.6",
+    "yauzl": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@coreleaf/tsconfig": "workspace:*",
+    "@types/semver": "7.8.0",
+    "@types/yauzl": "3.4.0"
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.6"
+  }
+}

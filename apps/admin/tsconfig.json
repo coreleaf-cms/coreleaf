@@ -1,0 +1,17 @@
+{
+  "extends": "@coreleaf/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"]
+  },
+  "include": [
+    "src",
+    "e2e",
+    "spike",
+    "scripts",
+    "vite.config.ts",
+    "theme-boot.ts",
+    "playwright.config.ts"
+  ]
+}
