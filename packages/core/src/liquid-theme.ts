@@ -526,6 +526,11 @@ const RAW_FILTER = /\|\s*raw\b/g;
 const TRANSLATED = /(["'])([^"'\n]+)\1\s*\|\s*t\b/g;
 /** `"./path" | asset_url`, a file of the theme a template links to. */
 const ASSET_LINKED = /(["'])([^"'\n]+)\1\s*\|\s*asset_url\b/g;
+/** The options of an `image_tag`, up to the next filter or the end of its output. */
+const IMAGE_TAG = /\|\s*image_tag\s*:([^|}%]*)/g;
+/** A literal option of a filter: `name: "value"`. */
+const literalOption = (options: string, name: string): string | null =>
+  new RegExp(`\\b${name}\\s*:\\s*(["'])([^"'\\n]*)\\1`).exec(options)?.[2] ?? null;
 
 const lineOf = (source: string, offset: number) => source.slice(0, offset).split("\n").length;
 
@@ -791,6 +796,34 @@ export function compileLiquidTheme(
           lineOf(source, match.index),
         ),
       );
+    }
+  }
+
+  // `image_tag`'s priority: one of HTML's values, and never "high" on an image loaded lazily.
+  for (const [path, source] of files) {
+    if (path.startsWith("locales/")) continue;
+    for (const match of source.matchAll(IMAGE_TAG)) {
+      const options = match[1] ?? "";
+      const priority = literalOption(options, "fetchpriority");
+      const line = lineOf(source, match.index);
+      if (priority !== null && !["high", "low", "auto"].includes(priority)) {
+        warnings.push(
+          problem(
+            path,
+            `image_tag's fetchpriority "${priority}" is ignored: write "high", "low" or "auto"`,
+            line,
+          ),
+        );
+      }
+      if (priority === "high" && literalOption(options, "loading") === "lazy") {
+        warnings.push(
+          problem(
+            path,
+            'image_tag asks for fetchpriority "high" and loading "lazy": the browser waits to load an image it should load first. Remove loading: "lazy" from the page\'s main image',
+            line,
+          ),
+        );
+      }
     }
   }
 

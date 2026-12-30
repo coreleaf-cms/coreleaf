@@ -71,7 +71,7 @@ And a post:
 <Excerpt file="starters/blank/themes/starter/templates/single.liquid" />
 
 - `page.body` is the entry's rich text, already rendered: the one value printed without escaping, because the core made it.
-- `image_tag` writes a whole `<img>`, with its `srcset`, its `sizes`, its alternative text and its size.
+- `image_tag` writes a whole `<img>`, with its `srcset`, its `sizes`, its alternative text and its size. Images load lazily; `fetchpriority: "high"` loads the page's main image first.
 - `date` shows a date in the site's language and time zone.
 - `page.listing_url` is the page that lists every post: the front page or the posts page, as Reading sets it. It is `nil` when there is none, so the link only shows when it leads somewhere.
 

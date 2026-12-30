@@ -322,6 +322,25 @@ describe("A Liquid theme, compiled", () => {
     );
   });
 
+  it("warns of image_tag's priority: an unknown value, and high on a lazy image", () => {
+    const result = compile({
+      ...GOOD,
+      "templates/index.liquid": [
+        '{{ page.image | image_tag: sizes: "(min-width: 40rem) 40rem, 100vw", fetchpriority: "high" }}',
+        '{{ page.image | image_tag: fetchpriority: "high", loading: "lazy" }}',
+        '{{ page.image | image_tag: fetchpriority: "urgent" }}',
+        '{{ page.image | image_tag: fetchpriority: "low", loading: "lazy" }}',
+      ].join("\n"),
+    });
+    expect(result.theme).not.toBeNull();
+    expect(result.warnings.map((found) => `${found.file}:${found.line}: ${found.message}`)).toEqual(
+      [
+        'templates/index.liquid:2: image_tag asks for fetchpriority "high" and loading "lazy": the browser waits to load an image it should load first. Remove loading: "lazy" from the page\'s main image',
+        'templates/index.liquid:3: image_tag\'s fetchpriority "urgent" is ignored: write "high", "low" or "auto"',
+      ],
+    );
+  });
+
   it("warns that the default locale's strings are missing when a template translates", () => {
     const { "locales/en.json": _, ...rest } = GOOD;
     const result = compile(rest);

@@ -13,7 +13,7 @@
     {%- render "entry-meta", entry: post, minutes: minutes %}
   </header>
   {%- if post.image %}
-  <figure class="post-cover plate rise">{{ post.image | image_tag: sizes: "(min-width: 64rem) 60rem, 100vw", loading: "eager" }}</figure>
+  <figure class="post-cover plate rise">{{ post.image | image_tag: sizes: "(min-width: 64rem) 60rem, 100vw", fetchpriority: "high" }}</figure>
   {%- endif %}
   {%- if post.body %}
   <div class="prose">{{ post.body }}</div>

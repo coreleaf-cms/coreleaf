@@ -210,13 +210,17 @@ export function imageUrl(value: unknown, width?: unknown): string {
 }
 
 const LOADING = ["lazy", "eager"] as const;
+/** The values of `fetchpriority` (HTML): anything else writes none. */
+export const FETCH_PRIORITIES = ["high", "low", "auto"] as const;
 
 /**
  * `{{ post.image | image_tag: sizes: "(min-width: 48rem) 42rem, 100vw", class: "cover" }}`:
  * an `<img>` with its `src`, `srcset`, `sizes`, size and alternative text,
  * lazy unless `loading: "eager"`. Named options: `sizes` (`100vw` by
- * default), `class`, `alt` (the image's own by default), `loading`. Every
- * value is escaped; nothing for what is not an image.
+ * default), `class`, `alt` (the image's own by default), `loading`,
+ * `fetchpriority` (`high`, `low` or `auto`: the page's main image is
+ * `high`, and then eager unless `loading` says otherwise). Every value is
+ * escaped; nothing for what is not an image.
  */
 export function imageTag(value: unknown, options: Readonly<Record<string, unknown>>): SafeHtml {
   const image = imageOf(value);
@@ -225,7 +229,18 @@ export function imageTag(value: unknown, options: Readonly<Record<string, unknow
     const option = options[name];
     return typeof option === "string" ? option : null;
   };
-  const loading = text("loading");
+  const priority = text("fetchpriority");
+  const fetchPriority =
+    priority !== null && (FETCH_PRIORITIES as readonly string[]).includes(priority)
+      ? priority
+      : null;
+  const written = text("loading");
+  const loading =
+    written !== null && (LOADING as readonly string[]).includes(written)
+      ? written
+      : fetchPriority === "high"
+        ? "eager"
+        : "lazy";
   const attributes: [string, string][] = [["src", image.src]];
   if (image.srcset !== null) {
     attributes.push(["srcset", image.srcset], ["sizes", text("sizes") ?? "100vw"]);
@@ -235,13 +250,9 @@ export function imageTag(value: unknown, options: Readonly<Record<string, unknow
   if (image.height !== null) attributes.push(["height", String(image.height)]);
   const className = text("class");
   if (className !== null && className !== "") attributes.push(["class", className]);
-  attributes.push(
-    [
-      "loading",
-      loading !== null && (LOADING as readonly string[]).includes(loading) ? loading : "lazy",
-    ],
-    ["decoding", "async"],
-  );
-  const written = attributes.map(([name, text]) => `${name}="${escapeHtml(text)}"`).join(" ");
-  return SafeHtml.trusted(`<img ${written}>`);
+  attributes.push(["loading", loading]);
+  if (fetchPriority !== null) attributes.push(["fetchpriority", fetchPriority]);
+  attributes.push(["decoding", "async"]);
+  const html = attributes.map(([name, text]) => `${name}="${escapeHtml(text)}"`).join(" ");
+  return SafeHtml.trusted(`<img ${html}>`);
 }

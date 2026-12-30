@@ -4,7 +4,7 @@
   {%- assign published = page.published_at | date %}
   <p class="meta">{{ "published_on" | t: date: published }}</p>
   {%- endif %}
-  {%- if page.image %}{{ page.image | image_tag: sizes: "(min-width: 40rem) 40rem, 100vw" }}{% endif %}
+  {%- if page.image %}{{ page.image | image_tag: sizes: "(min-width: 40rem) 40rem, 100vw", fetchpriority: "high" }}{% endif %}
   {{ page.body }}
 </article>
 {%- comment %} The page that lists every post: `nil` when there is none. {% endcomment %}

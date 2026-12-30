@@ -109,6 +109,10 @@ describe("the blog starter", { timeout: 30_000 }, () => {
     const post = await page(server, "/edit-this-post");
     expect(post.status).toBe(200);
     expect(post.html).toContain('class="standfirst"');
+    // Its cover is the page's main image: asked for first.
+    expect(post.html).toMatch(
+      /<figure class="post-cover[^"]*"><img [^>]*loading="eager" fetchpriority="high"/,
+    );
     expect(post.html).toMatch(/\d+ min read|1 min read/);
     // Its previous and next posts by date, in place of the newest ones.
     expect(post.html).toMatch(/<a class="pager-link" href="\/[a-z-]+" rel="prev"><small>Previous</);

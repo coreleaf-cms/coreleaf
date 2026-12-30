@@ -469,4 +469,16 @@ describe("The image filters", () => {
       'class="&#34;&gt;&lt;script&gt;"',
     );
   });
+
+  it("asks for a priority: high loads eagerly unless the author says lazy; an unknown one writes none", () => {
+    const tag = (options: string) => render(`{{ i | image_tag: ${options} }}`, { i: image });
+    expect(tag('fetchpriority: "high"')).toContain('loading="eager" fetchpriority="high"');
+    expect(tag('fetchpriority: "high", loading: "lazy"')).toContain(
+      'loading="lazy" fetchpriority="high"',
+    );
+    expect(tag('fetchpriority: "low"')).toContain('loading="lazy" fetchpriority="low"');
+    expect(tag('fetchpriority: "auto"')).toContain('fetchpriority="auto"');
+    expect(tag('fetchpriority: "urgent"')).not.toContain("fetchpriority");
+    expect(tag('sizes: "50vw"')).not.toContain("fetchpriority");
+  });
 });

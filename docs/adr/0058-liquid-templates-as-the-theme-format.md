@@ -148,3 +148,12 @@ The logo and a theme's image settings hold the id of a media item. Such a settin
 - A named relation is expanded as `expand` does, one query per target collection; named term fields' terms come in one query for every summary. The summaries of those relations carry no fields in turn.
 - Rich text is never one: a summary is not where a body is rendered. Internal fields are never one ([ADR 0043](0043-internal-fields.md)), and a name the collection does not have is `nil`.
 - Every summary has `fields`, empty unless its query names them.
+
+## Amendment (2026-12-30, 0.6.1): an image's priority
+
+`image_tag` takes `fetchpriority` (`high`, `low` or `auto`, as HTML has it;
+anything else writes none). `high` is for the page's main image, and makes it
+eager unless the theme writes `loading` itself: what the author writes is
+respected, and `cms check` warns of `high` with `loading: "lazy"`, which makes
+the browser wait for the image it should load first, and of an unknown value.
+The starters' main images use `high`.

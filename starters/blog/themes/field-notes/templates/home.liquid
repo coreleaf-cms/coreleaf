@@ -17,7 +17,7 @@
 {%- assign lead = items.first -%}
 <section class="lead">
   {%- if lead.image %}
-  <div class="plate rise">{{ lead.image | image_tag: sizes: "(min-width: 72rem) 37rem, (min-width: 45rem) 52vw, 100vw", loading: "eager" }}</div>
+  <div class="plate rise">{{ lead.image | image_tag: sizes: "(min-width: 72rem) 37rem, (min-width: 45rem) 52vw, 100vw", fetchpriority: "high" }}</div>
   {%- endif %}
   <div class="lead-text rise">
     {%- render "topic", entry: lead %}
