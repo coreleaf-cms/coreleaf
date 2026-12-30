@@ -748,6 +748,14 @@ async function testImage(site: string, registry: string): Promise<string[]> {
       problems.push(
         `after recreating the container, the admin's sign-in answered ${signIn.status}`,
       );
+    if (problems.length === 0) {
+      const bytes = Number(
+        (await docker(["image", "inspect", "--format", "{{.Size}}", tag])).output.trim(),
+      );
+      console.log(
+        `The blog site's image (${(bytes / 1e6).toFixed(0)} MB) stopped cleanly on SIGTERM and kept its content, a picture and the admin's sign-in when its container was recreated.`,
+      );
+    }
     return problems;
   } finally {
     await removeAll();

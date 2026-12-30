@@ -1,0 +1,17 @@
+# For Cloudflare in front of Dokploy's Traefik: added to the entry points that
+# Traefik's static configuration already has (/etc/dokploy/traefik/traefik.yml,
+# in Dokploy's Traefik File System), then Traefik reloaded. Traefik then keeps
+# the X-Forwarded-For that Cloudflare sends and appends Cloudflare's address;
+# without it, Traefik drops the header and every visitor looks like Cloudflare.
+entryPoints:
+  web:
+    # #region entrypoints
+    forwardedHeaders:
+      trustedIPs:
+        # Cloudflare's ranges, one line each, from `sh steps.sh ranges`.
+        - "<a range>"
+    # #endregion entrypoints
+  websecure:
+    forwardedHeaders:
+      trustedIPs:
+        - "<a range>"

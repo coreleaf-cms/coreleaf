@@ -1,0 +1,129 @@
+---
+title: "Deploy with Dokploy"
+description: "A site on a Dokploy server, built from its own Dockerfile: the variables, the volume, the domain, one container at a time, the proxies to trust with and without Cloudflare, updating, going back, and moving a local site to the server."
+sidebar:
+  order: 2.5
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Excerpt from "../../../components/Excerpt.astro";
+
+[Dokploy](https://dokploy.com) builds a site from its Git repository with the site's own `Dockerfile` and runs it behind Traefik. This guide sets up one site: one container, one volume for everything the site writes, its secrets in Dokploy and never in the image. The commands on the Dokploy server are in `deploy/dokploy/steps.sh`, run as root; each section shows the ones it needs.
+
+## The image
+
+`create-coreleaf` writes a `Dockerfile` and a `.dockerignore` into every new site. The `Dockerfile` installs the site's dependencies from its lockfile, without development tools, on `node:24-slim`, and runs the server as the `node` user:
+
+<Excerpt file="packages/create-coreleaf/docker/Dockerfile.pnpm" lang="dockerfile" />
+
+A site made with npm installs with `npm ci --omit=dev` instead, and needs no pnpm. The `.dockerignore` keeps the secrets and the data out of the image:
+
+<Excerpt file="packages/create-coreleaf/docker/dockerignore" lang="text" />
+
+The theme, `cms.config.ts`, `config/` (the configuration exported from the admin) and `content/` are in the image: change them in the repository and deploy. Everything the site writes goes to `/data`: the database, the media, and the plugins and themes uploaded from the admin.
+
+**A site made with CoreLeaf 0.6.0** has neither file. Copy [`Dockerfile.pnpm`](https://github.com/coreleaf-cms/coreleaf/blob/main/packages/create-coreleaf/docker/Dockerfile.pnpm) (or [`Dockerfile.npm`](https://github.com/coreleaf-cms/coreleaf/blob/main/packages/create-coreleaf/docker/Dockerfile.npm), for a site with a `package-lock.json`) to the site's folder as `Dockerfile`, and [`dockerignore`](https://github.com/coreleaf-cms/coreleaf/blob/main/packages/create-coreleaf/docker/dockerignore) as `.dockerignore`.
+
+## The application
+
+In Dokploy, create an **Application** in a project, then:
+
+1. **Provider:** the site's Git repository and branch. **Build Type:** Dockerfile, with `Dockerfile` as its path.
+2. **Environment:** the site's variables, never in the repository nor in the image:
+   - `CMS_BASE_URL`: the site's address, such as `https://www.example.com`.
+   - `CMS_AUTH_SECRET` and `CMS_ENCRYPTION_KEY`: a new site generates them with the commands in its `.env.example`. A site moved from your machine uses the ones in its `.env`, and `CMS_ENCRYPTION_KEY` must be that one: another cannot read the secrets typed in the admin. Keep a copy of it outside the server.
+   - The optional ones, for media in a bucket, mail or scheduled backups, as in [Running in production](/coreleaf/sites/production/#the-environment).
+3. **Advanced → Mounts:** a **Volume Mount**, with a name of your choice (such as `my-site-data`) and `/data` as its mount path.
+4. **Domains:** the site's host, **Container Port** `3000`, HTTPS on, with Let's Encrypt. Leave **Advanced → Ports** empty: Traefik is the only way in, and a published port would let anyone bypass it.
+5. **Advanced → Swarm Settings → Update Config:** one container at a time, the old one stopped before the new one starts:
+
+```json
+{
+  "Parallelism": 1,
+  "Order": "stop-first",
+  "FailureAction": "pause"
+}
+```
+
+Keep one replica, the default. Do not paste Dokploy's sample **Health Check**: it calls `curl`, which the image does not have, and the image already has its own, against `/api/health`.
+
+<Aside type="caution" title="Why a deploy has a few seconds of downtime">
+The database is a SQLite file in the volume, and one server process may use it at a time. With "start-first", the new container would start beside the old one on the same file, and the new one migrates the database when its version needs it, while the old one is still writing. With "stop-first", the old container closes the database and exits, then the new one starts: the site does not answer for those seconds, as when the server restarts. Never run two replicas for the same reason. "pause" rather than "rollback": if the new version already migrated the database, starting the previous one on it would not be safe. Going back is [a step of its own](#going-back).
+</Aside>
+
+Then **Deploy**. The first start finds no users and writes the installer's link to the application's **Logs**: `Install the site at https://…/admin/install#token=…`. Open it and create the administrator. The link works until it expires or the container restarts; after a restart, the logs have a new one.
+
+## The proxies to trust
+
+The sign-in, the installer and the forms limit attempts by the visitor's address. Behind Traefik, every connection comes from Traefik's address on `dokploy-network`, so until the server trusts that network, every visitor shares one limit. Find its subnet on the Dokploy server:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="network" lang="sh" />
+
+Put it in the site's `cms.config.ts`, then commit and deploy:
+
+<Excerpt file="deploy/dokploy/cms.config.ts" region="server" lang="ts" />
+
+The server then reads the visitor's address from the `X-Forwarded-For` that Traefik appends, and from nothing else. Check it in the running container, with `SERVICE` set to the application's **App Name** in Dokploy. The second line says what is trusted:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="config-check" lang="sh" />
+
+## With Cloudflare in front
+
+With the domain's DNS record proxied by Cloudflare (the orange cloud), set Cloudflare's SSL/TLS mode to **Full (strict)**, as [Dokploy's Cloudflare guide](https://docs.dokploy.com/docs/core/domains/cloudflare) explains. The visitor is then two hops away, and both need trusting:
+
+- **Traefik** drops an `X-Forwarded-For` it does not trust, so it would send Cloudflare's address as the visitor's. Add Cloudflare's ranges to its entry points in Dokploy's **Traefik File System** (`/etc/dokploy/traefik/traefik.yml`), under `web` and under `websecure`, then reload Traefik (**Settings → Web Server → Traefik → Reload**):
+
+<Excerpt file="deploy/dokploy/traefik-entrypoints.yml" region="entrypoints" lang="yaml" />
+
+- **The server** trusts `dokploy-network` and Cloudflare's ranges, so it skips both hops:
+
+<Excerpt file="deploy/dokploy/cms.config.cloudflare.ts" region="server" lang="ts" />
+
+Cloudflare publishes its ranges; this prints them, one per line:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="ranges" lang="sh" />
+
+They change rarely: when they do, update both lists. The server takes up to 64 entries, and Cloudflare has 22 today. [Cloudflare's settings](/coreleaf/sites/production/#cloudflares-settings) in the production guide still hold: bypass Cloudflare's cache for `/admin*` and `/api*`, and do not turn on "Cache Everything".
+
+## Updating
+
+To a new CoreLeaf version: update `coreleaf` in the site's folder on your machine (`pnpm add coreleaf@<version>`, or `npm install coreleaf@<version>`), check the site with `pnpm dev`, then commit the new lockfile and deploy. The same goes for a change to the theme or to `cms.config.ts`.
+
+When the new version changes the database, the server copies it to `/data/backups/` before migrating it, and stops without changing anything if it cannot (ADR 0056). The logs and **Settings → System** name the copy.
+
+## Going back
+
+Deploy the previous version: revert the commit that changed it and deploy, or pick the previous commit in Dokploy. When the update migrated the database, first put its copy back: stop the application in Dokploy, run this with `VOLUME` set to the volume's name, `IMAGE` to an image of the site (`sh steps.sh image` prints the one in use) and `COPY` to the copy's file name in `/data/backups/`, then deploy the previous version:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="rollback" lang="sh" />
+
+<Aside type="caution" title="What going back loses">
+Content written after the update is not in the copy: going back with it loses that content. The database as it was after the update stays in `/data/after-update/`.
+</Aside>
+
+## Backups
+
+A backup made by hand, in the running container, copied out of the volume to `/root` for `scp`:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="backup" lang="sh" />
+
+Or let the server make them on a schedule, to a private bucket: [Backups and restore](/coreleaf/sites/backups/#scheduled-backups). Neither holds the encryption key: keep `CMS_ENCRYPTION_KEY` somewhere else.
+
+## Moving a local site to the server
+
+A site you built on your machine moves with one backup, onto the empty site of a new application:
+
+1. **On your machine**, in the site's folder: `pnpm exec cms backup site.tar.gz` (or `npx cms backup site.tar.gz`). Media in a bucket are not in it unless you add `--include-bucket-media`.
+2. **In Dokploy**, set up [the application](#the-application) with the `CMS_AUTH_SECRET` and `CMS_ENCRYPTION_KEY` of the site's `.env`, deploy it once, without installing it, and stop it. The first start made an empty site in the volume, and a restore needs the server stopped.
+3. **Copy the backup to the server**, for example with `scp site.tar.gz root@<server>:/root/`.
+4. **On the server**, with `SERVICE` set to the application's **App Name**, `VOLUME` to its volume and `BACKUP` to the file, find the image and restore. The restore runs in a container of its own on the volume, with the application's variables, read from Dokploy into a file only root reads and removed afterwards:
+
+<Excerpt file="deploy/dokploy/steps.sh" region="image" lang="sh" />
+
+<Excerpt file="deploy/dokploy/steps.sh" region="restore" lang="sh" />
+
+5. **Deploy** the application again, and sign in with your local account: the restore signed everyone out.
+
+The restore refuses a site that already has users, entries, media or uploaded packages, and stops if the key is not the backup's: [Restoring](/coreleaf/sites/backups/#restoring) explains both, and `--without-key`. The backup's `cms.config.ts` is written to `/data/cms.config.restored.ts`, not in use: the one in the image is.
+
+The same steps restore a backup of the server itself, onto a new application.
