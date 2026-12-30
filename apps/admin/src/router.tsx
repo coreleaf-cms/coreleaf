@@ -272,24 +272,41 @@ const newEntryRoute = createRoute({
     queryClient.ensureQueryData(collectionQuery(params.collection)),
 }).lazy(() => contentScreens().then((m) => m.NewEntryRoute));
 
+/**
+ * An editor copies what it opens with into its own state, so it must open with
+ * the current version, never a cached one: its data is fetched again on every
+ * visit (`fetchQuery`), the router waits for that instead of showing what it
+ * kept (`staleReloadMode`), and a preload on hover is never reused
+ * (`preloadStaleTime`). Definitions keep their cache.
+ */
+const EDITOR = { staleTime: 0, preloadStaleTime: 0 } as const;
+
 const editEntryRoute = createRoute({
   getParentRoute: () => sessionRoute,
   path: "content/$collection/$id",
-  loader: ({ context: { queryClient }, params }) =>
-    Promise.all([
-      queryClient.ensureQueryData(collectionQuery(params.collection)),
-      queryClient.ensureQueryData(entryQuery(params.collection, params.id)),
-    ]),
+  ...EDITOR,
+  loader: {
+    handler: ({ context: { queryClient }, params }) =>
+      Promise.all([
+        queryClient.ensureQueryData(collectionQuery(params.collection)),
+        queryClient.fetchQuery(entryQuery(params.collection, params.id)),
+      ]),
+    staleReloadMode: "blocking",
+  },
 }).lazy(() => contentScreens().then((m) => m.EditEntryRoute));
 
 const singletonRoute = createRoute({
   getParentRoute: () => sessionRoute,
   path: "singletons/$singleton",
-  loader: ({ context: { queryClient }, params }) =>
-    Promise.all([
-      queryClient.ensureQueryData(singletonDefinitionQuery(params.singleton)),
-      queryClient.ensureQueryData(singletonQuery(params.singleton)),
-    ]),
+  ...EDITOR,
+  loader: {
+    handler: ({ context: { queryClient }, params }) =>
+      Promise.all([
+        queryClient.ensureQueryData(singletonDefinitionQuery(params.singleton)),
+        queryClient.fetchQuery(singletonQuery(params.singleton)),
+      ]),
+    staleReloadMode: "blocking",
+  },
 }).lazy(() => contentScreens().then((m) => m.SingletonRoute));
 
 const termsRoute = createRoute({
@@ -297,11 +314,15 @@ const termsRoute = createRoute({
   path: "taxonomies/$taxonomy",
   // A search among the terms, kept in the URL (R-5).
   validateSearch: z.object({ q: z.string().max(200).optional() }),
-  loader: ({ context: { queryClient }, params }) =>
-    Promise.all([
-      queryClient.ensureQueryData(taxonomyQuery(params.taxonomy)),
-      queryClient.ensureQueryData(termsQuery(params.taxonomy)),
-    ]),
+  ...EDITOR,
+  loader: {
+    handler: ({ context: { queryClient }, params }) =>
+      Promise.all([
+        queryClient.ensureQueryData(taxonomyQuery(params.taxonomy)),
+        queryClient.fetchQuery(termsQuery(params.taxonomy)),
+      ]),
+    staleReloadMode: "blocking",
+  },
 }).lazy(() => import("./routes/terms.lazy.tsx").then((m) => m.TermsRoute));
 
 const accountRoute = createRoute({ getParentRoute: () => sessionRoute, path: "account" }).lazy(() =>

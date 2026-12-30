@@ -52,8 +52,11 @@ const notFound = (error: unknown) => error instanceof ApiError && error.status =
 function UserPanel() {
   const t = useTranslate(coreMessages);
   const { id } = route.useParams();
+  // The sheet copies the user into its own state: it opens only with what this
+  // visit fetched, never with a cached copy (0.6.1).
   const user = useQuery({
     ...userQuery(id),
+    refetchOnMount: "always",
     retry: (count, error) => !notFound(error) && count < 2,
   });
   if (user.isError && notFound(user.error)) {
@@ -63,7 +66,9 @@ function UserPanel() {
       </p>
     );
   }
-  return user.data === undefined ? null : <UserSheet key={user.data.id} user={user.data} />;
+  return user.data === undefined || !user.isFetchedAfterMount ? null : (
+    <UserSheet key={user.data.id} user={user.data} />
+  );
 }
 
 /**
