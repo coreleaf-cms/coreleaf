@@ -162,7 +162,7 @@ export const entries = {
     method: "POST",
     path: `${ONE}/move`,
     summary:
-      "Move an entry of a hierarchical collection next to a sibling; a new parent that changes published addresses needs confirm",
+      "Move an entry of a sortable or hierarchical collection next to a sibling; a new parent that changes published addresses needs confirm",
     params: EntryParamsSchema,
     query: ConfirmQuerySchema,
     body: MoveEntryInputSchema,

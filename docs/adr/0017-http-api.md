@@ -157,3 +157,11 @@ Found while planning the preview: only uploads had a limit. Any other body of th
 ## Amendment (2026-12-21): the error code `unavailable`
 
 `unavailable` (503): the site cannot answer now, such as when `GET /api/health` finds that its database does not respond ([ADR 0054](0054-https-from-the-base-url-and-the-health-check.md)).
+
+## Amendment (2026-12-30, 0.6.1): a manual order without a hierarchy
+
+- **`supports.sortable`.** A collection can order its entries by hand without a parent. Its entries use the same `position` as a hierarchical collection's siblings, at the top level only; `hasManualOrder` in `@coreleaf/schema` says whether a collection has one (sortable or hierarchical).
+- **Moves.** The move above works on a sortable collection with `parentId: null`, named neighbours (`before` or `after`) and `expectedVersion`, as it does among siblings. Another parent is refused: the collection is not hierarchical. It needs the same permission as editing the entry, and the change event drops the cached pages that list the collection.
+- **Entries never moved** keep no position: they come after every numbered one, by creation date. Moving one numbers the whole level in the order it showed, so turning `sortable` on keeps the order a collection already had. The list orders by `position` with the same tiebreak, creation then id, so what the admin shows and what a move counts agree.
+- **Queries.** `orderBy=position` in the list, and `order.by: "position"` in a theme's query, work on a sortable collection too.
+- **The admin.** A sortable collection's list opens in its manual order. Up to 200 entries (two of the API's pages) it shows them all, each with a handle to drag it by pointer or keyboard; past that it keeps its pages, and each row's menu has Move up, Move down and Move to position, which look up a neighbour on another page when they need one. With a search or a filter the order shows but does not change. The tree of a hierarchical collection drags siblings the same way.

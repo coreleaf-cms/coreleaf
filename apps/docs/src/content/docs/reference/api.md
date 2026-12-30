@@ -47,7 +47,7 @@ The admin's API, as `@coreleaf/sdk` declares it: the server implements each cont
 | DELETE | `/api/collections/:collection/entries/:id` | Delete an entry and its revisions for good; the page chosen as front page or posts page needs confirm |
 | GET | `/api/collections/:collection/entries/:id` | Get an entry |
 | PATCH | `/api/collections/:collection/entries/:id` | Change an entry; send expectedVersion to detect concurrent edits |
-| POST | `/api/collections/:collection/entries/:id/move` | Move an entry of a hierarchical collection next to a sibling; a new parent that changes published addresses needs confirm |
+| POST | `/api/collections/:collection/entries/:id/move` | Move an entry of a sortable or hierarchical collection next to a sibling; a new parent that changes published addresses needs confirm |
 | POST | `/api/collections/:collection/entries/:id/restore` | Take an entry out of the trash as a draft |
 | GET | `/api/collections/:collection/entries/:id/revisions` | Revisions of an entry |
 | POST | `/api/collections/:collection/entries/:id/revisions/:revisionId/restore` | Put the values of a revision back, as a new change |

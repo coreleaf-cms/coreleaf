@@ -18,8 +18,10 @@ import {
   appearanceTokensQuery,
   collectionQuery,
   collectionsQuery,
+  defaultOrderOf,
   describedDefinitionQuery,
   EntryListSearchSchema,
+  entriesInOrderQuery,
   entriesQuery,
   entryQuery,
   isDefinitionKind,
@@ -258,11 +260,21 @@ const entriesRoute = createRoute({
   path: "content/$collection",
   validateSearch: EntryListSearchSchema,
   loaderDeps: ({ search }) => search,
-  loader: ({ context: { queryClient, me }, params, deps }) =>
-    Promise.all([
-      queryClient.ensureQueryData(collectionQuery(params.collection)),
-      queryClient.ensureQueryData(entriesQuery(params.collection, deps, me.id)),
-    ]),
+  loader: async ({ context: { queryClient, me }, params, deps }) => {
+    // The order a list opens with depends on the collection: by hand when sortable.
+    const definition = await queryClient.ensureQueryData(collectionQuery(params.collection));
+    const fallback = defaultOrderOf(definition);
+    const { q, status, author, term, trashed } = deps;
+    const reorderable =
+      fallback === "manual" &&
+      (deps.order ?? fallback) === "manual" &&
+      [q, status, author, term, trashed].every((value) => value === undefined);
+    await Promise.all([
+      queryClient.ensureQueryData(entriesQuery(params.collection, deps, me.id, fallback)),
+      // The whole manual order, to drag, without the page showing first.
+      reorderable && queryClient.ensureQueryData(entriesInOrderQuery(params.collection)),
+    ]);
+  },
 }).lazy(() => contentScreens().then((m) => m.EntriesListRoute));
 
 const newEntryRoute = createRoute({

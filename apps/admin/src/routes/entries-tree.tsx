@@ -18,10 +18,11 @@ import {
 } from "@coreleaf/sdk";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { getRouteApi, Link } from "@tanstack/react-router";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useMemo, useState } from "react";
 import { cms } from "../client.ts";
 import { entryActions } from "../form/actions.ts";
 import { entryLabel } from "../form/entry-label.ts";
+import { HandleIcon, type Placement, placementOf, useReorder } from "../form/reorder.tsx";
 import { buildTree, parentChoices, type TreeNode } from "../form/tree.ts";
 import { coreMessages } from "../messages.ts";
 import { entriesTreeQuery } from "../queries.ts";
@@ -39,9 +40,10 @@ interface Move {
 }
 
 /**
- * The entries of a hierarchical collection as a tree. No dragging: each entry
- * has move up and move down among its siblings, and "Move to…" for another
- * parent. A move that changes published addresses asks first.
+ * The entries of a hierarchical collection as a tree. Each entry is dragged
+ * among its siblings by its handle, or moved up and down there, and "Move
+ * to…" gives it another parent. A move that changes published addresses
+ * asks first.
  */
 export function EntriesTree({ definition }: { definition: Collection }) {
   const t = useTranslate(coreMessages);
@@ -49,7 +51,8 @@ export function EntriesTree({ definition }: { definition: Collection }) {
   const { me } = session.useRouteContext();
   const collection = definition.slug;
   const entries = useSuspenseQuery(entriesTreeQuery(collection)).data;
-  const roots = buildTree(entries);
+  // The same nodes until the entries change, so a dropped order shows until then.
+  const roots = useMemo(() => buildTree(entries), [entries]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [moving, setMoving] = useState<EntryResponse | null>(null);
@@ -98,67 +101,28 @@ export function EntriesTree({ definition }: { definition: Collection }) {
     }
   }
 
-  const reorder = (siblings: readonly Node[], from: number, to: number) => {
-    const node = siblings[from];
-    const target = siblings[to];
-    if (node === undefined || target === undefined) return;
-    void move({
-      entry: node.entry,
-      parentId: node.entry.parent,
-      ...(to < from ? { before: target.entry.id } : { after: target.entry.id }),
-    });
-  };
+  const mayMove = (entry: EntryResponse) =>
+    entryActions(me.capabilities, collection, {
+      status: entry.status,
+      ownedByMe: entry.author?.id === me.id,
+      trashed: false,
+    }).length > 0;
 
   const renderList = (siblings: readonly Node[], depth: number) => (
-    <ul className={depth === 0 ? "flex flex-col gap-1" : "ml-6 mt-1 flex flex-col gap-1"}>
-      {siblings.map((node, index) => {
-        const label = entryLabel(definition, node.entry);
-        // Moving is editing: the same rule as the entry's own buttons.
-        const mayMove =
-          entryActions(me.capabilities, collection, {
-            status: node.entry.status,
-            ownedByMe: node.entry.author?.id === me.id,
-            trashed: false,
-          }).length > 0;
-        return (
-          <li key={node.entry.id}>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-1 text-sm">
-              <span className="flex items-center gap-2">
-                <Link
-                  to="/content/$collection/$id"
-                  params={{ collection, id: node.entry.id }}
-                  className="font-medium underline-offset-2 hover:underline"
-                >
-                  {label}
-                </Link>
-                <span className="text-muted-foreground">{t(`status.${node.entry.status}`)}</span>
-              </span>
-              {mayMove && (
-                <span className="flex items-center gap-1">
-                  <MoveButtons
-                    index={index}
-                    count={siblings.length}
-                    itemLabel={label}
-                    onMove={(from, to) => !busy && reorder(siblings, from, to)}
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    aria-label={t("tree.moveToOne", { label })}
-                    disabled={busy}
-                    onClick={() => setMoving(node.entry)}
-                  >
-                    {t("tree.moveTo")}
-                  </Button>
-                </span>
-              )}
-            </div>
-            {node.children.length > 0 && renderList(node.children, depth + 1)}
-          </li>
-        );
-      })}
-    </ul>
+    <Siblings
+      definition={definition}
+      siblings={siblings}
+      depth={depth}
+      busy={busy}
+      mayMove={mayMove}
+      onMove={(node, placement) =>
+        void move({ entry: node.entry, parentId: node.entry.parent, ...placement })
+      }
+      onMoveTo={(entry) => setMoving(entry)}
+      renderChildren={(node) =>
+        node.children.length > 0 ? renderList(node.children, depth + 1) : null
+      }
+    />
   );
 
   return (
@@ -209,6 +173,104 @@ export function EntriesTree({ definition }: { definition: Collection }) {
         )}
       </Dialog>
     </div>
+  );
+}
+
+/**
+ * One level of the tree: siblings with a handle to drag them among
+ * themselves, by pointer or keyboard, and move up, move down and "Move to…"
+ * for another parent.
+ */
+function Siblings({
+  definition,
+  siblings,
+  depth,
+  busy,
+  mayMove,
+  onMove,
+  onMoveTo,
+  renderChildren,
+}: {
+  definition: Collection;
+  siblings: readonly Node[];
+  depth: number;
+  busy: boolean;
+  mayMove(entry: EntryResponse): boolean;
+  onMove(node: Node, placement: Placement): void;
+  onMoveTo(entry: EntryResponse): void;
+  renderChildren(node: Node): ReactNode;
+}) {
+  const t = useTranslate(coreMessages);
+  const reorder = useReorder({
+    items: siblings,
+    idOf: (node) => node.entry.id,
+    labelOf: (node) => entryLabel(definition, node.entry),
+    onMove,
+    disabled: busy,
+  });
+  const ids = siblings.map((node) => node.entry.id);
+  return (
+    <>
+      {reorder.live}
+      <ul className={depth === 0 ? "flex flex-col gap-1" : "ml-6 mt-1 flex flex-col gap-1"}>
+        {reorder.shown.map((node) => {
+          const index = siblings.indexOf(node);
+          const label = entryLabel(definition, node.entry);
+          const movable = mayMove(node.entry);
+          const row = reorder.rowProps(node);
+          return (
+            <li key={node.entry.id} {...row}>
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-1 text-sm ${row["data-dragging"] !== undefined ? "bg-muted" : ""}`}
+              >
+                <span className="flex items-center gap-2">
+                  {movable && (
+                    <button {...reorder.handleProps(node)}>
+                      <HandleIcon />
+                    </button>
+                  )}
+                  <Link
+                    to="/content/$collection/$id"
+                    params={{ collection: definition.slug, id: node.entry.id }}
+                    className="font-medium underline-offset-2 hover:underline"
+                  >
+                    {label}
+                  </Link>
+                  <span className="text-muted-foreground">{t(`status.${node.entry.status}`)}</span>
+                </span>
+                {movable && (
+                  <span className="flex items-center gap-1">
+                    <MoveButtons
+                      index={index}
+                      count={siblings.length}
+                      itemLabel={label}
+                      onMove={(from, to) => {
+                        const placement = placementOf(ids, from, to);
+                        const moving = siblings[from];
+                        if (!busy && placement !== null && moving !== undefined) {
+                          onMove(moving, placement);
+                        }
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={t("tree.moveToOne", { label })}
+                      disabled={busy}
+                      onClick={() => onMoveTo(node.entry)}
+                    >
+                      {t("tree.moveTo")}
+                    </Button>
+                  </span>
+                )}
+              </div>
+              {renderChildren(node)}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

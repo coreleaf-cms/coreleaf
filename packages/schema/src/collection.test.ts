@@ -8,6 +8,7 @@ import {
   FieldSchema,
   fieldPlacement,
   fieldRolesOf,
+  hasManualOrder,
   IMAGE_FIELD,
   isMultiline,
   isPublicField,
@@ -81,9 +82,24 @@ describe("CollectionSchema", () => {
       revisions: true,
       drafts: true,
       hierarchical: false,
+      sortable: false,
       taxonomies: [],
     });
     expect(collection.routing).toBeUndefined();
+    // A manual order: sortable, or hierarchical among siblings.
+    expect(hasManualOrder(collection)).toBe(false);
+    for (const supports of [{ sortable: true }, { hierarchical: true }]) {
+      expect(
+        hasManualOrder(
+          CollectionSchema.parse({
+            slug: "pages",
+            labels: { singular: "Page", plural: "Pages" },
+            fields: [{ name: "title", label: "Title", type: "text" }],
+            supports,
+          }),
+        ),
+      ).toBe(true);
+    }
     expect(collection.fields[0]?.required).toBe(false);
   });
 

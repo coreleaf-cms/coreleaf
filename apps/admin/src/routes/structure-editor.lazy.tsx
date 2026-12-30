@@ -405,6 +405,7 @@ function DefinitionEditor({
     revisions?: boolean;
     drafts?: boolean;
     hierarchical?: boolean;
+    sortable?: boolean;
     taxonomies?: string[];
   };
   const routing = base["routing"] as { pattern: string } | false | undefined;
@@ -613,6 +614,7 @@ function DefinitionEditor({
                     ["revisions", "structure.revisions", true],
                     ["drafts", "structure.drafts", true],
                     ["hierarchical", "structure.hierarchicalEntries", false],
+                    ["sortable", "structure.sortable", false],
                   ] as const
                 ).map(([key, message, fallback]) => (
                   <label key={key} className={CHECK}>

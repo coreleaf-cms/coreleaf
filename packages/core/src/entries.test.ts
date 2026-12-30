@@ -6,7 +6,7 @@ import { openTestDatabase, type TestDatabase, testDialects } from "@coreleaf/db/
 import type { CollectionInput } from "@coreleaf/schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { SYSTEM_ACTOR, userActor } from "./access.ts";
-import { createEntriesService, type EntriesService } from "./entries.ts";
+import { createEntriesService, type EntriesService, type Entry } from "./entries.ts";
 import { ConflictError, NotFoundError, NotImplementedError, ValidationError } from "./errors.ts";
 import { createHooks } from "./hooks.ts";
 import { writeLocaleSettings } from "./locales.ts";
@@ -44,6 +44,14 @@ const notes: CollectionInput = {
   supports: { revisions: false },
 };
 
+const links: CollectionInput = {
+  slug: "links",
+  labels: { singular: "Link", plural: "Links" },
+  fields: [{ name: "title", label: "Title", type: "text" }],
+  slugSource: "title",
+  supports: { sortable: true },
+};
+
 const NOW = "2026-12-04T12:00:00.000Z";
 
 describe.each(testDialects())("entries service on %s", (dialect) => {
@@ -60,7 +68,7 @@ describe.each(testDialects())("entries service on %s", (dialect) => {
     snapshots = mkdtempSync(join(tmpdir(), "cms-entries-"));
     const registry = await createSchemaRegistry({
       database: test.database,
-      collections: [posts, pages, notes],
+      collections: [posts, pages, notes, links],
       snapshotDirectory: snapshots,
     });
     clock = new Date(NOW);
@@ -610,7 +618,69 @@ describe.each(testDialects())("entries service on %s", (dialect) => {
       const post = await entries.create("posts", { values: { title: "P" } }, actor);
       await expect(
         entries.move("posts", post.id, { parentId: null, expectedVersion: 1 }, actor),
+      ).rejects.toThrow(/no manual order/);
+    });
+  });
+
+  describe("manual order", () => {
+    const actor = { actor: SYSTEM_ACTOR };
+    const order = async () =>
+      (await entries.list("links", { orderBy: "position", direction: "asc" }, actor)).items.map(
+        (entry) => entry.slug,
+      );
+
+    it("orders entries never moved by creation, and keeps that order once one moves", async () => {
+      const made = [];
+      for (const title of ["A", "B", "C", "D"]) {
+        clock = new Date(clock.getTime() + 1000);
+        made.push(await entries.create("links", { values: { title } }, actor));
+      }
+      expect(made.map((entry) => entry.position)).toEqual([null, null, null, null]);
+      expect(await order()).toEqual(["a", "b", "c", "d"]);
+
+      const [a, , c] = made as [Entry, Entry, Entry, Entry];
+      await entries.move(
+        "links",
+        c.id,
+        { parentId: null, before: a.id, expectedVersion: c.version },
+        actor,
+      );
+      expect(await order()).toEqual(["c", "a", "b", "d"]);
+
+      // A new entry keeps no position: it comes after every numbered one.
+      clock = new Date(clock.getTime() + 1000);
+      const e = await entries.create("links", { values: { title: "E" } }, actor);
+      expect(e.position).toBeNull();
+      expect(await order()).toEqual(["c", "a", "b", "d", "e"]);
+    });
+
+    it("moves only at the top level, and keeps the version check", async () => {
+      const a = await entries.create("links", { values: { title: "A" } }, actor);
+      const b = await entries.create("links", { values: { title: "B" } }, actor);
+      await expect(
+        entries.move("links", b.id, { parentId: a.id, expectedVersion: b.version }, actor),
       ).rejects.toThrow(/not hierarchical/);
+      await entries.move(
+        "links",
+        b.id,
+        { parentId: null, before: a.id, expectedVersion: b.version },
+        actor,
+      );
+      await expect(
+        entries.move(
+          "links",
+          b.id,
+          { parentId: null, after: a.id, expectedVersion: b.version },
+          actor,
+        ),
+      ).rejects.toMatchObject({ code: "conflict" });
+      expect(await order()).toEqual(["b", "a"]);
+      // A position can be given when creating, as in a hierarchical collection.
+      const first = await entries.create("links", { values: { title: "Z" }, position: -1 }, actor);
+      expect(first.position).toBe(-1);
+      await expect(
+        entries.create("posts", { values: { title: "P" }, position: 0 }, actor),
+      ).rejects.toThrow(/no manual order/);
     });
 
     it("keeps parents in the same collection and refuses cycles", async () => {
@@ -673,7 +743,7 @@ describe.each(testDialects())("entries service on %s", (dialect) => {
       ).rejects.toThrow(/not hierarchical/);
       await expect(
         entries.create("posts", { position: 2, values: { title: "X" } }, { actor: SYSTEM_ACTOR }),
-      ).rejects.toThrow(/not hierarchical/);
+      ).rejects.toThrow(/no manual order/);
 
       const children = await entries.list("pages", { parent: root.id }, { actor: SYSTEM_ACTOR });
       expect(children.items.map((e) => e.id)).toEqual([child.id]);

@@ -480,6 +480,13 @@ export const SupportsSchema = z.strictObject({
   drafts: z.boolean().default(true),
   /** Entries have a `parent` (same collection) and a sibling `position`, like pages. */
   hierarchical: z.boolean().default(false),
+  /**
+   * Entries have a manual order, their `position`, set by moving them in the
+   * admin (`entries.move`), without a parent. A hierarchical collection
+   * already orders siblings this way. Entries never moved come last, by
+   * creation date.
+   */
+  sortable: z.boolean().default(false),
   /** Slugs of the associated taxonomies. */
   taxonomies: z.array(CollectionSlugSchema).default([]),
 });
@@ -893,6 +900,14 @@ export function fieldsToObject(
     shape[field.name] = field.required && mode === "publish" ? schema : schema.optional();
   }
   return z.strictObject(shape);
+}
+
+/**
+ * Whether a collection's entries have a manual order, their `position`: a
+ * sortable collection, or a hierarchical one among siblings.
+ */
+export function hasManualOrder(collection: Pick<Collection, "supports">): boolean {
+  return collection.supports.sortable || collection.supports.hierarchical;
 }
 
 /** The field entry slugs come from: `slugSource`, else the first required `text` field (ADR 0012). */

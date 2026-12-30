@@ -67,19 +67,23 @@ describe("what each change does to the cache", () => {
 });
 
 describe.each(testDialects())("the page cache on %s", (dialect) => {
-  async function site() {
+  async function site(
+    collections: unknown[] = [],
+    extra: { files?: Record<string, string>; namedTemplates?: Record<string, string[]> } = {},
+  ) {
     const database = await createTestDatabaseUrl(dialect, testFolder());
     disposals.push(database.dispose);
     const folder = testFolder();
     const theme = writeTestTheme(join(folder, "theme"), {
       templates: [],
-      files: TEMPLATES,
+      files: { ...TEMPLATES, ...extra.files },
       menuLocations: { header: "Header" },
+      ...(extra.namedTemplates !== undefined && { namedTemplates: extra.namedTemplates }),
     });
     const file = join(folder, "cms.config.ts");
     writeFileSync(
       file,
-      `export default ${JSON.stringify({ themes: ["./theme"], settings: { "theme.active": theme } })};\n`,
+      `export default ${JSON.stringify({ collections, themes: ["./theme"], settings: { "theme.active": theme } })};\n`,
     );
     const rendered: RenderedPage[] = [];
     const server = await bootTestServer(
@@ -152,6 +156,48 @@ describe.each(testDialects())("the page cache on %s", (dialect) => {
       ].sort(),
     );
     expect((await visit(server, "/")).html).toContain("<li>Draft</li>");
+  });
+
+  it("moving an entry by hand drops the pages that list its collection in that order", async () => {
+    const steps = {
+      slug: "steps",
+      labels: { singular: "Step", plural: "Steps" },
+      fields: [{ name: "title", label: "Title", type: "text", required: true }],
+      slugSource: "title",
+      routing: false,
+      supports: { sortable: true },
+    };
+    // A page whose template lists the steps in their manual order.
+    const { server } = await site([steps], {
+      namedTemplates: { pages: ["steps"] },
+      files: {
+        "templates/pages/steps.liquid":
+          '{% data %}{ "steps": { "entries": "steps", "order": { "by": "position", "direction": "asc" } } }{% enddata %}<ul>{% for step in steps %}<li>{{ step.title }}</li>{% endfor %}</ul>',
+      },
+    });
+    const step = (title: string) =>
+      server.entries.create("steps", { values: { title }, status: "published" }, system);
+    const [first, , third] = [await step("One"), await step("Two"), await step("Three")];
+    const page = await server.entries.create(
+      "pages",
+      { values: { title: "Steps page" }, status: "published", template: "steps" },
+      system,
+    );
+    expect(page.slug).toBe("steps-page");
+    const shown = async () =>
+      [...(await visit(server, "/steps-page")).html.matchAll(/<li>([^<]+)<\/li>/g)].map(
+        (match) => match[1],
+      );
+    expect(await shown()).toEqual(["One", "Two", "Three"]);
+    // Cached: the same until something changes.
+    expect(await shown()).toEqual(["One", "Two", "Three"]);
+    await server.entries.move(
+      "steps",
+      third.id,
+      { parentId: null, before: first.id, expectedVersion: third.version },
+      system,
+    );
+    expect(await shown()).toEqual(["Three", "One", "Two"]);
   });
 
   it("serves a page without reaching the database, and ten saves of a draft drop nothing", async () => {

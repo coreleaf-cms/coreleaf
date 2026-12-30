@@ -3447,6 +3447,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "sortable": {
+                "default": false,
+                "type": "boolean"
+              },
               "taxonomies": {
                 "default": [],
                 "type": "array",

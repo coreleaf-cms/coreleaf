@@ -1,4 +1,4 @@
-import { resolveSlugSource } from "@coreleaf/schema";
+import { hasManualOrder, resolveSlugSource } from "@coreleaf/schema";
 import type { SchemaRegistry } from "./registry.ts";
 import type { SiteNotice } from "./site-notices.ts";
 import type { ActiveTheme } from "./themes.ts";
@@ -70,7 +70,7 @@ function computeNotices(theme: ActiveTheme, registry: SchemaRegistry): SiteNotic
             }
             const { by } = query.order;
             const unavailable =
-              (by === "position" && !collection.supports.hierarchical) ||
+              (by === "position" && !hasManualOrder(collection)) ||
               (by === "title" && resolveSlugSource(collection) === null);
             if (unavailable) {
               add(

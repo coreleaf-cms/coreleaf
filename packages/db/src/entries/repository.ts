@@ -467,10 +467,14 @@ export function entriesRepository(set: TableSet): EntriesRepository {
       const order = query.orderBy ?? "createdAt";
       const column = order === "title" ? "search_label" : RECORD_COLUMNS[order];
       const direction = query.direction === "asc" ? "ASC" : "DESC";
+      // Entries never moved have no position: they follow by creation, as
+      // moving them numbers them (`siblingEntryIds`), so both agree.
+      const tieBreak =
+        order === "position" ? `created_at ${direction}, id ${direction}` : `id ${direction}`;
       const limit = Math.max(0, Math.min(query.limit ?? 50, 500));
       const offset = Math.max(0, query.offset ?? 0);
       const rows = await ex.all<EntryRow>(
-        `SELECT * FROM cms_entries WHERE ${condition} ORDER BY CASE WHEN ${column} IS NULL THEN 1 ELSE 0 END, ${column} ${direction}, id ${direction} LIMIT ${limit} OFFSET ${offset}`,
+        `SELECT * FROM cms_entries WHERE ${condition} ORDER BY CASE WHEN ${column} IS NULL THEN 1 ELSE 0 END, ${column} ${direction}, ${tieBreak} LIMIT ${limit} OFFSET ${offset}`,
         params,
       );
       const [count] = await ex.all<{ n: number | string }>(

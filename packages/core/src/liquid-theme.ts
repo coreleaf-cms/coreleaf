@@ -331,7 +331,7 @@ const DataQuerySchema = z.union([
         })
         .optional()
         .describe(
-          "`by` (`published_at`, `title` or `position`) and `direction`; newest first by default",
+          "`by` (`published_at`, `title` or `position`, the manual order of a sortable or hierarchical collection) and `direction`; newest first by default",
         ),
       terms: z
         .record(CollectionSlugSchema, z.array(z.string().min(1)).min(1))

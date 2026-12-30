@@ -45,6 +45,7 @@ import {
   type EntryStatus,
   type FilterParams,
   FilterParamsSchema,
+  hasManualOrder,
   MAX_ENTRY_SLUG_LENGTH,
   type MoveEntryInput,
   MoveEntryInputSchema,
@@ -519,12 +520,8 @@ export function createEntriesService(options: EntriesServiceOptions): EntriesSer
   }
 
   function checkPosition(registered: RegisteredCollection, position: number | null | undefined) {
-    if (
-      position !== undefined &&
-      position !== null &&
-      !registered.collection.supports.hierarchical
-    ) {
-      throw ValidationError.at(["position"], "The collection is not hierarchical");
+    if (position !== undefined && position !== null && !hasManualOrder(registered.collection)) {
+      throw ValidationError.at(["position"], "The collection has no manual order");
     }
   }
 
@@ -1181,7 +1178,11 @@ export function createEntriesService(options: EntriesServiceOptions): EntriesSer
       const registered = collections.require(slug);
       const { collection } = registered;
       const input = parse(MoveEntryInputSchema, rawInput);
-      if (!collection.supports.hierarchical) {
+      if (!hasManualOrder(collection)) {
+        throw ValidationError.at(["parentId"], "The collection has no manual order");
+      }
+      // A sortable collection without a hierarchy orders its entries at the top level only.
+      if (!collection.supports.hierarchical && input.parentId !== null) {
         throw ValidationError.at(["parentId"], "The collection is not hierarchical");
       }
       let moved: string[] = [];

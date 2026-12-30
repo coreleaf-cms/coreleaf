@@ -231,7 +231,8 @@ export const EntryListSearchSchema = z.object({
   author: z.string().optional(),
   term: z.string().optional(),
   trashed: z.literal("only").optional(),
-  order: z.enum(["updated", "created", "published", "slug"]).optional(),
+  /** Absent: `manual` in a sortable collection, else `updated`. */
+  order: z.enum(["manual", "updated", "created", "published", "slug"]).optional(),
   page: z.coerce.number().int().min(1).optional(),
   /** Entries per page (R-5): 20 when absent. */
   perPage: z.coerce
@@ -248,16 +249,40 @@ export const ENTRIES_PER_PAGE = 20;
 export const PAGE_SIZES = [20, 50, 100] as const;
 
 const ORDERS = {
+  manual: { orderBy: "position", direction: "asc" },
   updated: { orderBy: "updatedAt", direction: "desc" },
   created: { orderBy: "createdAt", direction: "desc" },
   published: { orderBy: "publishedAt", direction: "desc" },
   slug: { orderBy: "slug", direction: "asc" },
 } as const;
 
+export type EntryListOrder = NonNullable<EntryListSearch["order"]>;
+
+/** The order a collection's list opens with: by hand when it is sortable. */
+export function defaultOrderOf(collection: {
+  supports: { sortable?: boolean; hierarchical?: boolean };
+}): EntryListOrder {
+  return collection.supports.sortable === true && collection.supports.hierarchical !== true
+    ? "manual"
+    : "updated";
+}
+
+/**
+ * Up to this many entries, a list in manual order shows them all, to drag;
+ * past it, it keeps its pages and moves with "Move up", "Move down" and "Move
+ * to position…". Two of the API's pages.
+ */
+export const MANUAL_ORDER_LIMIT = 200;
+
 /** One page of a collection's entries; `me` is the signed-in user's id. */
-export const entriesQuery = (collection: string, search: EntryListSearch, me: string) =>
+export const entriesQuery = (
+  collection: string,
+  search: EntryListSearch,
+  me: string,
+  fallback: EntryListOrder = "updated",
+) =>
   queryOptions({
-    queryKey: ["entries", collection, "list", search, me],
+    queryKey: ["entries", collection, "list", search, me, fallback],
     queryFn: () => {
       const page = search.page ?? 1;
       const size = search.perPage ?? ENTRIES_PER_PAGE;
@@ -267,7 +292,7 @@ export const entriesQuery = (collection: string, search: EntryListSearch, me: st
         query: {
           limit: size,
           offset: (page - 1) * size,
-          ...ORDERS[search.order ?? "updated"],
+          ...ORDERS[search.order ?? fallback],
           ...(search.q !== undefined && search.q.trim() !== "" && { q: search.q.trim() }),
           ...(search.status !== undefined && { status: search.status }),
           ...(author !== undefined && { author }),
@@ -320,6 +345,47 @@ export const authorsQuery = queryOptions({
 });
 
 /** Every entry of a hierarchical collection outside the trash, for its tree. */
+/**
+ * Every live entry of a sortable collection in its manual order, up to
+ * `MANUAL_ORDER_LIMIT`; `total` says whether there are more.
+ */
+export const entriesInOrderQuery = (collection: string) =>
+  queryOptions({
+    queryKey: ["entries", collection, "manual"],
+    queryFn: async () => {
+      const items: EntryResponse[] = [];
+      let total = 0;
+      while (items.length < MANUAL_ORDER_LIMIT) {
+        const page = await cms.request(api.entries.list, {
+          params: { collection },
+          query: {
+            limit: 100,
+            offset: items.length,
+            trashed: "exclude",
+            orderBy: "position",
+            direction: "asc",
+          },
+        });
+        total = page.total;
+        items.push(...page.items);
+        if (page.items.length === 0 || items.length >= page.total) break;
+      }
+      return { items, total };
+    },
+  });
+
+/** The live entry at an index of a collection's manual order, or null past its end. */
+export async function entryAtPosition(
+  collection: string,
+  index: number,
+): Promise<EntryResponse | null> {
+  const page = await cms.request(api.entries.list, {
+    params: { collection },
+    query: { limit: 1, offset: index, trashed: "exclude", orderBy: "position", direction: "asc" },
+  });
+  return page.items[0] ?? null;
+}
+
 export const entriesTreeQuery = (collection: string) =>
   queryOptions({
     queryKey: ["entries", collection, "tree"],

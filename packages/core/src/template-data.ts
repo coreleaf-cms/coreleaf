@@ -19,6 +19,7 @@ import {
   type ContentRegistry,
   DocumentSchema,
   type Field,
+  hasManualOrder,
   type PublicMedia,
   type PublicTerm,
   resolveSlugSource,
@@ -247,7 +248,7 @@ export function createTemplateData(options: TemplateDataOptions): TemplateData {
 
   /** The order a query asked for, or the default when the collection cannot sort that way. */
   function orderFor(collection: Collection, order: EntryOrder): EntryOrder | null {
-    if (order.by === "position" && !collection.supports.hierarchical) return null;
+    if (order.by === "position" && !hasManualOrder(collection)) return null;
     if (order.by === "title" && resolveSlugSource(collection) === null) return null;
     return order;
   }
