@@ -37,12 +37,21 @@ export function migrateSqlite(
   }
 }
 
+/**
+ * `synchronous` is FULL whatever SQLite's compile-time default: each commit
+ * is synced to the disk, so a power cut never loses a committed write. In
+ * WAL mode, NORMAL would sync only at checkpoints, and a cut could undo the
+ * last commits.
+ */
+export const SQLITE_SYNCHRONOUS = "FULL";
+
 export function openSqlite(file: string) {
   if (file !== ":memory:") mkdirSync(dirname(file), { recursive: true });
   const client = new DatabaseSync(file);
   client.exec("PRAGMA foreign_keys = ON");
   client.exec("PRAGMA busy_timeout = 5000");
   if (file !== ":memory:") client.exec("PRAGMA journal_mode = WAL");
+  client.exec(`PRAGMA synchronous = ${SQLITE_SYNCHRONOUS}`);
   const db = drizzle({ client });
   return {
     db,

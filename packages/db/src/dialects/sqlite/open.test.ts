@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { drizzle } from "drizzle-orm/node-sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { migrateSqlite } from "./open.ts";
+import { migrateSqlite, openSqlite } from "./open.ts";
 
 const MIGRATIONS = fileURLToPath(new URL("../../../migrations/sqlite", import.meta.url));
 const folders: string[] = [];
@@ -46,5 +46,20 @@ describe("SQLite migrations", () => {
     // The widened check takes the new role.
     client.prepare("UPDATE cms_users SET role = 'member' WHERE id = 'u1'").run();
     client.close();
+  });
+});
+
+describe("SQLite connections", () => {
+  it("sync every commit, whatever SQLite's compile-time default, in WAL mode", async () => {
+    const folder = mkdtempSync(join(tmpdir(), "cms-open-"));
+    folders.push(folder);
+    const opened = openSqlite(join(folder, "cms.db"));
+    try {
+      // 2 is FULL.
+      expect(opened.client.prepare("PRAGMA synchronous").get()).toEqual({ synchronous: 2 });
+      expect(opened.client.prepare("PRAGMA journal_mode").get()).toEqual({ journal_mode: "wal" });
+    } finally {
+      await opened.close();
+    }
   });
 });

@@ -3,6 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
 import { type Database, drizzleOf } from "./database.ts";
+import { SQLITE_SYNCHRONOUS } from "./dialects/sqlite/open.ts";
 import { CORE_MIGRATIONS_TABLE } from "./names.ts";
 
 const MIGRATIONS = {
@@ -261,6 +262,8 @@ export function prepareRestoredSqliteFile(
 ): { sessions: number; mail: number; lostSecrets: string[]; unreadable: number } {
   const db = new DatabaseSync(file);
   try {
+    // It becomes the site's database: synced as the site's own commits are.
+    db.exec(`PRAGMA synchronous = ${SQLITE_SYNCHRONOUS}`);
     db.exec("BEGIN");
     const sessions = tableExists(db, "cms_sessions")
       ? Number(db.prepare("DELETE FROM cms_sessions").run().changes)
