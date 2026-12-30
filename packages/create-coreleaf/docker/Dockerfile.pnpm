@@ -1,0 +1,30 @@
+# The site's image: built from this folder, run with one volume at /data for
+# everything the site writes (its database, media, and the plugins and themes
+# uploaded from the admin). Its secrets are the container's environment, never
+# part of the image: .dockerignore keeps .env out.
+#
+# Run one container per site, never two at once on the same volume: they would
+# share the database, and one could be migrating it.
+
+FROM node:24-slim AS deps
+WORKDIR /site
+RUN npm install --global pnpm@12
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --prod
+
+FROM node:24-slim
+ENV NODE_ENV=production \
+    PORT=3000 \
+    CMS_DATA_DIR=/data
+WORKDIR /site
+COPY --from=deps /site/node_modules ./node_modules
+COPY . .
+RUN mkdir -p /data && chown node:node /data
+USER node
+VOLUME /data
+EXPOSE 3000
+# The image has no curl: Node asks the server itself.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD ["node", "-e", "fetch(`http://127.0.0.1:${process.env.PORT}/api/health`).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+# The exec form: Node gets SIGTERM, closes the server and the database, and exits.
+CMD ["node", "node_modules/coreleaf/bin/cms.js", "start"]

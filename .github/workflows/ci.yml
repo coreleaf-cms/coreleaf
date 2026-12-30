@@ -63,10 +63,11 @@ jobs:
 
       # The packages for npm (ADR 0062): every tarball's files and dependencies checked; the
       # sites' lockfiles made against a local registry; create-coreleaf packed with them; a site
-      # created with pnpm and with npm, from CoreLeaf published a minute before, started. The
-      # sizes and the versions tested go to the run's summary. Nothing is published.
-      - name: Packages, the sites' lockfiles, and a site created with pnpm and npm
-        run: node scripts/packages.ts "$RUNNER_TEMP/packages" --site
+      # created with pnpm and with npm, from CoreLeaf published a minute before, started; the
+      # blog site's Docker image built, run with a volume, installed and recreated. The sizes
+      # and the versions tested go to the run's summary. Nothing is published.
+      - name: Packages, the sites' lockfiles, a site created with pnpm and npm, and its image
+        run: node scripts/packages.ts "$RUNNER_TEMP/packages" --site --docker
 
       # The documentation (ADR 0050): built apart from the CMS, its internal links checked.
       - name: Docs build and internal links

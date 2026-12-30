@@ -59,6 +59,19 @@ Node 24 and Node 26, both LTS, each from the oldest release where the whole suit
 
 Measured on 2026-12-27: the whole suite passes on 24.0.0, 26.0.0 and 26.15.1, so the range is `^24.0.0 || ^26.0.0`. **Amended 2026-12-29:** the scheduled run on 24.0.0 failed (four tests of `scripts/pack-plugin.test.ts`, which run `cms check` in a child process), and 24.2.0 too; the whole suite passes from 24.3.0, so the range is `^24.3.0 || ^26.0.0`. The cause on the earlier releases was not looked into: a site has no reason to run them. On 24.0.0 the server prints `node:sqlite`'s `ExperimentalWarning` at start, which later 24.x releases dropped; nothing else differs. A test on 26 showed that `fs.watch` may report a write made before the watch began: `cms dev` now restarts only when a file's content changed. The workflow "Node versions" runs the suite on 24.0.0, 26.0.0 and the latest 26, weekly and by hand, and before publishing.
 
+### The site's image (amended 2026-12-30, 0.6.1)
+
+A site is also deployed as a container (tested with Dokploy), so `create-coreleaf` writes a `Dockerfile` and a `.dockerignore` into every site, without asking: one `Dockerfile` per package manager, both in `packages/create-coreleaf/docker/`, which the package ships and the deployment guide shows for a site made before them.
+
+- **`node:24-slim`:** Debian, so glibc, which sharp's prebuilt binaries need; Alpine's musl would need other ones. The CMS uses `node:sqlite`, so nothing is compiled. The image has corepack, but a pnpm site's image installs pnpm's major with npm (`pnpm@12`, the repository's): corepack would need the site to name its pnpm in `packageManager`, which it does not. A test keeps that major equal to the repository's.
+- **Two stages:** the first installs the production dependencies from the lockfile only (`pnpm install --frozen-lockfile --prod`, `npm ci --omit=dev`); the second copies them and the site's folder. The site's theme, `cms.config.ts`, `config/` (the exported configuration, which is the site's repository's) and `content/` are in the image.
+- **One volume at `/data`** (`CMS_DATA_DIR`): the database, the media, the encryption key file and the plugins and themes uploaded from the admin. The image runs as `node`, which owns `/data` and nothing else.
+- **Secrets are the container's environment**, never the image's: `.dockerignore` keeps `.env` and `.env.*` out (`.env.example` in), with `data/`, `node_modules/` and `.git/`.
+- **The exec form** (`CMD ["node", "node_modules/coreleaf/bin/cms.js", "start"]`): `cms start` runs the server in its own process, so SIGTERM reaches it, and it closes the server and the database before exiting with 0.
+- **A health check with Node** against `/api/health`: the slim image has no curl.
+- **One container per site, stopped before the next starts.** Two at once on the same volume would share the SQLite file, and the new one may be migrating it; so a deploy is "stop-first", with a few seconds without the site. This is the "one server process per site" of the alpha, said for containers.
+- **CI** (`scripts/packages.ts --site --docker`) builds the blog site's image from the tarballs against the local registry, runs it with a volume, installs it with its sample content, then recreates the container: the content, a picture and the admin's sign-in must still be there, SIGTERM must stop it with 0, and the image must not hold `.env`.
+
 ## Consequences
 
 - Five packages are a promise; the others may change in any release, which is what lets the server change.

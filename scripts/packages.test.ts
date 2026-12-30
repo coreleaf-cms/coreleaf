@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   createArgs,
+  dockerRunArgs,
   EXACT_VERSION,
   INTERNAL_PREFIX,
   installedNames,
@@ -254,6 +255,26 @@ describe("a site created from npm", () => {
       "--yes",
       "--starter",
       "blank",
+    ]);
+  });
+});
+
+describe("a site's container", () => {
+  it("publishes its port on loopback only, mounts the volume at /data and passes the secrets", () => {
+    expect(
+      dockerRunArgs("site", "image", 4100, "site-data", { CMS_BASE_URL: "http://127.0.0.1:4100" }),
+    ).toEqual([
+      "run",
+      "--detach",
+      "--name",
+      "site",
+      "--publish",
+      "127.0.0.1:4100:3000",
+      "--volume",
+      "site-data:/data",
+      "--env",
+      "CMS_BASE_URL=http://127.0.0.1:4100",
+      "image",
     ]);
   });
 });

@@ -249,6 +249,20 @@ function agentsReference(): string {
   return readFileSync(new URL("../agents-reference.md", import.meta.url), "utf8");
 }
 
+/**
+ * The site's Docker files (ADR 0062): a `Dockerfile` for its package manager
+ * and a `.dockerignore`, read from \`docker/\`, which ships in the package. The
+ * deployment guide shows the same files, for a site made before them.
+ */
+export function dockerFiles(packageManager: PackageManager): [string, string][] {
+  const read = (name: string) =>
+    readFileSync(new URL(`../docker/${name}`, import.meta.url), "utf8");
+  return [
+    ["Dockerfile", read(`Dockerfile.${packageManager}`)],
+    [".dockerignore", read("dockerignore")],
+  ];
+}
+
 function agents(options: SiteOptions): string {
   return `# AGENTS.md
 
@@ -296,6 +310,7 @@ export function writeSite(options: SiteOptions): string[] {
     ["package.json", packageJson(options)],
     ["README.md", readme(options)],
     ["AGENTS.md", agents(options)],
+    ...dockerFiles(options.packageManager),
   ];
   if (options.packageManager === "pnpm") files.push(["pnpm-workspace.yaml", PNPM_WORKSPACE]);
   if (options.lockfile !== null)

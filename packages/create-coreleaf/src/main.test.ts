@@ -12,7 +12,14 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { nodeProblem } from "../bin/node-check.js";
 import { type MainIO, run } from "./main.ts";
-import { PNPM_WORKSPACE, packageManagerOf, packageNameOf, startersDir, writeSite } from "./site.ts";
+import {
+  LOCKFILES,
+  PNPM_WORKSPACE,
+  packageManagerOf,
+  packageNameOf,
+  startersDir,
+  writeSite,
+} from "./site.ts";
 
 const OWN_VERSION = (
   JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
@@ -271,5 +278,53 @@ describe("the Node check", () => {
     expect(
       writeSite({ ...base, dir: bare, name: "C", packageManager: "npm", lockfile: null }),
     ).not.toContain("package-lock.json");
+  });
+
+  it("writes a Dockerfile for its package manager, and a .dockerignore that keeps secrets and data out", () => {
+    const base = { starter: "blank", version: "0.6.0", nodeRange: "^24.0.0 || ^26.0.0" } as const;
+    for (const packageManager of ["pnpm", "npm"] as const) {
+      const dir = join(temp(), packageManager);
+      const written = writeSite({ ...base, dir, name: "A", packageManager, lockfile: null });
+      expect(written).toEqual(expect.arrayContaining(["Dockerfile", ".dockerignore"]));
+      const docker = read(dir, "Dockerfile");
+      // glibc, for sharp's prebuilt binaries; installed from the lockfile, without dev dependencies.
+      expect(docker).toMatch(/^FROM node:24-slim AS deps$/m);
+      expect(docker).toContain(`COPY package.json ${LOCKFILES[packageManager]}`);
+      expect(docker).toContain(
+        packageManager === "pnpm" ? "pnpm install --frozen-lockfile --prod" : "npm ci --omit=dev",
+      );
+      // Not root, one volume for what the site writes.
+      expect(docker).toMatch(/^USER node$/m);
+      expect(docker).toMatch(/^VOLUME \/data$/m);
+      expect(docker).toContain("CMS_DATA_DIR=/data");
+      // A health check without curl, and the exec form, so SIGTERM reaches Node.
+      expect(docker).toMatch(/^HEALTHCHECK .*\n\s+CMD \["node", "-e", ".*\/api\/health/m);
+      expect(docker).not.toContain("curl ");
+      expect(docker).toMatch(/^CMD \["node", "node_modules\/coreleaf\/bin\/cms\.js", "start"\]$/m);
+      const ignored = read(dir, ".dockerignore").split("\n");
+      expect(ignored).toEqual(
+        expect.arrayContaining([
+          ".env",
+          ".env.*",
+          "!.env.example",
+          "data/",
+          "node_modules/",
+          ".git/",
+        ]),
+      );
+      // The theme, cms.config.ts, config/ and content/ go into the image.
+      for (const kept of ["themes/", "config/", "content/", "cms.config.ts"])
+        expect(ignored).not.toContain(kept);
+    }
+  });
+
+  it("installs in the image with the pnpm major the repository uses", () => {
+    const repo = JSON.parse(read(join(import.meta.dirname, "../../.."), "package.json")) as {
+      packageManager: string;
+    };
+    const major = repo.packageManager.replace(/^pnpm@/, "").split(".")[0];
+    expect(read(join(import.meta.dirname, "../docker"), "Dockerfile.pnpm")).toContain(
+      `npm install --global pnpm@${major}\n`,
+    );
   });
 });

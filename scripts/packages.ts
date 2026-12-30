@@ -26,7 +26,11 @@
 //    the server answers its health check. In strict mode (an age the site set
 //    itself) pnpm installs with CoreLeaf excluded and refuses without;
 // 5. `pnpm create coreleaf blog --starter blog` creates a site that installs
-//    with its sample content and shows it on its home page.
+//    with its sample content and shows it on its home page. With `--docker`
+//    (Linux, CI), that site's image is built from its Dockerfile against the
+//    registry, run with a volume, installed, and recreated: the content, a
+//    picture and the admin's sign-in must survive, and SIGTERM must stop it
+//    cleanly.
 // The tarballs left in the out folder are the ones to publish: never repack.
 //
 // `--unlocked` is the weekly job's (ADR 0062): with every CoreLeaf version
@@ -47,6 +51,7 @@
 // npm versions tested, and writes a summary to $GITHUB_STEP_SUMMARY when CI
 // sets it.
 import { execFileSync, spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import {
   cpSync,
   existsSync,
@@ -102,6 +107,7 @@ const ALLOWED: Record<string, RegExp[]> = {
     /^starters\/[a-z-]+\/.+/,
     /^starters\/LICENSE$/,
     /^agents-reference\.md$/,
+    /^docker\/(Dockerfile\.(pnpm|npm)|dockerignore)$/,
   ],
   "@coreleaf/admin-ui": [/^src\/.+\.(ts|tsx|css)$/], // its styles.css has Tailwind read src/
   "@coreleaf/db": [/^migrations\/.+\.(sql|json)$/],
@@ -604,16 +610,162 @@ function npmInstalled(site: string): string[] {
   return [...names].sort();
 }
 
+/** The arguments of `docker run` for a site's image: its port on loopback only, its volume, its secrets. */
+export function dockerRunArgs(
+  name: string,
+  image: string,
+  port: number,
+  volume: string,
+  env: Readonly<Record<string, string>>,
+): string[] {
+  return [
+    "run",
+    "--detach",
+    "--name",
+    name,
+    "--publish",
+    `127.0.0.1:${port}:3000`,
+    "--volume",
+    `${volume}:/data`,
+    ...Object.entries(env).flatMap(([key, value]) => ["--env", `${key}=${value}`]),
+    image,
+  ];
+}
+
+/**
+ * `--docker`: the blog site's image, built from its own Dockerfile against the
+ * registry (so a Linux host: the build reaches it through the host's network),
+ * run with a volume and installed with its sample content; then the container
+ * is recreated, as a deploy does, and the content, a picture and the admin's
+ * sign-in must still be there. SIGTERM must stop it with exit code 0, and the
+ * image must not hold `.env`.
+ */
+async function testImage(site: string, registry: string): Promise<string[]> {
+  const tag = `cms-site-check-${process.pid}`;
+  const name = tag;
+  const volume = `${tag}-data`;
+  const docker = (args: readonly string[]) => run("docker", args, site, process.env);
+  const removeAll = async () => {
+    await docker(["rm", "--force", name]);
+    await docker(["volume", "rm", "--force", volume]);
+    await docker(["image", "rm", "--force", tag]);
+  };
+  if (process.platform !== "linux")
+    return [
+      "--docker needs Linux: the image's build reaches the registry through the host's network",
+    ];
+  // The install stage reads the registry from its environment, in this copy of the
+  // Dockerfile only: the site's own never names one, and .npmrc never enters the image.
+  const dockerfile = join(site, "Dockerfile");
+  const own = readFileSync(dockerfile, "utf8");
+  if (!own.includes("WORKDIR /site\n")) return ["the site's Dockerfile has no WORKDIR /site"];
+  writeFileSync(
+    dockerfile,
+    own.replace(
+      "WORKDIR /site\n",
+      `WORKDIR /site\nENV npm_config_registry=${registry} pnpm_config_registry=${registry}\n`,
+    ),
+  );
+  try {
+    const built = await docker(["build", "--network", "host", "--tag", tag, "."]);
+    if (built.status !== 0) return [`the blog site's image did not build:\n${built.output}`];
+    const inside = await docker(["run", "--rm", "--entrypoint", "ls", tag, "-a", "/site"]);
+    if (inside.output.split(/\s+/).includes(".env")) return ["the site's image holds .env"];
+
+    const port = await freePort();
+    const base = `http://127.0.0.1:${port}`;
+    const env = {
+      CMS_BASE_URL: base,
+      CMS_AUTH_SECRET: randomBytes(32).toString("base64url"),
+      CMS_ENCRYPTION_KEY: randomBytes(32).toString("base64"),
+    };
+    const logs = async () => (await docker(["logs", name])).output;
+    const start = async (): Promise<string | null> => {
+      const started = await docker(dockerRunArgs(name, tag, port, volume, env));
+      if (started.status !== 0) return `the container did not start:\n${started.output}`;
+      for (let i = 0; i < 120; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        try {
+          if ((await fetch(`${base}/api/health`)).ok) return null;
+        } catch {}
+      }
+      return `the container did not answer its health check:\n${await logs()}`;
+    };
+
+    const first = await start();
+    if (first !== null) return [first];
+    const token = setupToken(await logs());
+    if (token === null) return [`the container logged no setup token:\n${await logs()}`];
+    const admin = { email: "admin@example.com", password: "image-check-password" };
+    const installed = await fetch(`${base}/api/install`, {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: base },
+      body: JSON.stringify({
+        token,
+        siteName: "Image check",
+        locale: "en",
+        admin: { name: "Admin", ...admin },
+        sampleContent: true,
+      }),
+    });
+    if (installed.status !== 201)
+      return [`the image's install answered ${installed.status}: ${await installed.text()}`];
+    const cookie = installed.headers
+      .getSetCookie()
+      .map((c) => c.split(";")[0])
+      .join("; ");
+    let state = "loading";
+    for (let i = 0; i < 240 && state === "loading"; i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      const res = await fetch(`${base}/api/system/sample-content`, { headers: { cookie } });
+      state = ((await res.json()) as { status: string }).status;
+    }
+    if (state !== "loaded") return [`the image's sample content is ${state}, not loaded`];
+    const picture = (await (await fetch(`${base}/`)).text()).match(
+      /<img[^>]+src="(\/media\/[^"]+)"/,
+    )?.[1];
+    if (picture === undefined) return ["the image's home page shows no picture"];
+
+    // A deploy: the container goes, another starts on the same volume.
+    const stopped = await docker(["stop", name]);
+    const exit = (await docker(["inspect", "--format", "{{.State.ExitCode}}", name])).output.trim();
+    if (stopped.status !== 0 || exit !== "0")
+      return [`SIGTERM stopped the container with exit code ${exit}:\n${await logs()}`];
+    await docker(["rm", name]);
+    const second = await start();
+    if (second !== null) return [`after recreating it: ${second}`];
+    const problems: string[] = [];
+    if (!(await (await fetch(`${base}/`)).text()).includes("Welcome to your new site"))
+      problems.push("after recreating the container, the sample content is gone");
+    if (!(await fetch(`${base}${picture}`)).ok)
+      problems.push(`after recreating the container, ${picture} is gone`);
+    const signIn = await fetch(`${base}/api/auth/sign-in/email`, {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: base },
+      body: JSON.stringify(admin),
+    });
+    if (!signIn.ok)
+      problems.push(
+        `after recreating the container, the admin's sign-in answered ${signIn.status}`,
+      );
+    return problems;
+  } finally {
+    await removeAll();
+    writeFileSync(dockerfile, own);
+  }
+}
+
 /** Step 4: a site created with each package manager, as a developer would. */
 async function testSites(
   packed: readonly Packed[],
   version: string,
   lockfiles: string,
+  image: boolean,
 ): Promise<{ problems: string[]; sites: SiteReport[] }> {
   return withRegistry(
     packed.map((p) => p.file),
     new Date(Date.now() - 60 * 1000),
-    async (_registry, env) => {
+    async (registry, env) => {
       const problems: string[] = [];
       const sites: SiteReport[] = [];
       for (const packageManager of ["pnpm", "npm"] as const) {
@@ -689,10 +841,12 @@ async function testSites(
       );
       if (created.status !== 0)
         problems.push(`pnpm create coreleaf --starter blog failed:\n${created.output}`);
-      else
+      else {
         problems.push(
           ...(await serve(join(parent, "blog"), "a blog site", true, "Welcome to your new site")),
         );
+        if (image) problems.push(...(await testImage(join(parent, "blog"), registry.url)));
+      }
       rmSync(parent, { recursive: true, force: true });
       return { problems, sites };
     },
@@ -895,7 +1049,7 @@ const versionOf = async (command: string) =>
 
 async function main(argv: readonly string[]): Promise<number> {
   const usage =
-    "Usage: node scripts/packages.ts <out folder> [--site | --unlocked [--managers pnpm,npm]] | --audit | --published <version>";
+    "Usage: node scripts/packages.ts <out folder> [--site [--docker] | --unlocked [--managers pnpm,npm]] | --audit | --published <version>";
   const published = argv.indexOf("--published");
   if (published !== -1) {
     const version = argv[published + 1] ?? "";
@@ -965,9 +1119,12 @@ async function main(argv: readonly string[]): Promise<number> {
       if (!own.paths.includes(`lockfiles/${file}`))
         problems.push(`create-coreleaf: lockfiles/${file} is not in it`);
     problems.push(...shipsStarters(own));
+    for (const file of ["Dockerfile.pnpm", "Dockerfile.npm", "dockerignore"])
+      if (!own.paths.includes(`docker/${file}`))
+        problems.push(`create-coreleaf: docker/${file} is not in it`);
     // Step 4.
     if (problems.length === 0) {
-      const tested = await testSites(packed, version, lockfiles);
+      const tested = await testSites(packed, version, lockfiles, argv.includes("--docker"));
       problems.push(...tested.problems);
       for (const s of tested.sites)
         summary.push(

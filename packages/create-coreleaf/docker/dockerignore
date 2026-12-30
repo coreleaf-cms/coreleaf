@@ -1,0 +1,8 @@
+# What never goes into the site's image: its secrets, its data and what the
+# image installs itself.
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+.git/
