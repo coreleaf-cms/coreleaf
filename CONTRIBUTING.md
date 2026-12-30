@@ -22,6 +22,7 @@ pnpm dev                                   # http://localhost:3000/admin/
 | `pnpm format`           | Apply formatting and safe fixes                                                     |
 | `pnpm typecheck`        | Type-check every package                                                            |
 | `pnpm test`             | Run every test suite (Vitest)                                                       |
+| `pnpm test:ci`          | The same, with 30 s a test instead of 5, as CI runs it on a loaded runner           |
 | `pnpm build`            | Build every package to `dist/`                                                      |
 | `pnpm docs`             | The documentation (`apps/docs`)                                                     |
 | `pnpm changeset`        | Record a change for the next release                                                |

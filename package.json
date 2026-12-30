@@ -12,6 +12,7 @@
     "build": "turbo run build --filter=!@coreleaf/docs",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test && vitest run --dir scripts",
+    "test:ci": "turbo run test -- --testTimeout=30000 && vitest run --dir scripts --testTimeout=30000",
     "test:s3-live": "node scripts/test-s3-live.ts",
     "lint": "biome check . && node scripts/check-boundaries.ts && node scripts/check-admin-colors.ts && pnpm --filter @coreleaf/docs reference:check",
     "format": "biome check --write .",

@@ -35,7 +35,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
+      # 30 s a test instead of Vitest's 5: a loaded runner is slower than a laptop. Locally,
+      # pnpm test keeps the 5 s, so a test that grows slow is still seen there first.
+      - run: pnpm test:ci
       - run: pnpm build
 
       # The bundled packages, built, pass the check a zip uploaded from the admin gets (ADR 0044).
@@ -162,7 +164,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm test:ci
 
       # The phase 2 exit test against Postgres, in an empty database of its
       # own; the admin job runs it on SQLite with the other end-to-end tests.
