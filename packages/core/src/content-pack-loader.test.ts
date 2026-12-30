@@ -193,7 +193,10 @@ function deferred() {
   return { promise, resolve };
 }
 
-describe.each(testDialects())("the content pack's loader on %s", (dialect) => {
+// A load writes media, entries, menus, singletons and settings, and undoing it
+// reads them back: seconds against Postgres on a loaded CI runner, past the
+// default 5 s.
+describe.each(testDialects())("the content pack's loader on %s", { timeout: 30_000 }, (dialect) => {
   let test: TestDatabase;
   let root: string;
   let tempDir: string;
