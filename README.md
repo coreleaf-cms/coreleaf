@@ -52,6 +52,12 @@ Questions, ideas and bugs go to [GitHub's issues](https://github.com/coreleaf-cm
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to work on CoreLeaf itself: the monorepo, its commands and the rules a change follows. Every architecture decision is an ADR in [`docs/adr`](docs/adr/README.md); [`docs/architecture.md`](docs/architecture.md) is the architecture's reference.
 
+## Support the project
+
+CoreLeaf is free and open source. If it's useful to you, you can
+[buy me a coffee](https://buymeacoffee.com/jfreites). Feedback and
+bug reports help just as much.
+
 ## License
 
 The code is under the [Apache License 2.0](LICENSE) ([NOTICE](NOTICE)); the starters in `starters/` are under [MIT-0](starters/LICENSE), so a site built from one owes nothing. The name CoreLeaf and its logo are trademarks, not licensed with the code: see [TRADEMARK.md](TRADEMARK.md).

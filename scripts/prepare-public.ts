@@ -27,7 +27,7 @@ const ROOT = join(import.meta.dirname, "..");
 /** What may be public: a tracked path is public when one of these matches it. */
 export const PUBLIC: readonly RegExp[] = [
   /^\.changeset\/.+/,
-  /^\.github\/dependabot\.yml$/,
+  /^\.github\/(dependabot|FUNDING)\.yml$/,
   /^\.github\/ISSUE_TEMPLATE\/[a-z]+\.yml$/,
   /^\.github\/workflows\/(ci|deploy|docs|from-npm|node-versions|weekly)\.yml$/,
   /^\.(gitignore|nvmrc|pnpmfile\.mjs)$/,
@@ -79,6 +79,23 @@ const TEST_SECRETS = [
   "s3cret-api-key",
 ];
 
+/**
+ * Public texts that hold a forbidden term on purpose, allowed only exactly as
+ * written: the project's funding page. The term itself stays forbidden
+ * everywhere else, on the same line too.
+ */
+export const KNOWN_TERM_TEXTS = ["https://buymeacoffee.com/jfreites", "buy_me_a_coffee: jfreites"];
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+
+/** A line without the texts of `KNOWN_TERM_TEXTS`, each only where it ends a word. */
+function withoutKnownTermTexts(line: string): string {
+  return KNOWN_TERM_TEXTS.reduce(
+    (rest, known) => rest.replace(new RegExp(`${escapeRegExp(known)}(?![\\w-])`, "g"), " "),
+    line,
+  );
+}
+
 /** Paths of sample files that are fake on purpose. */
 const KNOWN_PATHS = [/^file:\/\/\/C:\/Users\/Ana\//];
 
@@ -110,7 +127,7 @@ export function textFindings(file: string, text: string, terms: readonly string[
   const lines = text.split("\n");
   lines.forEach((content, index) => {
     const line = index + 1;
-    const squashed = squash(content);
+    const squashed = squash(withoutKnownTermTexts(content));
     for (const term of terms)
       if (squashed.includes(squash(term))) found.push({ file, line, kind: "term", text: term });
     for (const [email, domain = ""] of content.matchAll(
