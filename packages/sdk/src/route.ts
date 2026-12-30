@@ -61,6 +61,11 @@ export interface RouteContract<
   /** Hono syntax: `/api/collections/:collection/entries/:id`. */
   readonly path: string;
   readonly summary: string;
+  /**
+   * For the admin alone: it may change in any version, and the reference
+   * says so. A client of the API should not rely on it.
+   */
+  readonly internal?: true;
   readonly params?: P;
   readonly query?: Q;
   readonly body?: B;

@@ -52,6 +52,7 @@ The admin's API, as `@coreleaf/sdk` declares it: the server implements each cont
 | GET | `/api/collections/:collection/entries/:id/revisions` | Revisions of an entry |
 | POST | `/api/collections/:collection/entries/:id/revisions/:revisionId/restore` | Put the values of a revision back, as a new change |
 | POST | `/api/collections/:collection/entries/:id/status` | Change the status of an entry (draft, review, scheduled, published, archived) |
+| GET | `/api/collections/:collection/entries/:id/template-reads` | **Internal**, for the admin; it may change in any version. What the template of an entry's page reads besides it, and whether it shows its text; needs permission to edit the entry |
 | POST | `/api/collections/:collection/entries/:id/trash` | Move an entry to the trash |
 | GET | `/api/collections/:collection/templates` | The named templates the active theme offers for a collection's entries |
 

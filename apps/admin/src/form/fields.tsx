@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   type ComponentType,
   createContext,
+  Fragment,
   lazy,
   type ReactNode,
   Suspense,
@@ -763,19 +764,34 @@ function FieldInput(props: InputProps) {
 }
 
 /** The fields of a definition, in order; `only` shows some of them (a column of the form). */
-export function GeneratedFields({ only }: { only?: readonly Field[] | undefined } = {}) {
+/** Something shown just before or after a field of the form, by the field's name. */
+export interface AroundFields {
+  readonly before?: Readonly<Record<string, ReactNode>>;
+  readonly after?: Readonly<Record<string, ReactNode>>;
+}
+
+export function GeneratedFields({
+  only,
+  around = {},
+}: {
+  only?: readonly Field[] | undefined;
+  around?: AroundFields | undefined;
+} = {}) {
   const context = useGeneratedFormContext();
   const fields = only ?? context.fields;
   return (
     <div className="flex flex-col gap-5">
       {fields.map((field) => (
-        <FieldInput
-          key={field.name}
-          field={field}
-          name={field.name}
-          errorPath={`values.${field.name}`}
-          topField={field.name}
-        />
+        <Fragment key={field.name}>
+          {around.before?.[field.name]}
+          <FieldInput
+            field={field}
+            name={field.name}
+            errorPath={`values.${field.name}`}
+            topField={field.name}
+          />
+          {around.after?.[field.name]}
+        </Fragment>
       ))}
     </div>
   );

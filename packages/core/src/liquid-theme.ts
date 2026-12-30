@@ -30,6 +30,7 @@ import {
   TemplateNameSchema,
   THEME_ERROR_VARIABLES,
   ThemeErrorDataSchema,
+  toSnakeCase,
   variableName,
 } from "@coreleaf/schema";
 import type { ThemeManifest } from "@coreleaf/schema/manifests";
@@ -83,6 +84,51 @@ export function readsOf(paths: readonly (readonly (string | number)[])[] | null)
     }
   }
   return { terms, neighbors };
+}
+
+/** The names a page's entry has in its template: `page`, and `post` when it is a post. */
+const ENTRY_ROOTS = new Set(["page", "post"]);
+
+/**
+ * Whether variable paths show an entry's text, its first rich text field
+ * (`body` when it is called that in snake_case, `page.body` always). Only a
+ * sure `false`: the entry passed whole (`{% render "card", entry: page %}`,
+ * an assign), read by a computed key, its `fields` as a whole, its
+ * `field_list` or its `summary` (the start of its text) count as showing
+ * it, and so does an analysis that failed.
+ */
+export function showsText(
+  paths: readonly (readonly (string | number)[])[] | null,
+  field: string,
+): boolean {
+  if (paths === null) return true;
+  const name = toSnakeCase(field);
+  for (const path of paths) {
+    const [root, key, sub] = path;
+    if (typeof root !== "string" || !ENTRY_ROOTS.has(root)) continue;
+    if (key === undefined || key === "*") return true;
+    if (key === "body" || key === "field_list" || key === "summary") return true;
+    if (key === "fields" && (sub === undefined || sub === "*" || sub === name)) return true;
+  }
+  return false;
+}
+
+/** What a template reads besides the page's entry, for the admin's editor (ADR 0058, amended). */
+export interface TemplateReads {
+  /** The singletons and collections its data block queries, in its order; never the layout's. */
+  readonly singletons: readonly string[];
+  readonly collections: readonly string[];
+}
+
+/** The singletons and collections a template's data block queries. */
+export function templateReads(queries: Queries): TemplateReads {
+  const singletons = new Set<string>();
+  const collections = new Set<string>();
+  for (const query of Object.values(queries)) {
+    if (query.kind === "singleton") singletons.add(query.slug);
+    if (query.kind === "entries" || query.kind === "entry") collections.add(query.collection);
+  }
+  return { singletons: [...singletons], collections: [...collections] };
 }
 
 export interface CompiledLiquidTheme {

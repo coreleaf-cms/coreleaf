@@ -128,6 +128,15 @@ export const namedTemplatesQuery = (collection: string) =>
     queryFn: () => cms.request(api.entries.templates, { params: { collection } }),
   });
 
+/** What else the template of an entry's page shows, for its editor; fetched again on every visit. */
+export const templateReadsQuery = (collection: string, id: string, template: string | null) =>
+  queryOptions({
+    // Its template in the key: saving another one asks again.
+    queryKey: ["template-reads", collection, id, template],
+    queryFn: () => cms.request(api.entries.templateReads, { params: { collection, id } }),
+    staleTime: 0,
+  });
+
 /** Settings → Appearance: the themes, and the active one's tokens (`theme:manage`). */
 export const appearanceThemesQuery = queryOptions({
   queryKey: ["appearance", "themes"],

@@ -8,6 +8,8 @@ import {
   LIQUID_THEME_LIMITS,
   readLiquidThemeFiles,
   readsOf,
+  showsText,
+  templateReads,
 } from "./liquid-theme.ts";
 
 const manifest = {
@@ -324,6 +326,52 @@ describe("A Liquid theme, compiled", () => {
     const { "locales/en.json": _, ...rest } = GOOD;
     const result = compile(rest);
     expect(result.warnings.map((found) => found.file)).toContain("locales/en.json");
+  });
+});
+
+describe("What a template shows besides its entry (0.6.1)", () => {
+  it("is sure the text is hidden only when no path of the entry may show it", () => {
+    // Shown: its body, its fields whole or by name, its list of fields, its summary.
+    for (const path of [
+      ["page", "body"],
+      ["post", "body"],
+      ["page", "fields", "long_text"],
+      ["page", "fields"],
+      ["page", "fields", "*"],
+      ["page", "field_list"],
+      ["page", "summary"],
+    ]) {
+      expect(showsText([path], "longText"), path.join(".")).toBe(true);
+    }
+    // In doubt: passed whole, read by a computed key, or an analysis that failed.
+    expect(showsText([["page"]], "body")).toBe(true);
+    expect(showsText([["page", "*"]], "body")).toBe(true);
+    expect(showsText(null, "body")).toBe(true);
+    // Hidden: other fields of the page, and anything of other names.
+    expect(
+      showsText(
+        [
+          ["page", "title"],
+          ["page", "fields", "subtitle"],
+          ["item", "body"],
+          ["listing", "items"],
+        ],
+        "body",
+      ),
+    ).toBe(false);
+  });
+
+  it("lists the singletons and collections a data block queries, once each", () => {
+    expect(
+      templateReads({
+        a: { kind: "singleton", slug: "contact" },
+        b: { kind: "entries", collection: "posts" },
+        c: { kind: "entry", collection: "team", ref: { slug: "ada" } },
+        d: { kind: "entries", collection: "posts" },
+        e: { kind: "menu", location: "header" },
+        f: { kind: "terms", taxonomy: "tags" },
+      } as never),
+    ).toEqual({ singletons: ["contact"], collections: ["posts", "team"] });
   });
 });
 

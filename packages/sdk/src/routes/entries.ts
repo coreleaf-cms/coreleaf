@@ -105,6 +105,28 @@ export const NamedTemplatesResponseSchema = z.strictObject({
 
 export type NamedTemplatesResponse = z.infer<typeof NamedTemplatesResponseSchema>;
 
+/** Something a template shows besides the entry, linked from its editor. */
+const TemplateReadSchema = z.strictObject({ slug: z.string(), label: z.string() });
+
+/**
+ * What the template of an entry's page reads besides the entry, as the
+ * site chooses it: the singletons and other collections its data block
+ * queries that the user may edit, and whether it shows the entry's text.
+ */
+export const TemplateReadsResponseSchema = z.strictObject({
+  /** The template's file, `templates/home.liquid`; `null` without a theme that shows the entry. */
+  template: z.string().nullable(),
+  singletons: z.array(TemplateReadSchema),
+  collections: z.array(TemplateReadSchema),
+  /**
+   * `false` only when sure that neither the template, its parts nor the
+   * layout show the entry's first rich text field; `null` without one.
+   */
+  showsText: z.boolean().nullable(),
+});
+
+export type TemplateReadsResponse = z.infer<typeof TemplateReadsResponseSchema>;
+
 const BASE = "/api/collections/:collection/entries";
 const ONE = `${BASE}/:id`;
 
@@ -196,6 +218,15 @@ export const entries = {
     summary: "Put the values of a revision back, as a new change",
     params: RevisionParamsSchema,
     response: json(EntryResponseSchema),
+  }),
+  templateReads: defineRoute({
+    method: "GET",
+    path: `${ONE}/template-reads`,
+    summary:
+      "What the template of an entry's page reads besides it, and whether it shows its text; needs permission to edit the entry",
+    internal: true,
+    params: EntryParamsSchema,
+    response: json(TemplateReadsResponseSchema),
   }),
   templates: defineRoute({
     method: "GET",

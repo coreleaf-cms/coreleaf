@@ -46,6 +46,7 @@ import {
 } from "./entry-sidebar.tsx";
 import { FormScreen } from "./form-screen.tsx";
 import { Revisions, revisionsKey } from "./revisions.tsx";
+import { AlsoShows, TextHidden } from "./template-reads.tsx";
 
 const session = getRouteApi("/session");
 
@@ -425,6 +426,48 @@ export function EntryEditor({
     </div>
   );
   const editable = actions.length > 0;
+  // Between the title and the body: what else the page shows, and a notice when its text is never shown.
+  const text = columns.main.find((field) => field.type === "richText")?.name;
+  const after = columns.main[0]?.name;
+  // The route needs permission to edit: a read-only view never asks.
+  const around =
+    current === null || !editable
+      ? undefined
+      : {
+          after:
+            after === undefined || after === text
+              ? {}
+              : {
+                  [after]: (
+                    <AlsoShows
+                      collection={definition.slug}
+                      id={current.id}
+                      template={current.template}
+                    />
+                  ),
+                },
+          before:
+            text === undefined
+              ? {}
+              : {
+                  [text]: (
+                    <>
+                      {after === text && (
+                        <AlsoShows
+                          collection={definition.slug}
+                          id={current.id}
+                          template={current.template}
+                        />
+                      )}
+                      <TextHidden
+                        collection={definition.slug}
+                        id={current.id}
+                        template={current.template}
+                      />
+                    </>
+                  ),
+                },
+        };
 
   return (
     <>
@@ -473,6 +516,7 @@ export function EntryEditor({
         actions={actionButtons}
         badge={current !== null && <StatusBadge status={current.status} />}
         fields={columns.main}
+        around={around}
         aside={{
           label: t("entry.publishing"),
           content: (

@@ -11,7 +11,7 @@ import {
 import type { Field } from "@coreleaf/schema";
 import { useBlocker } from "@tanstack/react-router";
 import { type ReactNode, useId, useSyncExternalStore } from "react";
-import { FormErrors, GeneratedFields } from "../form/fields.tsx";
+import { type AroundFields, FormErrors, GeneratedFields } from "../form/fields.tsx";
 import { type GeneratedForm, GeneratedFormContext } from "../form/use-generated-form.ts";
 import { useIssueText } from "../issues.ts";
 import { coreMessages } from "../messages.ts";
@@ -69,6 +69,7 @@ export function FormScreen({
   saved,
   aside,
   fields,
+  around,
   parents = [],
   badge,
 }: {
@@ -94,6 +95,8 @@ export function FormScreen({
   aside?: { label: string; content: ReactNode } | undefined;
   /** The fields of the main column, in order. Default: every field. */
   fields?: readonly Field[] | undefined;
+  /** Shown before or after some of the main column's fields. */
+  around?: AroundFields | undefined;
   /** Next to the title, on a screen with a side column: the entry's status. */
   badge?: ReactNode;
 }) {
@@ -123,7 +126,7 @@ export function FormScreen({
           <div className="flex flex-col gap-6 @4xl:grid @4xl:grid-cols-[minmax(0,1fr)_18rem] @4xl:items-start">
             <div className="flex min-w-0 flex-col gap-6">
               {before}
-              <GeneratedFields only={fields} />
+              <GeneratedFields only={fields} around={around} />
               <FormErrors />
             </div>
             <aside aria-label={aside.label} className="flex flex-col gap-4">

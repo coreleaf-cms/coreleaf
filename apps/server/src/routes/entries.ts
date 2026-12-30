@@ -1,14 +1,22 @@
 import {
+  type CapabilityRegistry,
   type EntriesService,
   type Entry,
   NotFoundError,
+  readReadingSettings,
   type SchemaRegistry,
+  type SettingsService,
+  showsText,
   type Themes,
+  templateReads,
   type UsersService,
 } from "@coreleaf/core";
+import { selectTemplate, type TemplateTarget } from "@coreleaf/render";
 import {
   CreateEntryInputSchema,
   collectionToEntrySchema,
+  effectivePostsPage,
+  isPublicField,
   UpdateEntryInputSchema,
 } from "@coreleaf/schema";
 import {
@@ -54,6 +62,8 @@ export interface EntryRoutesContext {
 export interface TemplateRoutesContext {
   registry: SchemaRegistry;
   system: { themes: Themes };
+  capabilities: CapabilityRegistry;
+  settings: SettingsService;
 }
 
 /**
@@ -71,10 +81,83 @@ export function entryResponder({ entries, users }: EntryRoutesContext) {
 /** Entry routes of every collection (ADR 0017). */
 export function entryRoutes(
   routes: RouteRegistry,
-  { entries, users, registry, system }: EntryRoutesContext & TemplateRoutesContext,
+  {
+    entries,
+    users,
+    registry,
+    system,
+    capabilities,
+    settings,
+  }: EntryRoutesContext & TemplateRoutesContext,
 ): void {
   const respond = entryResponder({ entries, users });
   const contracts = api.entries;
+
+  // For the editor: what else its page shows, from the template the site would choose.
+  routes.implement(contracts.templateReads, {
+    access: "session",
+    async handler({ params, actor }) {
+      const entry = await entries.get(params.collection, params.id, { actor });
+      const own = actor.type === "user" && entry.author === actor.id;
+      capabilities.require(actor, own ? "content:edit" : "content:edit_others", "edit this entry");
+      const { collection } = registry.collections.require(params.collection);
+      const text = collection.fields.find(
+        (field) => field.type === "richText" && isPublicField(field),
+      );
+      const theme = system.themes.active();
+      const nothing = { template: null, singletons: [], collections: [], showsText: null };
+      if (theme === null || entry.deletedAt !== null) return nothing;
+
+      // The same choice as the public site's: the front page, the posts page or the entry's own.
+      const reading = await readReadingSettings((key) => settings.value(key));
+      const special = registry.canBeFrontPage(collection.slug);
+      const templates = registry.templatesOf(collection.slug);
+      const postsPage = special && effectivePostsPage(reading) === entry.id;
+      const shown = {
+        collection: collection.slug,
+        slug: entry.slug,
+        template: entry.template,
+        templates,
+      };
+      const target: TemplateTarget = postsPage
+        ? { kind: "index-page" }
+        : special && reading["reading.frontPage"] === entry.id
+          ? { kind: "front-page", shows: "page", ...shown }
+          : { kind: "entry", ...shown };
+      const selected = selectTemplate(target, theme.liquid.templates);
+      if (selected === null) return nothing;
+      const name =
+        selected.template.kind === "named"
+          ? `${selected.template.collection}/${selected.template.name}`
+          : selected.template.name;
+      const path = `templates/${name}`;
+      const reads = templateReads(theme.liquid.queries(path));
+      const singletons = capabilities.can(actor, "singletons:edit")
+        ? reads.singletons.flatMap((slug) => {
+            const found = registry.singletons.get(slug)?.singleton;
+            return found === undefined ? [] : [{ slug, label: found.label }];
+          })
+        : [];
+      // Its own collection is where the editor already is.
+      const collections = capabilities.can(actor, "content:edit")
+        ? reads.collections.flatMap((slug) => {
+            if (slug === collection.slug) return [];
+            const found = registry.collections.get(slug)?.collection;
+            return found === undefined ? [] : [{ slug, label: found.labels.plural }];
+          })
+        : [];
+      // The posts page shows the index: never its entry. Otherwise the template, its parts and the layout.
+      const engine = theme.liquid.engine;
+      const shows =
+        text === undefined
+          ? null
+          : !postsPage &&
+            [path, "layout"].some(
+              (file) => engine.has(file) && showsText(engine.paths(file), text.name),
+            );
+      return { template: `${path}.liquid`, singletons, collections, showsText: shows };
+    },
+  });
 
   // Not secret: `theme.json` lists them. The entry form offers them.
   routes.implement(contracts.templates, {

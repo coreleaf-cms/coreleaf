@@ -163,7 +163,10 @@ export {
   type LiquidThemeResult,
   readLiquidThemeFiles,
   readsOf,
+  showsText,
+  type TemplateReads,
   type ThemeReads,
+  templateReads,
 } from "./liquid-theme.ts";
 export {
   DEFAULT_LOCALE_SETTING,

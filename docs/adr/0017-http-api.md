@@ -165,3 +165,25 @@ Found while planning the preview: only uploads had a limit. Any other body of th
 - **Entries never moved** keep no position: they come after every numbered one, by creation date. Moving one numbers the whole level in the order it showed, so turning `sortable` on keeps the order a collection already had. The list orders by `position` with the same tiebreak, creation then id, so what the admin shows and what a move counts agree.
 - **Queries.** `orderBy=position` in the list, and `order.by: "position"` in a theme's query, work on a sortable collection too.
 - **The admin.** A sortable collection's list opens in its manual order. Up to 200 entries (two of the API's pages) it shows them all, each with a handle to drag it by pointer or keyboard; past that it keeps its pages, and each row's menu has Move up, Move down and Move to position, which look up a neighbour on another page when they need one. With a search or a filter the order shows but does not change. The tree of a hierarchical collection drags siblings the same way.
+
+## Amendment (2026-12-30, 0.6.1): internal routes, and what a template reads
+
+A route may be marked `internal` in its contract: it exists for the admin
+alone, the reference says so, and it may change in any version, patch
+releases included. A client of the API should not rely on one.
+
+The first is `GET /api/collections/:collection/entries/:id/template-reads`,
+for the entry editor's "This page also shows…". It needs permission to edit
+the entry, chooses the template as the public site does (the front page, the
+posts page, a named template or the collection's own), and answers:
+
+- the singletons and other collections its data block queries, only those the
+  user may edit; never the layout's, which every page shares, nor the entry's
+  own collection, where the editor already is;
+- `showsText: false` only when neither the template, its parts nor the layout
+  may show the entry's first rich text field. Any doubt (the entry passed
+  whole to a part, a computed key, an analysis that failed) counts as shown:
+  a false warning is worse than none. `null` without such a field.
+
+The answer comes from the static analysis the page cache already uses
+(ADR 0058): no configuration, and no rendering.

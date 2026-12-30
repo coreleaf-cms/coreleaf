@@ -823,6 +823,10 @@ export default {
   "entry.templateNotOffered": "El tema activo no ofrece esta plantilla",
   "entry.templateKept": "{name} (no ofrecida)",
   "entry.details": "Detalles",
+  "entry.alsoShows": "Esta página también muestra",
+  "entry.alsoShowsHint": "Se editan aparte de esta entrada: su plantilla los lee.",
+  "entry.textHidden":
+    "Esta plantilla no muestra este texto. Puedes escribirlo, pero esta página no lo mostrará.",
   "entry.statusTitle": "Estado",
   "entry.slug": "Slug",
   "entry.slugHelp": "Déjalo vacío para generarlo a partir del contenido.",

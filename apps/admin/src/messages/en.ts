@@ -809,6 +809,10 @@ export default {
   "entry.templateNotOffered": "Template not offered by the active theme",
   "entry.templateKept": "{name} (not offered)",
   "entry.details": "Details",
+  "entry.alsoShows": "This page also shows",
+  "entry.alsoShowsHint": "Edited apart from this entry: its template reads them.",
+  "entry.textHidden":
+    "This template does not show this text. You can still write it, but this page will not display it.",
   "entry.statusTitle": "Status",
   "entry.slug": "Slug",
   "entry.slugHelp": "Leave it empty to make it from the content.",

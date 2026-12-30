@@ -449,7 +449,13 @@ const footerSite = mkdtempSync(join(tmpdir(), "cms-e2e-footer-"));
 const footerOrigin = `http://localhost:${FOOTER_FORM_SITE.port}`;
 const footerTheme: Record<string, string> = {
   "package.json": JSON.stringify({ name: "theme-footer", version: "1.0.0" }),
-  "theme.json": JSON.stringify({ engines: { cms: ">=0.1.0" } }),
+  // "Plain" pages (editor-reads.spec.ts): the footer and the latest posts, never the page's text.
+  "theme.json": JSON.stringify({
+    engines: { cms: ">=0.1.0" },
+    namedTemplates: { pages: { plain: { label: "Plain" } } },
+  }),
+  "templates/pages/plain.liquid":
+    '{% data %}{ "footer": { "singleton": "footer" }, "latest": { "entries": "posts", "limit": 3 } }{% enddata %}<h1>{{ page.title }}</h1>{{ footer.fields.note }}{% for post in latest %}<p>{{ post.title }}</p>{% endfor %}',
   "layout.liquid": [
     '{% data %}{ "footer": { "singleton": "footer" } }{% enddata %}',
     '<!DOCTYPE html><html lang="{{ site.locale }}"><head><title>{{ page.title }}</title></head>',
@@ -509,7 +515,7 @@ export default defineConfig({
         /landing\.spec\.ts/,
         /starters\.spec\.ts/,
         /forms-site\.spec\.ts/,
-        /footer-form\.spec\.ts/,
+        /(footer-form|editor-reads)\.spec\.ts/,
         /base-theme\.spec\.ts/,
         /sections\.spec\.ts/,
         /members\.spec\.ts/,
@@ -576,7 +582,7 @@ export default defineConfig({
     },
     {
       name: "footer-form",
-      testMatch: /footer-form\.spec\.ts/,
+      testMatch: /(footer-form|editor-reads)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: footerOrigin },
     },
     {

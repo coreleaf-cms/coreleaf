@@ -244,7 +244,11 @@ function apiPage(): string {
   )) {
     const group = route.path.split("/")[2] ?? "";
     const rows = groups.get(group) ?? [];
-    rows.push(`| ${route.method} | ${code(route.path)} | ${cell(route.summary)} |`);
+    const summary =
+      route.internal === true
+        ? `**Internal**, for the admin; it may change in any version. ${route.summary}`
+        : route.summary;
+    rows.push(`| ${route.method} | ${code(route.path)} | ${cell(summary)} |`);
     groups.set(group, rows);
   }
   const sections = [...groups].map(
