@@ -1,7 +1,7 @@
 {%- comment -%}
   A post: its topic, title, summary as a standfirst, date and reading time;
   its cover; its body, with a drop cap; its terms; then the previous post
-  and the next one, by date.
+  and the next one, by date, and the way back to every post.
 {%- endcomment -%}
 {%- assign words = post.body | strip_html | split: " " | size -%}
 {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
@@ -29,4 +29,7 @@
   <li class="pager-next"><a class="pager-link" href="{{ post.next.url }}" rel="next"><small>{{ "next" | t }}</small><span>{{ post.next.title }}</span></a></li>
   {%- endif %}
 </ul></nav>
+{%- endif %}
+{%- if post.listing_url %}
+<p class="all-posts"><a href="{{ post.listing_url }}">{{ "all_posts" | t }}</a></p>
 {%- endif -%}

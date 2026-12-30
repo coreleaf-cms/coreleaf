@@ -64,6 +64,8 @@ export interface ThemeReads {
   readonly terms: boolean;
   /** `page.previous` or `page.next`, under any name. */
   readonly neighbors: boolean;
+  /** `page.listing_url`, under any name. */
+  readonly listingUrl: boolean;
 }
 
 /**
@@ -73,17 +75,19 @@ export interface ThemeReads {
  * root counts. A failed analysis reads everything.
  */
 export function readsOf(paths: readonly (readonly (string | number)[])[] | null): ThemeReads {
-  if (paths === null) return { terms: true, neighbors: true };
+  if (paths === null) return { terms: true, neighbors: true, listingUrl: true };
   let terms = false;
   let neighbors = false;
+  let listingUrl = false;
   for (const path of paths) {
     for (const [i, part] of path.entries()) {
       if (i === 0) continue;
       if (part === "terms" && !(i === 1 && path[0] === "page")) terms = true;
       if (part === "previous" || part === "next") neighbors = true;
+      if (part === "listing_url") listingUrl = true;
     }
   }
-  return { terms, neighbors };
+  return { terms, neighbors, listingUrl };
 }
 
 /** The names a page's entry has in its template: `page`, and `post` when it is a post. */
@@ -889,13 +893,15 @@ export function compileLiquidTheme(
     if (known !== undefined) return known;
     let terms = false;
     let neighbors = false;
+    let listingUrl = false;
     for (const file of [path, "layout"]) {
       if (!engine.has(file)) continue;
       const read = readsOf(engine.paths(file));
       terms ||= read.terms;
       neighbors ||= read.neighbors;
+      listingUrl ||= read.listingUrl;
     }
-    const found = { terms, neighbors };
+    const found = { terms, neighbors, listingUrl };
     readsByPath.set(path, found);
     return found;
   };

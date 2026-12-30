@@ -171,7 +171,7 @@ export async function readingNotices(
  * The collection of a front page entry served now: published, outside the
  * trash, of a served collection with `frontPage`; otherwise `null`.
  */
-async function servedFrontPage(
+export async function servedFrontPage(
   session: Session,
   id: string | null,
   roles: ReadingRoles,

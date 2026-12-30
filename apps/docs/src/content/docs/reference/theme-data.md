@@ -108,6 +108,7 @@ A theme's templates see plain data, every name in snake_case: a field named `fea
 | `page.next.image.variants` | list of objects | Its variants of fixed widths, narrowest first; empty for a file that is not an image |
 | `page.next.fields` | object | The fields its query names in `fields`, by name, valued as a page's (rich text is never one); empty otherwise |
 | `page.next.terms` | object | Its terms by taxonomy slug, in its order: `post.terms.tags`. In a listing, an `entries` query, `page.previous` and `page.next`; empty in a relation |
+| `page.listing_url` | string or `nil` | The path of the page that lists its collection: `/` when the front page lists the site's index, the posts page, or the collection's archive; `nil` without one |
 | `post` | object or `nil` | The same entry when it is a post (its collection is the posts' index); `nil` otherwise |
 | `listing` | object or `nil` | `nil` on an entry's page |
 | `listing.label` | string or `nil` | What it lists: an archive's collection, a term's taxonomy; `nil` for the posts |

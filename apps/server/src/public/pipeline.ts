@@ -616,7 +616,7 @@ export function publicPipeline(options: PublicPipelineOptions) {
         page.entry === undefined ? null : { id: page.entry.id, collection: page.entry.collection };
       // What costs queries only when the template, the layout or their parts read it.
       const loadsOnRead = liquid.reads(liquidPath);
-      const [own, outer, routed, menus, near] = await Promise.all([
+      const [own, outer, routed, menus, near, listingOf] = await Promise.all([
         options.data.run(queries.template, { where: "template", page: owned, entry: shown }),
         options.data.run(queries.layout, { where: "layout", page: owned, entry: shown }),
         page.entry === undefined ? null : options.data.expandRoute(page.entry),
@@ -624,6 +624,9 @@ export function publicPipeline(options: PublicPipelineOptions) {
         // A preview shows a draft: it has no place among the published ones.
         loadsOnRead.neighbors && page.entry !== undefined && preview === undefined
           ? options.data.neighbors(page.entry)
+          : null,
+        loadsOnRead.listingUrl && page.entry !== undefined
+          ? site.listingUrl(page.entry.collection)
           : null,
       ]);
       // The terms of every entry the page lists: the listing's, the `entries` queries'
@@ -868,6 +871,7 @@ export function publicPipeline(options: PublicPipelineOptions) {
                   preview: ownPreview,
                   previous: previousEntry ?? null,
                   next: nextEntry ?? null,
+                  listingUrl: listingOf?.url ?? null,
                 },
           isPost: shownCollection?.index === true,
           listing: listed,
@@ -974,6 +978,7 @@ export function publicPipeline(options: PublicPipelineOptions) {
         ...(added?.tags ?? []),
         ...loads.tags,
         ...(near?.tags ?? []),
+        ...(listingOf?.tags ?? []),
         ...(termed?.tags ?? []),
         "settings",
       ]);

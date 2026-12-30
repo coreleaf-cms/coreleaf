@@ -73,6 +73,7 @@ And a post:
 - `page.body` is the entry's rich text, already rendered: the one value printed without escaping, because the core made it.
 - `image_tag` writes a whole `<img>`, with its `srcset`, its `sizes`, its alternative text and its size.
 - `date` shows a date in the site's language and time zone.
+- `page.listing_url` is the page that lists every post: the front page or the posts page, as Reading sets it. It is `nil` when there is none, so the link only shows when it leads somewhere.
 
 <Aside>
 A named template is one an editor chooses per entry, such as a "Full width" page: a file `templates/pages/full-width.liquid`, declared under `namedTemplates` in `theme.json`.

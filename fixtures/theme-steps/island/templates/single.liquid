@@ -8,3 +8,7 @@
   {{ page.body }}
   {% island "copy-link", url: page.url %}<a href="{{ page.url }}">{{ "permalink" | t }}</a>{% endisland %}
 </article>
+{%- comment %} The page that lists every post: `nil` when there is none. {% endcomment %}
+{%- if page.listing_url %}
+<p><a href="{{ page.listing_url }}">{{ "all_posts" | t }}</a></p>
+{%- endif %}

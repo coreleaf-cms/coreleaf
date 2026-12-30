@@ -7,6 +7,7 @@
   "older": "Older posts",
   "published_on": "Published on {date}",
   "latest_posts": "Latest posts",
+  "all_posts": "All posts",
   "not_found": "Page not found",
   "home": "Back to the home page"
 }

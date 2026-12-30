@@ -62,6 +62,8 @@ export interface RouteEntryInput extends EntryResponse {
   /** Loaded only when the page's files read them; `nil` otherwise. */
   readonly previous?: NeighborInput | null | undefined;
   readonly next?: NeighborInput | null | undefined;
+  /** The path that lists its collection, when the page's files read it. */
+  readonly listingUrl?: string | null | undefined;
 }
 
 /** An image of the media library, with its `src` and `srcset` worked out. */
@@ -470,6 +472,7 @@ export function themeEntry(entry: RouteEntryInput, sources: ThemeDataSources): T
     terms: themeTerms(entry.assignedTerms),
     previous: neighbor(entry.previous),
     next: neighbor(entry.next),
+    listing_url: entry.listingUrl ?? null,
   };
 }
 

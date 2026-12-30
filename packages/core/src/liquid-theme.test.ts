@@ -377,16 +377,38 @@ describe("What a template shows besides its entry (0.6.1)", () => {
 
 describe("What a template reads that costs queries (ADR 0027, amended)", () => {
   it("counts terms below any root but the page's own, and previous or next under any name", () => {
-    expect(readsOf([["page", "terms", "tags"]])).toEqual({ terms: false, neighbors: false });
-    expect(readsOf([["post", "terms", "tags"]])).toEqual({ terms: true, neighbors: false });
-    expect(readsOf([["page", "previous", "terms"]])).toEqual({ terms: true, neighbors: true });
-    expect(readsOf([["older", "next", "url"]])).toEqual({ terms: false, neighbors: true });
+    expect(readsOf([["page", "terms", "tags"]])).toEqual({
+      terms: false,
+      neighbors: false,
+      listingUrl: false,
+    });
+    expect(readsOf([["post", "terms", "tags"]])).toEqual({
+      terms: true,
+      neighbors: false,
+      listingUrl: false,
+    });
+    expect(readsOf([["page", "previous", "terms"]])).toEqual({
+      terms: true,
+      neighbors: true,
+      listingUrl: false,
+    });
+    expect(readsOf([["older", "next", "url"]])).toEqual({
+      terms: false,
+      neighbors: true,
+      listingUrl: false,
+    });
     expect(readsOf([["terms"], ["listing", "previous_url"]])).toEqual({
       terms: false,
       neighbors: false,
+      listingUrl: false,
+    });
+    expect(readsOf([["post", "listing_url"]])).toEqual({
+      terms: false,
+      neighbors: false,
+      listingUrl: true,
     });
     // An analysis that failed reads everything: the page never misses its data.
-    expect(readsOf(null)).toEqual({ terms: true, neighbors: true });
+    expect(readsOf(null)).toEqual({ terms: true, neighbors: true, listingUrl: true });
   });
 
   it("follows the template, the layout and the parts they render", () => {
@@ -399,15 +421,31 @@ describe("What a template reads that costs queries (ADR 0027, amended)", () => {
       "templates/index.liquid": "<h1>{{ page.title }}</h1>{{ page.terms.tags.size }}",
       "layout.liquid": "{{ content }}{% if page.next %}{{ page.next.title }}{% endif %}",
     }).theme;
-    expect(theme?.reads("templates/home")).toEqual({ terms: true, neighbors: true });
-    expect(theme?.reads("templates/index")).toEqual({ terms: false, neighbors: true });
+    expect(theme?.reads("templates/home")).toEqual({
+      terms: true,
+      neighbors: true,
+      listingUrl: false,
+    });
+    expect(theme?.reads("templates/index")).toEqual({
+      terms: false,
+      neighbors: true,
+      listingUrl: false,
+    });
     const plain = compile({
       ...GOOD,
       "layout.liquid": "{{ content }}",
       "templates/single-posts.liquid": "<h1>{{ post.title }}</h1>",
     }).theme;
-    expect(plain?.reads("templates/single-posts")).toEqual({ terms: false, neighbors: false });
-    expect(plain?.reads("templates/home")).toEqual({ terms: false, neighbors: false });
+    expect(plain?.reads("templates/single-posts")).toEqual({
+      terms: false,
+      neighbors: false,
+      listingUrl: false,
+    });
+    expect(plain?.reads("templates/home")).toEqual({
+      terms: false,
+      neighbors: false,
+      listingUrl: false,
+    });
   });
 });
 

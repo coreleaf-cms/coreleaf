@@ -1,5 +1,13 @@
-import { type Database, publishedEntryPage, sessionOf, sitemapRoutes } from "@coreleaf/db";
 import {
+  type Database,
+  publishedEntryPage,
+  routeOfEntry,
+  sessionOf,
+  sitemapRoutes,
+} from "@coreleaf/db";
+import {
+  archivePathOf,
+  effectivePostsPage,
   type FilterParams,
   FRONT_PAGE_INDEX,
   type ReadingSettings,
@@ -8,7 +16,12 @@ import {
 import { ANONYMOUS_ACTOR } from "./access.ts";
 import type { EntriesService, Entry } from "./entries.ts";
 import { readLocaleSettings } from "./locales.ts";
-import { type PublicTarget, readReadingSettings, resolvePublicPath } from "./reading.ts";
+import {
+  type PublicTarget,
+  readReadingSettings,
+  resolvePublicPath,
+  servedFrontPage,
+} from "./reading.ts";
 import type { SchemaRegistry } from "./registry.ts";
 import type { SettingsService } from "./settings.ts";
 
@@ -56,6 +69,13 @@ export interface PublicSite {
   indexCollection(): string | null;
   /** The newest published entries of the site's index, at most `limit`; none without one. */
   latestOfIndex(limit: number): Promise<Entry[]>;
+  /**
+   * The path of the page that lists a collection (`page.listing_url`): for
+   * the site's index, `/` while the front page lists it, else the posts
+   * page; for another collection, its archive; `null` without one. With the
+   * tags of the entries it depends on: renaming or unpublishing them changes it.
+   */
+  listingUrl(collection: string): Promise<{ url: string | null; tags: string[] }>;
 }
 
 export interface PublicSiteOptions {
@@ -115,6 +135,23 @@ export function createPublicSite(options: PublicSiteOptions): PublicSite {
   }
 
   return {
+    async listingUrl(slug) {
+      const registered = registry.collections.get(slug)?.collection;
+      if (registered === undefined || !routed(slug)) return { url: null, tags: [] };
+      if (index() !== slug) return { url: archivePathOf(registered), tags: [] };
+      const settings = await reading();
+      const front = settings["reading.frontPage"];
+      const tags = front === FRONT_PAGE_INDEX ? [] : [`entry:${front}`];
+      if ((await servedFrontPage(session, front, registry)) === null) return { url: "/", tags };
+      const posts = effectivePostsPage(settings);
+      if (posts === null) return { url: null, tags };
+      const route = await routeOfEntry(session, posts);
+      const shown =
+        route !== null &&
+        registry.canBeFrontPage(route.collection) &&
+        served("collection", route.collection);
+      return { url: shown ? route.path : null, tags: [...tags, `entry:${posts}`] };
+    },
     async resolve(path) {
       return resolvePublicPath(session, path, await reading(), registry);
     },

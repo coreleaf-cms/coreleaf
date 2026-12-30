@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-07
-- Amended: 2026-12-07 (the owner's review of the task 0 decisions and the plan of task 1); 2026-12-09 (task 7: SEO, the site's files and the preview); 2026-12-29 (a listed entry's terms, and an entry's previous and next)
+- Amended: 2026-12-07 (the owner's review of the task 0 decisions and the plan of task 1); 2026-12-09 (task 7: SEO, the site's files and the preview); 2026-12-29 (a listed entry's terms, and an entry's previous and next); 2026-12-30 (`page.listing_url`)
 
 ## Context
 
@@ -296,3 +296,17 @@ It replaces the bullets of "Preview" above where they differ.
 ## Amendment (2026-12-23, ADR 0036): loads after the queries
 
 The page's load phase runs in two steps: the template's and the layout's queries, the menus and the route's entry first, in parallel; then the loads of the blocks of every rich text the page renders, from the route's documents and the `entry` and `singleton` results, in parallel too. A query's result is read once, after the visitor's access and without its internal fields, and the blocks are found in that result. The page's tags are the union of the queries' and the loads': no new tag.
+
+## Amendment (2026-12-30, 0.6.1): `page.listing_url`
+
+The entry of a page carries `listing_url`, the path of the page that lists
+its collection, by the collection's role (ADR 0046), never by its slug:
+
+- the site's index: `/` while the front page lists it; with a static front
+  page, the posts page's path; `nil` without a posts page;
+- any other collection: its archive's path, `nil` without an archive.
+
+Like `previous` and `next`, it is loaded only when the template, the layout
+or their parts read it. A page that reads it carries the tags of the front
+page and the posts page it depends on: renaming or unpublishing them changes
+it, and a change of Reading empties the cache already.

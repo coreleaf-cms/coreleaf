@@ -7,6 +7,7 @@
   "older": "Entradas anteriores",
   "published_on": "Publicado el {date}",
   "latest_posts": "Últimas entradas",
+  "all_posts": "Todas las entradas",
   "not_found": "Página no encontrada",
   "home": "Volver a la portada"
 }

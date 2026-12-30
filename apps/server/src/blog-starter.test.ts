@@ -116,6 +116,8 @@ describe("the blog starter", { timeout: 30_000 }, () => {
     const newest = await page(server, "/welcome");
     expect(newest.html).toContain('rel="prev"');
     expect(newest.html).not.toContain('rel="next"');
+    // Back to every post: the front page lists them.
+    expect(post.html).toContain('<p class="all-posts"><a href="/">All posts</a></p>');
     // A link to another post of the pack points at its address on the site.
     const welcome = await page(server, "/welcome");
     expect(welcome.html).toContain('href="/edit-this-post"');

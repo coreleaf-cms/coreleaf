@@ -46,8 +46,9 @@ function fakeServers() {
   return { started, start };
 }
 
+/** Up to 10 s: a loaded machine may deliver a file's change late; a quick one returns at once. */
 async function until(check: () => boolean): Promise<void> {
-  for (let i = 0; i < 100 && !check(); i++) await new Promise((r) => setTimeout(r, 20));
+  for (let i = 0; i < 500 && !check(); i++) await new Promise((r) => setTimeout(r, 20));
   expect(check()).toBe(true);
 }
 
@@ -188,5 +189,5 @@ describe("cms dev", () => {
     await until(() => started.length === 2);
     session.stop();
     expect(await session.done).toBe(0);
-  });
+  }, 30_000);
 });

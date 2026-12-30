@@ -174,6 +174,12 @@ export const ThemeEntrySchema = z
     next: ThemeEntrySummarySchema.nullable().describe(
       "The published entry of its collection and locale just after it by date; `nil` on the last, in a hierarchical collection and in a preview",
     ),
+    listing_url: z
+      .string()
+      .nullable()
+      .describe(
+        "The path of the page that lists its collection: `/` when the front page lists the site's index, the posts page, or the collection's archive; `nil` without one",
+      ),
   })
   .describe("The entry of the page");
 

@@ -622,6 +622,12 @@ main:focus {
   line-height: 1.25;
 }
 
+.all-posts {
+  max-width: 60rem;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+
 /* Listings: a topic, an archive */
 
 .listing-head {

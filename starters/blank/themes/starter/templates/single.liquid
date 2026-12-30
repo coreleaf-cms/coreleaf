@@ -7,3 +7,7 @@
   {%- if page.image %}{{ page.image | image_tag: sizes: "(min-width: 40rem) 40rem, 100vw" }}{% endif %}
   {{ page.body }}
 </article>
+{%- comment %} The page that lists every post: `nil` when there is none. {% endcomment %}
+{%- if page.listing_url %}
+<p><a href="{{ page.listing_url }}">{{ "all_posts" | t }}</a></p>
+{%- endif %}
