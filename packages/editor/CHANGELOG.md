@@ -1,5 +1,13 @@
 # @coreleaf/editor
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+  - @coreleaf/schema@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes

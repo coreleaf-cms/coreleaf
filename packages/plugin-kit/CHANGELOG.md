@@ -1,5 +1,17 @@
 # @coreleaf/plugin-kit
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [0231c68]
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+- Updated dependencies [f24e109]
+  - @coreleaf/render@0.6.1
+  - @coreleaf/schema@0.6.1
+  - @coreleaf/sdk@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

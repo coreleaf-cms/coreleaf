@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/admin",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Admin single-page app: React, Vite and TanStack, served by the server under /admin (ADR 0018).",
   "license": "Apache-2.0",

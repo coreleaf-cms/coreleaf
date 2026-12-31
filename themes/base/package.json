@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/theme-base",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. The CMS's base theme, in Liquid: every level of the template hierarchy, menus, and accessible styles on its tokens.",
   "license": "Apache-2.0",

@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-seo",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "engines": { "cms": ">=0.3.0" },
   "entry": "./dist/index.js",
   "label": { "label": "SEO", "translations": { "es": "SEO" } },

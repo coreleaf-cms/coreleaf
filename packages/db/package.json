@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/db",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Data layer on Drizzle: core tables for SQLite and Postgres, and their migrations.",
   "license": "Apache-2.0",

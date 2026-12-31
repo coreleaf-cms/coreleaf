@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/sdk",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "The HTTP API's contract (routes, request and response schemas, errors) and a typed fetch client, shared by the server, the admin and headless clients (ADR 0021).",
   "license": "Apache-2.0",

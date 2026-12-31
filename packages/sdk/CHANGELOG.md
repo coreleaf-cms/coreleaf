@@ -1,5 +1,15 @@
 # @coreleaf/sdk
 
+## 0.6.1
+
+### Patch Changes
+
+- 5294623: Collections can order their entries by hand: `supports.sortable`. The admin's list of a sortable collection opens in that order and drags entries by a handle, with the pointer or the keyboard, or moves them with Move up, Move down and Move to position; the tree of a hierarchical collection drags its siblings too. Theme queries and the API order by `position` in either kind of collection.
+- f24e109: The entry editor shows what else its page's template reads (singletons and other collections), and says when the template never shows the entry's text. An internal route, `template-reads`, answers it.
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+  - @coreleaf/schema@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

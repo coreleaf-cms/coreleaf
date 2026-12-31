@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/editor",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Tiptap editor and base blocks.",
   "license": "Apache-2.0",

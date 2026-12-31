@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/render",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. SSR rendering, template hierarchy and caching.",
   "license": "Apache-2.0",

@@ -1,6 +1,6 @@
 {
   "name": "create-coreleaf",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Creates a CoreLeaf site's folder: pnpm create coreleaf my-site, or npm create coreleaf my-site.",
   "license": "Apache-2.0 AND MIT-0",

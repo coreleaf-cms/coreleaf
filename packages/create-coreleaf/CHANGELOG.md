@@ -1,5 +1,14 @@
 # create-coreleaf
 
+## 0.6.1
+
+### Patch Changes
+
+- 2530980: A new site's `AGENTS.md` links to the documentation published at https://coreleaf-cms.github.io/coreleaf/ instead of its source files on GitHub.
+- 0231c68: `image_tag` takes `fetchpriority` (`high`, `low`, `auto`); `high` loads the image eagerly unless `loading` says otherwise, and `cms check` warns of `high` with `loading: "lazy"`. The starters' main images use `high`.
+- 2baf026: `page.listing_url`: the page that lists an entry's collection (the front page or the posts page for the site's index, the archive for another collection, `nil` without one). The `blank` and `blog` starters link every post from an article with it.
+- c16ef5d: A new site gets a `Dockerfile` and a `.dockerignore`: an image on `node:24-slim`, installed from the lockfile, running as `node`, with one volume at `/data` for the site's data, a health check, and a clean stop on SIGTERM. Secrets stay out of the image.
+
 ## 0.6.0
 
 ### Minor Changes

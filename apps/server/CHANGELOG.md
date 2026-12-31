@@ -1,5 +1,32 @@
 # @coreleaf/server
 
+## 0.6.1
+
+### Patch Changes
+
+- 2baf026: `page.listing_url`: the page that lists an entry's collection (the front page or the posts page for the site's index, the archive for another collection, `nil` without one). The `blank` and `blog` starters link every post from an article with it.
+- f24e109: The entry editor shows what else its page's template reads (singletons and other collections), and says when the template never shows the entry's text. An internal route, `template-reads`, answers it.
+- Updated dependencies [e2e0129]
+- Updated dependencies [0231c68]
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+- Updated dependencies [00ead81]
+- Updated dependencies [f24e109]
+  - @coreleaf/admin@0.6.1
+  - @coreleaf/render@0.6.1
+  - @coreleaf/core@0.6.1
+  - @coreleaf/schema@0.6.1
+  - @coreleaf/db@0.6.1
+  - @coreleaf/sdk@0.6.1
+  - @coreleaf/plugin-kit@0.6.1
+  - @coreleaf/plugin-forms@0.6.1
+  - @coreleaf/plugin-map@0.6.1
+  - @coreleaf/plugin-sections@0.6.1
+  - @coreleaf/theme-base@0.6.1
+  - @coreleaf/plugin-pages@0.6.1
+  - @coreleaf/plugin-posts@0.6.1
+  - @coreleaf/plugin-seo@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

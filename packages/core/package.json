@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/core",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Headless CMS engine without HTTP: collections, entries, hooks and plugins.",
   "license": "Apache-2.0",

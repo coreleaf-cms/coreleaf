@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-posts",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: posts, with categories and tags: the site's index and its feed.",
   "license": "Apache-2.0",

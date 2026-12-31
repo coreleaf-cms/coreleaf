@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-sections",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: hero, features and call-to-action blocks for pages.",
   "license": "Apache-2.0",

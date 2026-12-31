@@ -1,5 +1,12 @@
 # @coreleaf/schema
 
+## 0.6.1
+
+### Patch Changes
+
+- 2baf026: `page.listing_url`: the page that lists an entry's collection (the front page or the posts page for the site's index, the archive for another collection, `nil` without one). The `blank` and `blog` starters link every post from an article with it.
+- 5294623: Collections can order their entries by hand: `supports.sortable`. The admin's list of a sortable collection opens in that order and drags entries by a handle, with the pointer or the keyboard, or moves them with Move up, Move down and Move to position; the tree of a hierarchical collection drags its siblings too. Theme queries and the API order by `position` in either kind of collection.
+
 ## 0.6.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-map",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "engines": { "cms": ">=0.4.0" },
   "entry": "./dist/index.js",
   "label": { "label": "Map", "translations": { "es": "Mapa" } },

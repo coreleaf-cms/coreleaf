@@ -1,5 +1,15 @@
 # @coreleaf/render
 
+## 0.6.1
+
+### Patch Changes
+
+- 0231c68: `image_tag` takes `fetchpriority` (`high`, `low`, `auto`); `high` loads the image eagerly unless `loading` says otherwise, and `cms check` warns of `high` with `loading: "lazy"`. The starters' main images use `high`.
+- 2baf026: `page.listing_url`: the page that lists an entry's collection (the front page or the posts page for the site's index, the archive for another collection, `nil` without one). The `blank` and `blog` starters link every post from an article with it.
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+  - @coreleaf/schema@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

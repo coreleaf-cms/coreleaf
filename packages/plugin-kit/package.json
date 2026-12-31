@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-kit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Authoring API: defineCollection, defineSingleton, defineTaxonomy, defineConfig, definePlugin, defineBlock and defineIsland.",
   "license": "Apache-2.0",

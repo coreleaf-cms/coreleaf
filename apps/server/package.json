@@ -1,6 +1,6 @@
 {
   "name": "coreleaf",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "CoreLeaf, the CMS: its server, the cms command line, and defineConfig for a site's cms.config.ts.",
   "license": "Apache-2.0",

@@ -1,5 +1,11 @@
 # @coreleaf/plugin-pages
 
+## 0.6.1
+
+### Patch Changes
+
+- @coreleaf/plugin-kit@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes

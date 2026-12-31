@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/admin-ui",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Admin components, design tokens and translations, shared by the admin and plugins (ADRs 0019, 0020).",
   "license": "Apache-2.0",

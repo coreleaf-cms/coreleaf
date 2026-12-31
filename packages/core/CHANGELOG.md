@@ -1,5 +1,22 @@
 # @coreleaf/core
 
+## 0.6.1
+
+### Patch Changes
+
+- 0231c68: `image_tag` takes `fetchpriority` (`high`, `low`, `auto`); `high` loads the image eagerly unless `loading` says otherwise, and `cms check` warns of `high` with `loading: "lazy"`. The starters' main images use `high`.
+- 2baf026: `page.listing_url`: the page that lists an entry's collection (the front page or the posts page for the site's index, the archive for another collection, `nil` without one). The `blank` and `blog` starters link every post from an article with it.
+- 5294623: Collections can order their entries by hand: `supports.sortable`. The admin's list of a sortable collection opens in that order and drags entries by a handle, with the pointer or the keyboard, or moves them with Move up, Move down and Move to position; the tree of a hierarchical collection drags its siblings too. Theme queries and the API order by `position` in either kind of collection.
+- f24e109: The entry editor shows what else its page's template reads (singletons and other collections), and says when the template never shows the entry's text. An internal route, `template-reads`, answers it.
+- Updated dependencies [0231c68]
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+- Updated dependencies [00ead81]
+  - @coreleaf/render@0.6.1
+  - @coreleaf/schema@0.6.1
+  - @coreleaf/db@0.6.1
+  - @coreleaf/plugin-kit@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/schema",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Zod contracts for the CMS: content document, collection, and plugin and theme manifests.",
   "license": "Apache-2.0",

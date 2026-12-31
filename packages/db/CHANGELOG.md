@@ -1,5 +1,15 @@
 # @coreleaf/db
 
+## 0.6.1
+
+### Patch Changes
+
+- 5294623: Collections can order their entries by hand: `supports.sortable`. The admin's list of a sortable collection opens in that order and drags entries by a handle, with the pointer or the keyboard, or moves them with Move up, Move down and Move to position; the tree of a hierarchical collection drags its siblings too. Theme queries and the API order by `position` in either kind of collection.
+- 00ead81: SQLite connections set `PRAGMA synchronous = FULL` explicitly, whatever the default SQLite was compiled with: every commit is synced to the disk. A restored database is prepared the same way.
+- Updated dependencies [2baf026]
+- Updated dependencies [5294623]
+  - @coreleaf/schema@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

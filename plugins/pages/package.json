@@ -1,6 +1,6 @@
 {
   "name": "@coreleaf/plugin-pages",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Internal package of CoreLeaf: no stable API. Bundled plugin: pages, in a tree, the site's front page.",
   "license": "Apache-2.0",

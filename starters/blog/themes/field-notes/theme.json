@@ -3,7 +3,7 @@
   "name": "field-notes",
   "version": "1.0.0",
   "engines": {
-    "cms": ">=0.6.0"
+    "cms": ">=0.6.1"
   },
   "defaultLocale": "en",
   "islands": {
