@@ -26,6 +26,8 @@ Node **24.3 or later in the 24 line, or 26**, both LTS: `engines` says `^24.3.0 
 - **SQLite**, by default: a file in the site's `data/` folder, through Node's own `node:sqlite`. Nothing to install.
 - **Postgres 16 or later**, with `CMS_DATABASE_URL=postgres://…`.
 
+Coming from WordPress or Laravel, you may look for MySQL or MariaDB: they are not supported, because CoreLeaf changes a collection's tables from the admin and their table changes cannot be undone halfway, as SQLite's and Postgres's can. SQLite needs no database server, so most sites start there and move to Postgres only if they need it.
+
 ## Images
 
 Images are processed with `sharp`, which ships a binary per platform: Linux x64 and arm64, macOS on Apple silicon and Intel. Without it, uploads still work, with no variants and no metadata removed.

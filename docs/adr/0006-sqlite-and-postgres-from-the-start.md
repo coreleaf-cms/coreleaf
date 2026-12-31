@@ -4,6 +4,7 @@
 - Date: 2026-12-04
 - Amended: 2026-12-04 (Drizzle 1.0 release candidate; `node:sqlite` stability)
 - Amended: 2026-12-23 (Drizzle final is required for 1.0, not for an alpha)
+- Amended: 2026-12-31 (why not MySQL or MariaDB)
 
 ## Context
 
@@ -82,3 +83,12 @@ The architecture targets SQLite for small sites and one-click installs, and Post
 ## Amendment (2026-12-23): Drizzle final and the alpha
 
 Moving to Drizzle 1.0 final is required before CoreLeaf's 1.0, and no longer before the repository is opened. An alpha, published as `0.x` under the `alpha` tag, may ship on `1.0.0-rc.6`, pinned exactly as above. Moving to the final release stays a task of its own, in its own commit, with the whole suite on SQLite and Postgres; if it changes the migrations' format, an alpha site is migrated by the core, never by hand.
+
+## Amendment (2026-12-31): why not MySQL or MariaDB
+
+MySQL and MariaDB are not supported, and not planned:
+
+- **Their table changes are not transactional.** `CREATE`, `ALTER` and `DROP TABLE` commit on their own, so a migration that fails halfway cannot be rolled back. CoreLeaf changes a collection's tables from the admin, in one transaction under a lock (ADR 0007): on SQLite and Postgres a failed change leaves the tables as they were; on MySQL or MariaDB it could leave them half changed, on a live site, with nobody at a terminal to repair them.
+- **A third dialect multiplies the work.** Each dialect has its own core tables, DDL emitter, value conversions, migrations and CI job (above). A third one makes every storage feature cost three implementations and three test runs, for a choice most sites do not need: SQLite asks for nothing to install, and managed Postgres is widely offered.
+
+It is reconsidered if there is real demand, with the transactional DDL problem solved first.
